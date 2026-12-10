@@ -21,6 +21,8 @@ export const users = pgTable("app_user", {
   householdId: integer("household_id").notNull().references(() => households.id),
   timezone: text("timezone").notNull().default("Europe/Amsterdam"),
   /** Vision letter paragraphs + year stats for the Year view. Null = not written yet. */
+  /** Per-person settings, e.g. roadmap tier order (open decision: evaluation before Azure). */
+  settings: jsonb("settings").$type<{ roadmapTierOrder?: number[]; sprintHoursPerWeek?: number }>().notNull().default({}),
   vision: jsonb("vision").$type<{ title: string; letter: string[]; sign: string; stats: [string, string][]; note?: string } | null>(),
 });
 
@@ -68,6 +70,9 @@ export const goals = pgTable("goal", {
   unit: text("unit"),
   dueDate: date("due_date"),
   niceToHave: boolean("nice_to_have").notNull().default(false),
+  /** How Today logs it: tap = one tap (value from tapValue), minutes = minute presets, run = km + minutes. Null = not on Today. */
+  logKind: text("log_kind").$type<"tap" | "minutes" | "run" | null>(),
+  tapValue: real("tap_value"),
   active: boolean("active").notNull().default(true),
   sort: integer("sort").notNull().default(0),
 }, (t) => [uniqueIndex("goal_user_key").on(t.userId, t.key)]);
@@ -162,14 +167,94 @@ export const scheduleBlocks = pgTable("schedule_block", {
   goalKey: text("goal_key"),
 });
 
+/** periodType: week | month | quarter. day = period start. data holds structured answers. */
 export const reviews = pgTable("review", {
   id: serial("id").primaryKey(),
   userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   periodType: text("period_type").notNull(),
   day: date("day").notNull(),
   notes: text("notes"),
+  data: jsonb("data").$type<{ nonNegotiables?: string[]; joy?: string; adjust?: string; wins?: string; lesson?: string }>(),
   wheelScores: jsonb("wheel_scores").$type<Record<string, number>>(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [uniqueIndex("review_user_period_day").on(t.userId, t.periodType, t.day)]);
+
+/** Every re-score of an area, so the wheel has a history. area.score_now holds the latest. */
+export const areaScores = pgTable("area_score", {
+  id: serial("id").primaryKey(),
+  areaId: integer("area_id").notNull().references(() => areas.id, { onDelete: "cascade" }),
+  day: date("day").notNull(),
+  score: integer("score").notNull(),
+}, (t) => [uniqueIndex("area_score_area_day").on(t.areaId, t.day)]);
+
+/* ---- AI Engineering Roadmap ---- */
+export const roadmapSprints = pgTable("roadmap_sprint", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  key: text("key").notNull(), // "s1", "b1"
+  order: integer("order").notNull(), // original order within the plan
+  tier: integer("tier").notNull(),
+  tierName: text("tier_name").notNull(),
+  title: text("title").notNull(),
+  goal: text("goal").notNull().default(""),
+  project: jsonb("project").$type<{ repo?: string; title?: string; detail?: string; deliverable?: string; acceptance?: string[] } | null>(),
+  article: jsonb("article").$type<{ title?: string; angle?: string; detail?: string; acceptance?: string[] } | null>(),
+  projectHours: real("project_hours").notNull().default(8),
+  articleHours: real("article_hours").notNull().default(3),
+  projectDone: boolean("project_done").notNull().default(false),
+  projectUrl: text("project_url"),
+  articleDone: boolean("article_done").notNull().default(false),
+  articleUrl: text("article_url"),
+  parked: boolean("parked").notNull().default(false),
+  note: text("note"),
+  /** Tier 4 items have no hours in the seed; this is the plan's study estimate for them. */
+  studyHoursOverride: real("study_hours_override"),
+}, (t) => [uniqueIndex("roadmap_sprint_user_key").on(t.userId, t.key)]);
+
+export const roadmapItems = pgTable("roadmap_item", {
+  id: serial("id").primaryKey(),
+  sprintId: integer("sprint_id").notNull().references(() => roadmapSprints.id, { onDelete: "cascade" }),
+  key: text("key").notNull(),
+  label: text("label").notNull(),
+  hours: real("hours"),
+  url: text("url"),
+  done: boolean("done").notNull().default(false),
+  doneAt: timestamp("done_at", { withTimezone: true }),
+  sort: integer("sort").notNull().default(0),
+}, (t) => [uniqueIndex("roadmap_item_sprint_key").on(t.sprintId, t.key)]);
+
+/** Weekly radar: one tool tried on a real task, with a verdict. */
+export const radarEntries = pgTable("radar_entry", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  day: date("day").notNull(),
+  tool: text("tool").notNull(),
+  verdict: text("verdict").$type<"adopt" | "watch" | "skip">().notNull(),
+  note: text("note"),
 });
+
+/* ---- Money ---- */
+/** Real spending/saving entries against a pot, e.g. Q1 house budget purchases. */
+export const moneyEntries = pgTable("money_entry", {
+  id: serial("id").primaryKey(),
+  householdId: integer("household_id").notNull().references(() => households.id),
+  pot: text("pot").notNull(), // "house" | "travel" | other
+  day: date("day").notNull(),
+  amount: integer("amount").notNull(), // euros, positive = spent
+  note: text("note"),
+  createdBy: integer("created_by").references(() => users.id),
+});
+
+/** Household-level budgets (e.g. house Q1 €1,500). */
+export const budgets = pgTable("budget", {
+  id: serial("id").primaryKey(),
+  householdId: integer("household_id").notNull().references(() => households.id),
+  pot: text("pot").notNull(),
+  title: text("title").notNull(),
+  amount: integer("amount").notNull(),
+  from: date("from").notNull(),
+  to: date("to").notNull(),
+}, (t) => [uniqueIndex("budget_hh_pot_from").on(t.householdId, t.pot, t.from)]);
 
 export type User = typeof users.$inferSelect;
 export type Area = typeof areas.$inferSelect;
@@ -177,6 +262,8 @@ export type Goal = typeof goals.$inferSelect;
 export type Log = typeof logs.$inferSelect;
 export type Item = typeof items.$inferSelect;
 export type MonthPlan = typeof monthPlans.$inferSelect;
+export type Sprint = typeof roadmapSprints.$inferSelect;
+export type RoadmapItem = typeof roadmapItems.$inferSelect;
 
 /* ---- Room for the email digest (backlog: project files backlog/email-control-panel.md). Unused in stage 1. ---- */
 

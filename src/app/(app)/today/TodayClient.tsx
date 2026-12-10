@@ -19,15 +19,9 @@ const CAT: Record<string, { col: string; name: string }> = {
   rest: { col: "#b9c4a6", name: "Rest" },
 };
 
-/** Quick-log tiles. A tile only shows if the matching goal exists. */
-const QUICK: { key: string; label: string; sheet?: "run" | "minutes"; value?: number }[] = [
-  { key: "gym", label: "Gym" },
-  { key: "run", label: "Run", sheet: "run" },
-  { key: "roadmap", label: "Roadmap", sheet: "minutes", value: 60 },
-  { key: "curiosity", label: "Curiosity box", value: 30 },
-  { key: "creative", label: "Creative block" },
-  { key: "datenight", label: "Date night" },
-];
+/** Short tile labels for the seeded goals; any other goal uses its title. */
+const SHORT: Record<string, string> = { gym: "Gym", run: "Run", roadmap: "Roadmap", curiosity: "Curiosity box", creative: "Creative block", datenight: "Date night" };
+const label = (g: GoalProgress) => (g.key && SHORT[g.key]) || g.title;
 
 const range = (g: GoalProgress) => {
   const h = g.unit === "min";
@@ -48,6 +42,7 @@ const describe = (g: GoalProgress | undefined, l: LogRow) => {
 
 export default function TodayClient(props: {
   name: string; day: string; goals: GoalProgress[]; blocks: Block[]; logs: LogRow[]; oneOffs: OneOff[]; autoLog: string | null;
+  sprint: { key: string; title: string; order: number } | null; nonNegotiables: string[];
 }) {
   const router = useRouter();
   const [goals, setGoals] = useState(props.goals);
@@ -55,6 +50,12 @@ export default function TodayClient(props: {
   const [oneOffs, setOneOffs] = useState(props.oneOffs);
   const [now, setNow] = useState<number | null>(null);
   const [sheet, setSheet] = useState<null | { key: string; kind: "run" | "minutes" }>(null);
+  /** Log a goal the way its logKind says: one tap, or open the run/minutes sheet. */
+  const tap = (g: GoalProgress) => {
+    if (!g.key) return;
+    if (g.logKind === "run" || g.logKind === "minutes") setSheet({ key: g.key, kind: g.logKind });
+    else log(g.key, g.tapValue ?? 1);
+  };
 
   useEffect(() => { setGoals(props.goals); setLogs(props.logs); setOneOffs(props.oneOffs); }, [props.goals, props.logs, props.oneOffs]);
   useEffect(() => {
@@ -105,18 +106,16 @@ export default function TodayClient(props: {
   // Home-screen shortcuts: /today?log=run opens the sheet; ?log=gym logs once, then cleans the URL.
   useEffect(() => {
     if (!props.autoLog) return;
-    const q = QUICK.find((x) => x.key === props.autoLog);
     router.replace("/today");
-    if (!q || !byKey.has(q.key)) return;
-    if (q.sheet) setSheet({ key: q.key, kind: q.sheet });
-    else log(q.key, q.value ?? 1);
+    const g = byKey.get(props.autoLog);
+    if (g?.logKind) tap(g);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.autoLog]);
 
   const current = now == null ? null : props.blocks.find((b) => now >= b.start && now < b.end) ?? null;
   const nextBlock = now == null ? null : props.blocks.find((b) => b.start > now) ?? null;
   const checks = goals.filter((g) => g.type === "boolean" && g.period === "month");
-  const tiles = QUICK.filter((q) => byKey.has(q.key));
+  const tiles = goals.filter((g) => g.logKind && g.key);
   const hour = now ?? 9;
   const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
@@ -126,6 +125,11 @@ export default function TodayClient(props: {
         <div className="wrap">
           <p className="eyebrow">{greet}, {props.name}</p>
           <h1>{longDate(props.day)}</h1>
+          {props.nonNegotiables.length > 0 && (
+            <p style={{ margin: "10px 0 0", color: "var(--onmoss2)", fontSize: 14 }}>
+              <b style={{ color: "var(--gold)" }}>This week&apos;s three:</b> {props.nonNegotiables.join(" · ")}
+            </p>
+          )}
           {(current || nextBlock) && (
             <div className="nowcard">
               <span className="bar" />
@@ -144,19 +148,19 @@ export default function TodayClient(props: {
             <h2>Log it</h2>
             <p className="hint">Tap to log. Numbers are this week so far.</p>
             <div className="quick">
-              {tiles.map((q) => {
-                const g = byKey.get(q.key)!, r = range(g), hit = loggedToday(q.key);
+              {tiles.map((g) => {
+                const r = range(g), hit = loggedToday(g.key!);
                 return (
                   <button
-                    key={q.key}
+                    key={g.id}
                     className={`qt${hit ? " hit" : ""}`}
-                    onClick={() => (q.sheet ? setSheet({ key: q.key, kind: q.sheet }) : log(q.key, q.value ?? 1))}
-                    aria-label={`Log ${q.label}. This ${g.period}: ${r.cur} of ${r.target}${r.unit}`}
+                    onClick={() => tap(g)}
+                    aria-label={`Log ${label(g)}. This ${g.period}: ${r.cur} of ${r.target}${r.unit}`}
                   >
-                    <span className="ic" style={{ background: g.areaColour }}><Glyph name={q.key} /></span>
+                    <span className="ic" style={{ background: g.areaColour }}><Glyph name={g.key!} /></span>
                     {hit && <span className="tick" aria-hidden="true">✓</span>}
                     <span style={{ width: "100%" }}>
-                      <b>{q.label}</b>
+                      <b>{label(g)}</b>
                       <small>{r.cur} / {r.target}{r.unit && ` ${r.unit}`}</small>
                       <span className="tm" aria-hidden="true"><i style={{ width: `${Math.min(100, (g.value / (g.max ?? g.min ?? 1)) * 100)}%`, background: g.value >= (g.min ?? Infinity) ? "var(--gold)" : g.areaColour }} /></span>
                     </span>
@@ -164,6 +168,9 @@ export default function TodayClient(props: {
                 );
               })}
             </div>
+            {props.sprint && byKey.has("roadmap") && (
+              <p className="hint" style={{ margin: "12px 0 0" }}>Study minutes go to sprint {props.sprint.order}: <a href="/roadmap">{props.sprint.title}</a></p>
+            )}
             {logs.length > 0 && (
               <ul className="loglist" aria-label="Logged today">
                 {logs.map((l, i) => (
@@ -196,18 +203,17 @@ export default function TodayClient(props: {
                 {props.blocks.map((b) => {
                   const state = now == null ? "" : now >= b.end ? " past" : now >= b.start ? " now" : "";
                   const g = b.goalKey ? byKey.get(b.goalKey) : undefined;
-                  const q = QUICK.find((x) => x.key === b.goalKey);
                   const done = b.goalKey ? loggedToday(b.goalKey) : false;
                   return (
                     <li key={b.id} className={`blk${state}`} aria-current={state === " now" ? "time" : undefined}>
                       <time>{fmtHours(b.start)}</time>
                       <span className="cb" style={{ background: CAT[b.category]?.col ?? "var(--line)" }} />
                       <span className="lb">{b.label}<small>{fmtHours(b.start)}–{fmtHours(b.end)} · {CAT[b.category]?.name ?? b.category}</small></span>
-                      {g && q ? (
+                      {g?.logKind ? (
                         <button
                           className={`pill${done ? " on" : ""}`}
-                          onClick={() => (q.sheet ? setSheet({ key: q.key, kind: q.sheet }) : log(q.key, q.value ?? 1))}
-                          aria-label={`Log ${q.label}`}
+                          onClick={() => tap(g)}
+                          aria-label={`Log ${label(g)}`}
                         >{done ? "Done ✓" : "Log"}</button>
                       ) : <span />}
                     </li>
@@ -239,7 +245,7 @@ export default function TodayClient(props: {
       {sheet && (
         <LogSheet
           kind={sheet.kind}
-          title={QUICK.find((q) => q.key === sheet.key)?.label ?? ""}
+          title={byKey.get(sheet.key) ? label(byKey.get(sheet.key)!) : ""}
           last={[...logs].reverse().find((l) => l.goalId === byKey.get(sheet.key)?.id) ?? null}
           onClose={() => setSheet(null)}
           onSave={(value, meta) => { log(sheet.key, value, meta); setSheet(null); }}
@@ -270,7 +276,7 @@ function LogSheet({ kind, title, last, onClose, onSave }: {
         <h3 id="sheet-h">{kind === "run" ? "Log a run" : title}</h3>
         {kind === "minutes" ? (
           <>
-            <p>How long did you study?</p>
+            <p>How many minutes?</p>
             <div className="presets">
               {[30, 45, 60, 90].map((n) => (
                 <button key={n} className={`pill${n === 60 ? " on" : ""}`} onClick={() => onSave(n, null)}>{n} min</button>

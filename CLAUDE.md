@@ -1,6 +1,6 @@
 # Life OS — Maede's all-in-one life dashboard
 
-Stage 1 is built (see README.md for routes, design decisions and setup). You are picking up a planning project that was done in a long claude.ai chat (Nov–Dec 2026). Everything decided there is in `docs/` and `seed/`. Read `docs/context.md` first, then `docs/build-spec.md` and `docs/roadmap.md`.
+Stages 1–3 and the export from stage 4 are built (see README.md for routes, design decisions and setup). You are picking up a planning project that was done in a long claude.ai chat (Nov–Dec 2026). Everything decided there is in `docs/` and `seed/`. Read `docs/context.md` first, then `docs/build-spec.md` and `docs/roadmap.md`.
 
 ## What we're building
 

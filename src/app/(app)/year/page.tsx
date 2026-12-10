@@ -4,6 +4,7 @@ import { getYear } from "@/lib/data";
 import { PLAN_YEAR } from "@/lib/config";
 import { MONTH_NAMES } from "@/lib/dates";
 import Wheel from "@/components/Wheel";
+import { getRoadmap } from "@/lib/roadmap";
 import Seasons from "@/components/Seasons";
 
 export const dynamic = "force-dynamic";
@@ -12,6 +13,7 @@ export default async function YearPage() {
   const me = (await getMe())!;
   const { areas, seasons, items, trips } = await getYear(me, PLAN_YEAR);
   const v = me.vision;
+  const { current: sprint } = await getRoadmap(me);
 
   return (
     <main>
@@ -32,11 +34,21 @@ export default async function YearPage() {
                 </>
               )}
             </div>
+            <div className="navrow" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+              <Link className="back" style={{ marginBottom: 0 }} href="/year/vision">{v ? "Edit the letter" : "Write the letter"}</Link>
+              <Link className="back" style={{ marginBottom: 0 }} href="/areas/new">+ Add an area</Link>
+            </div>
           </div>
           {v && (
             <div>
               <div className="stats">{v.stats.map(([b, s]) => <div className="stat" key={s}><b>{b}</b><span>{s}</span></div>)}</div>
               {v.note && <p className="note">{v.note}</p>}
+              {sprint && (
+                <Link href="/roadmap" className="stat" style={{ display: "block", marginTop: 14, borderRadius: 14, textDecoration: "none", background: "rgba(255,255,255,.08)" }}>
+                  <span>Roadmap · sprint {sprint.seq}{sprint.forecastEnd ? ` · ends ~${sprint.forecastEnd.slice(0, 7)}` : ""}</span>
+                  <b style={{ fontSize: 22, whiteSpace: "normal" }}>{sprint.title}</b>
+                </Link>
+              )}
             </div>
           )}
         </div>

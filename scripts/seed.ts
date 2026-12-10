@@ -8,8 +8,10 @@ import { and, eq, sql } from "drizzle-orm";
 import { db, schema as s } from "../src/db";
 import plan from "../seed/plan-2027.json";
 import week from "../seed/week.json";
+import roadmap from "../seed/roadmap.json";
 
 const YEAR = 2027;
+const PLAN_DATE = "2026-12-10"; // handoff date of the plan (docs/context.md)
 const MONTH_NUM: Record<string, number> = {
   jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
 };
@@ -32,16 +34,17 @@ const VISION = {
 const GOALS: {
   key: string; area: string; title: string; type: s.Goal["type"]; period: s.Goal["period"];
   min?: number; max?: number; unit?: string; due?: string; nice?: boolean;
+  log?: "tap" | "minutes" | "run"; tap?: number;
 }[] = [
-  { key: "gym", area: "health", title: "Gym sessions", type: "range", period: "week", min: 2, max: 3, unit: "sessions" },
-  { key: "run", area: "health", title: "Morning runs", type: "count", period: "week", min: 3, unit: "runs" },
+  { key: "gym", area: "health", title: "Gym sessions", type: "range", period: "week", min: 2, max: 3, unit: "sessions", log: "tap", tap: 1 },
+  { key: "run", area: "health", title: "Morning runs", type: "count", period: "week", min: 3, unit: "runs", log: "run" },
   { key: "run5k", area: "health", title: "Run 5 km without stopping", type: "milestone", period: "year", due: `${YEAR}-06-30` },
   { key: "run5k30", area: "health", title: "Run 5 km in under 30 minutes", type: "milestone", period: "year", due: `${YEAR}-12-31` },
-  { key: "roadmap", area: "growth", title: "AI Engineering Roadmap", type: "range", period: "week", min: 240, max: 300, unit: "min" },
-  { key: "curiosity", area: "growth", title: "Curiosity box", type: "count", period: "week", min: 2, unit: "sessions" },
-  { key: "creative", area: "creativity", title: "Sunday creative block", type: "count", period: "week", min: 1, unit: "blocks" },
+  { key: "roadmap", area: "growth", title: "AI Engineering Roadmap", type: "range", period: "week", min: 240, max: 300, unit: "min", log: "minutes", tap: 60 },
+  { key: "curiosity", area: "growth", title: "Curiosity box", type: "count", period: "week", min: 2, unit: "sessions", log: "tap", tap: 30 },
+  { key: "creative", area: "creativity", title: "Sunday creative block", type: "count", period: "week", min: 1, unit: "blocks", log: "tap", tap: 1 },
   { key: "video", area: "creativity", title: "YouTube videos", type: "count", period: "year", min: 12, unit: "videos" },
-  { key: "datenight", area: "relationship", title: "Date night", type: "count", period: "week", min: 1, unit: "nights" },
+  { key: "datenight", area: "relationship", title: "Date night", type: "count", period: "week", min: 1, unit: "nights", log: "tap", tap: 1 },
   { key: "meetup", area: "career", title: "One tech meetup", type: "boolean", period: "month" },
   { key: "post", area: "career", title: "One LinkedIn post", type: "boolean", period: "month" },
   { key: "budget", area: "finances", title: "Budget check-in on date night", type: "boolean", period: "month" },
@@ -106,12 +109,19 @@ async function main() {
     await db.insert(s.habits).values(a.habits.map((h, j) => ({ areaId: row.id, title: h, sort: j })));
   }
 
+  // Score history: the plan's "now" scores, dated the day the plan was made (only if no history yet).
+  for (const id of Object.values(areaId)) {
+    await db.insert(s.areaScores).values({
+      areaId: id, day: PLAN_DATE, score: plan.areas.find((a) => areaId[a.id] === id)!.now,
+    }).onConflictDoNothing();
+  }
+
   // Goals
   for (const [i, g] of GOALS.entries()) {
     const values = {
       userId: maede.id, areaId: areaId[g.area], key: g.key, title: g.title, type: g.type, period: g.period,
       targetMin: g.min ?? null, targetMax: g.max ?? null, unit: g.unit ?? null, dueDate: g.due ?? null,
-      niceToHave: g.nice ?? false, sort: i,
+      niceToHave: g.nice ?? false, sort: i, logKind: g.log ?? null, tapValue: g.tap ?? null,
     };
     await db.insert(s.goals).values(values)
       .onConflictDoUpdate({ target: [s.goals.userId, s.goals.key], set: values });
@@ -167,6 +177,42 @@ async function main() {
   })));
   // Thursday: once-a-month meetup note from week.json
   await db.insert(s.scheduleBlocks).values(blocks);
+
+  // Q1 house budget (docs/context.md: finished by 31 March within €1,500)
+  await db.insert(s.budgets).values({
+    householdId: hh.id, pot: "house", title: "Q1 house budget", amount: 1500, from: `${YEAR}-01-01`, to: `${YEAR}-03-31`,
+  }).onConflictDoNothing();
+
+  // AI Engineering Roadmap: upsert plan fields, never touch progress (done flags, URLs).
+  type Core = (typeof roadmap.sprints)[number];
+  type T4 = (typeof roadmap.tier4)[number];
+  const sprintRows: { key: string; order: number; tier: number; tierName: string; title: string; goal: string;
+    project: Core["project"] | null; article: Core["article"] | null; projectHours: number; articleHours: number;
+    parked: boolean; note: string | null; items: { key: string; label: string; hours: number | null; url: string | null }[] }[] = [
+    ...roadmap.sprints.map((x: Core) => ({
+      key: x.id, order: x.order, tier: x.tier, tierName: x.tierName, title: x.title, goal: x.goal,
+      project: x.project, article: x.article, projectHours: x.project.hours ?? 8,
+      articleHours: (x.article as { hours?: number }).hours ?? Math.max(0, x.hours - x.studyHours - (x.project.hours ?? 8)),
+      parked: false, note: null,
+      items: x.items.map((i) => ({ key: i.id, label: i.label, hours: i.hours, url: i.url ?? null })),
+    })),
+    ...roadmap.tier4.map((x: T4) => ({
+      key: x.id, order: x.order, tier: x.tier, tierName: x.tierName, title: x.title, goal: x.goal,
+      project: null, article: null, projectHours: x.projectHours, articleHours: x.articleHours,
+      parked: x.parked, note: x.note,
+      items: x.itemIds.map((id) => ({ key: id, label: id.replace(/-/g, " "), hours: null, url: null })),
+    })),
+  ];
+  for (const r of sprintRows) {
+    const { items: its, ...plan } = r;
+    const [row] = await db.insert(s.roadmapSprints).values({ userId: maede.id, ...plan })
+      .onConflictDoUpdate({ target: [s.roadmapSprints.userId, s.roadmapSprints.key], set: plan })
+      .returning();
+    for (const [j, it] of its.entries()) {
+      await db.insert(s.roadmapItems).values({ sprintId: row.id, ...it, sort: j })
+        .onConflictDoUpdate({ target: [s.roadmapItems.sprintId, s.roadmapItems.key], set: { label: it.label, hours: it.hours, url: it.url, sort: j } });
+    }
+  }
 
   console.log(`Seeded household ${hh.id}: Maede (${maedeEmail ?? "no email yet"}), Ali (${aliEmail ?? "no email yet"}); ` +
     `${plan.areas.length} areas, ${GOALS.length} goals, ${blocks.length} schedule blocks.`);

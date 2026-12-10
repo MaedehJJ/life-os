@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getMe } from "@/lib/me";
 import { getArea } from "@/lib/data";
 import { PLAN_YEAR } from "@/lib/config";
+import AreaGoals from "@/components/AreaGoals";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export default async function AreaPage({ params }: { params: Promise<{ key: stri
   const me = (await getMe())!;
   const d = await getArea(me, key, PLAN_YEAR);
   if (!d) notFound();
-  const { area: a, habits, seasons, items, prev, next } = d;
+  const { area: a, habits, seasons, items, prev, next, goals, sprint } = d;
   const art = a.scoreTarget === 8 ? "an" : "a";
   const when = seasons
     .map((s) => ({ s, its: items.filter((x) => x.quarter === s.quarter) }))
@@ -21,7 +22,10 @@ export default async function AreaPage({ params }: { params: Promise<{ key: stri
     <main>
       <section className="dhead" style={{ background: a.colour }}>
         <div className="wrap">
-          <Link className="back" href="/year">← Back to the wheel</Link>
+          <div className="spread" style={{ alignItems: "flex-start" }}>
+            <Link className="back" href="/year">← Back to the wheel</Link>
+            <Link className="back" href={`/area/${a.key}/edit`}>Edit or re-score</Link>
+          </div>
           <div className="dtop">
             <div>
               <h1>{a.name}</h1>
@@ -43,6 +47,15 @@ export default async function AreaPage({ params }: { params: Promise<{ key: stri
           <div>
             <h3>Habits that get me there</h3>
             <ul>{habits.map((h) => <li key={h.id}>{h.title}</li>)}</ul>
+            <h3 style={{ marginTop: 24 }}>Goals, right now</h3>
+            <AreaGoals goals={goals} colour={a.colour} />
+            {sprint && (
+              <div className="panel" style={{ marginTop: 18 }}>
+                <p className="small muted" style={{ margin: 0, fontWeight: 700 }}>CURRENT SPRINT {sprint.seq}</p>
+                <p style={{ margin: "2px 0 6px", fontWeight: 700 }}>{sprint.title}</p>
+                <p className="small muted" style={{ margin: 0 }}>{sprint.forecastEnd ? `Forecast to finish around ${sprint.forecastEnd}` : ""} · <Link href="/roadmap">Open roadmap</Link></p>
+              </div>
+            )}
           </div>
           <div>
             <h3>Through the year</h3>

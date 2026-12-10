@@ -1,0 +1,1237 @@
+{
+  "source": "Maede's claude.ai chat \"AI engineer Roadmap\" (final version 10 Dec 2026, file rabobank-learning-tracker.html)",
+  "start": "2027-01-04",
+  "weeklyHours": {
+    "total": 5,
+    "sprints": 4,
+    "weeklyRadar": 1
+  },
+  "rules": [
+    "About 1 h per weekday, nothing on weekends",
+    "Every sprint = study items + a project shipped to GitHub + an article published (3 h)",
+    "The project and article pairs matter most to Maede and must be kept",
+    "Weekly radar: 1 h a week, split 15 min news, 35 min trying one tool on a real task, 10 min logging an Adopt / Watch / Skip verdict"
+  ],
+  "planHours": 770,
+  "forecast": {
+    "hoursIn2027": 207,
+    "2027EndsIn": "sprint 8 (Infrastructure as Code)",
+    "wholeListEnds": "about September 2030 at 4 h/week"
+  },
+  "openDecision": "Maede has not yet chosen: (a) skim reading in Tier 4 and keep only the project/article pairs (cuts the list roughly in half), (b) move Tier 3 (evaluation, the core of her job) ahead of Tier 2 (Azure) so evaluation lands in 2027. Ask her.",
+  "tiers": {
+    "1": "Agentic stack",
+    "2": "Azure",
+    "3": "Evaluation depth and data science",
+    "4": "Breadth and depth"
+  },
+  "sprints": [
+    {
+      "order": 1,
+      "id": "s1",
+      "tier": 1,
+      "title": "Python for agent work",
+      "goal": "Get the Python you actually use in agent code to a level where you stop fighting the language: types, validated data, async, tests.",
+      "studyHours": 18,
+      "items": [
+        {
+          "id": "s1-typing",
+          "label": "Type hints and mypy: annotate a real module, then make mypy pass in strict mode",
+          "hours": 3,
+          "url": "https://mypy-lang.org/"
+        },
+        {
+          "id": "s1-pydantic",
+          "label": "Pydantic v2 models: validation, field constraints, serialization — the way LLM output gets validated",
+          "hours": 3,
+          "url": "https://docs.pydantic.dev/latest/"
+        },
+        {
+          "id": "s1-asyncio",
+          "label": "asyncio, tasks, semaphores and timeouts — and when threads or processes fit better",
+          "hours": 6,
+          "url": "https://docs.python.org/3/library/asyncio.html"
+        },
+        {
+          "id": "s1-fastapi-async",
+          "label": "Async in FastAPI: what blocks the event loop and what doesn't",
+          "hours": 2,
+          "url": "https://fastapi.tiangolo.com/async/"
+        },
+        {
+          "id": "s1-pytest",
+          "label": "pytest: fixtures, parametrize, monkeypatching, and testing async code",
+          "hours": 4,
+          "url": "https://docs.pytest.org/"
+        }
+      ],
+      "project": {
+        "repo": "llm-call-kit",
+        "hours": 8,
+        "title": "A small, typed, async LLM client with retries and tests",
+        "detail": "Build a wrapper around any LLM API (a mock server is fine) that other code can import: Pydantic request and response models, async calls with a concurrency limit, timeouts, retry with exponential backoff and jitter, and a clear error hierarchy. Write a fake transport so the whole thing is testable without network access.",
+        "deliverable": "Public repo with a README, a pyproject.toml, passing CI, and a short usage example.",
+        "acceptance": [
+          "mypy --strict passes with no ignores outside tests",
+          "Firing 50 concurrent calls never exceeds the configured concurrency limit (asserted in a test)",
+          "Retries only on retryable errors; a 4xx validation error fails fast (tested)",
+          "Test coverage above 85% with no real network calls in the suite"
+        ]
+      },
+      "article": {
+        "title": "What breaks when you fire 50 LLM calls at once",
+        "angle": "Concrete failure modes, with the fix for each, from your own repo",
+        "detail": "Pick three real failures you hit while building llm-call-kit (rate limits, unbounded concurrency, retrying a request that can never succeed) and show the broken version, the symptom, and the fix with code.",
+        "acceptance": [
+          "Each failure includes a runnable snippet and the observed output",
+          "Links to the exact commits in llm-call-kit that fixed them",
+          "Ends with what you'd change if the calls were streaming"
+        ]
+      },
+      "tierName": "Agentic stack",
+      "hours": 29,
+      "forecastEnd": "2027-02-28"
+    },
+    {
+      "order": 2,
+      "id": "s2",
+      "tier": 1,
+      "title": "LangChain and LangGraph core",
+      "goal": "Know when something should be a chain, when it should be a graph, and how to make a graph survive a crash and wait for a human.",
+      "studyHours": 16,
+      "items": [
+        {
+          "id": "s2-baE",
+          "label": "Read “Building effective agents” — workflows vs agents, and the five workflow patterns",
+          "hours": 2,
+          "url": "https://www.anthropic.com/engineering/building-effective-agents"
+        },
+        {
+          "id": "s2-weng",
+          "label": "Skim Lilian Weng's agents post for the planning, memory and tool-use vocabulary",
+          "hours": 1,
+          "url": "https://lilianweng.github.io/posts/2023-06-23-agent/"
+        },
+        {
+          "id": "s2-lc",
+          "label": "LangChain core: LCEL, runnables, output parsers, retrievers",
+          "hours": 4,
+          "url": "https://python.langchain.com/docs/introduction/"
+        },
+        {
+          "id": "s2-lg-core",
+          "label": "LangGraph core: state schemas, reducers, nodes, conditional edges, recursion limits",
+          "hours": 5,
+          "url": "https://langchain-ai.github.io/langgraph/"
+        },
+        {
+          "id": "s2-lg-persist",
+          "label": "LangGraph persistence: checkpointers, threads, and human-in-the-loop interrupts",
+          "hours": 4,
+          "url": "https://langchain-ai.github.io/langgraph/"
+        }
+      ],
+      "project": {
+        "repo": "agent-lab",
+        "hours": 8,
+        "title": "A stateful LangGraph agent that pauses for human approval",
+        "detail": "Build an agent with two read-only tools and one side-effecting tool (for example “send email” to a local file). The graph checkpoints to SQLite, and the side-effecting tool is gated behind an interrupt that waits for approve or reject. This repo is the test subject for the rest of Tier 1.",
+        "deliverable": "agent-lab repo with a runnable CLI demo and a 60-second terminal recording or GIF.",
+        "acceptance": [
+          "Kill the process mid-run, restart it, and the run resumes from the last checkpoint",
+          "The side-effecting tool never runs without an approval event (tested)",
+          "State is a typed schema with at least one reducer, not a loose dict",
+          "README has a diagram of the graph and says what each node does"
+        ]
+      },
+      "article": {
+        "title": "Workflow or agent? What a checkpointer actually buys you",
+        "angle": "A decision rule you can apply to your own use cases",
+        "detail": "Use agent-lab to explain the difference between a fixed workflow and an agent loop, and show what persistence and interrupts change in practice (resume, audit, approval).",
+        "acceptance": [
+          "States a clear rule for choosing workflow vs agent, with one example of each",
+          "Includes the crash-and-resume demo from the repo",
+          "Cites the Anthropic post and says where you disagree or where it didn't fit"
+        ]
+      },
+      "tierName": "Agentic stack",
+      "hours": 27,
+      "forecastEnd": "2027-04-11"
+    },
+    {
+      "order": 3,
+      "id": "s3",
+      "tier": 1,
+      "title": "Multi-agent orchestration",
+      "goal": "Be able to say, with numbers, when a supervisor with specialists beats a single agent and when it just costs more.",
+      "studyHours": 12,
+      "items": [
+        {
+          "id": "s3-patterns",
+          "label": "Re-read the orchestrator-workers and evaluator-optimizer patterns with your S2 agent in mind",
+          "hours": 2,
+          "url": "https://www.anthropic.com/engineering/building-effective-agents"
+        },
+        {
+          "id": "s3-supervisor",
+          "label": "LangGraph supervisor pattern: routing, handoffs, shared vs private state",
+          "hours": 5,
+          "url": "https://reference.langchain.com/python/langgraph-supervisor"
+        },
+        {
+          "id": "s3-command-send",
+          "label": "Command and Send APIs, and subgraphs for parallel fan-out",
+          "hours": 5,
+          "url": "https://langchain-ai.github.io/langgraph/"
+        }
+      ],
+      "project": {
+        "repo": "agent-lab",
+        "hours": 8,
+        "title": "Refactor agent-lab into a supervisor and two specialists, then measure it",
+        "detail": "Split the single agent into a supervisor plus two specialists. Write 10 fixed tasks and run both versions on them, recording success, latency and token cost. Keep both versions runnable so the comparison can be reproduced.",
+        "deliverable": "A comparison table in the README, with the 10 tasks and raw results committed as a CSV.",
+        "acceptance": [
+          "Both versions run from the same CLI flag (--mode single|multi)",
+          "Results include success rate, median latency and total tokens for each version",
+          "At least one task where multi-agent is worse, with a written explanation of why",
+          "The supervisor's routing decision is visible in the trace for every task"
+        ]
+      },
+      "article": {
+        "title": "I split my agent into three. It got slower. Here's the data.",
+        "angle": "Honest measurement beats architecture diagrams",
+        "detail": "Report your single vs multi-agent results and what drove the difference (extra LLM hops, context passing, routing mistakes). Say when you would still choose multi-agent.",
+        "acceptance": [
+          "Shows the table and states the sample size and its limits",
+          "Names the main cost driver with evidence from traces",
+          "Ends with a decision checklist, not a slogan"
+        ]
+      },
+      "tierName": "Agentic stack",
+      "hours": 23,
+      "forecastEnd": "2027-05-23"
+    },
+    {
+      "order": 4,
+      "id": "s4",
+      "tier": 1,
+      "title": "Tools and MCP",
+      "goal": "Design tools a model can use reliably, and expose them over MCP so any client can call them. Relevant directly to a team that builds evaluation tooling for others.",
+      "studyHours": 12,
+      "items": [
+        {
+          "id": "s4-tools",
+          "label": "Anthropic: “Writing tools for agents” — naming, descriptions, error messages, response size",
+          "hours": 2,
+          "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+        },
+        {
+          "id": "s4-mcp",
+          "label": "MCP concepts: servers, tools, resources, transports, and how a client discovers them",
+          "hours": 4,
+          "url": "https://modelcontextprotocol.io/"
+        },
+        {
+          "id": "s4-schemas",
+          "label": "Tool schemas with Pydantic: constraints that stop bad arguments before they run",
+          "hours": 3,
+          "url": "https://docs.pydantic.dev/latest/"
+        },
+        {
+          "id": "s4-lc-tools",
+          "label": "Using MCP tools from a LangGraph agent (MCP adapters, tool-calling loop)",
+          "hours": 3,
+          "url": "https://python.langchain.com/docs/introduction/"
+        }
+      ],
+      "project": {
+        "repo": "eval-results-mcp",
+        "hours": 8,
+        "title": "An MCP server that exposes evaluation results to an agent",
+        "detail": "Build a read-only MCP server over a folder of eval-run JSON files (make up a plausible format: run id, dataset, metric scores per example). Tools: list_runs, get_run_summary, compare_runs, find_regressions. Connect agent-lab to it and ask questions such as “did run B regress against run A?”.",
+        "deliverable": "eval-results-mcp repo plus a transcript of the agent answering three real questions through it.",
+        "acceptance": [
+          "Every tool has a Pydantic input model and rejects invalid input with a helpful message",
+          "Tool responses are bounded in size (pagination or summaries, never a full dump)",
+          "compare_runs reports the metric difference and says whether it is likely noise (use S10 once you have it, or flag as a TODO)",
+          "A test starts the server and calls each tool through an MCP client"
+        ]
+      },
+      "article": {
+        "title": "Five mistakes in my first MCP server",
+        "angle": "Tool design from the model's point of view",
+        "detail": "Describe five concrete things the agent got wrong because of how you designed the tools (vague names, huge outputs, unhelpful errors) and how you fixed each.",
+        "acceptance": [
+          "Each mistake has a before and after of the tool definition or response",
+          "At least one example transcript where the agent recovers thanks to a better error message",
+          "Links to the repo"
+        ]
+      },
+      "tierName": "Agentic stack",
+      "hours": 23,
+      "forecastEnd": "2027-07-04"
+    },
+    {
+      "order": 5,
+      "id": "s5",
+      "tier": 1,
+      "title": "Debugging and observability with LangSmith",
+      "goal": "Read a trace the way you read a stack trace. Know where an agent went wrong and prove the fix with a test.",
+      "studyHours": 13,
+      "items": [
+        {
+          "id": "s5-tracing",
+          "label": "LangSmith tracing: runs, metadata, tags, and filtering traces for failures",
+          "hours": 4,
+          "url": "https://docs.smith.langchain.com/"
+        },
+        {
+          "id": "s5-datasets",
+          "label": "LangSmith datasets and evaluators: turn a failure into a regression example",
+          "hours": 5,
+          "url": "https://docs.smith.langchain.com/"
+        },
+        {
+          "id": "s5-studio",
+          "label": "LangGraph Studio: stepping through a graph and editing state mid-run",
+          "hours": 2,
+          "url": "https://langchain-ai.github.io/langgraph/"
+        },
+        {
+          "id": "s5-prompts",
+          "label": "Prompt versioning with the Prompt Hub, and why prompts need version control",
+          "hours": 2,
+          "url": "https://docs.smith.langchain.com/"
+        }
+      ],
+      "project": {
+        "repo": "agent-lab",
+        "hours": 8,
+        "title": "The agent failure gallery",
+        "detail": "Deliberately break agent-lab six ways: a tool that errors in a loop, an invalid tool argument, state leaking between threads, a runaway recursion, prompt injection arriving through tool output, and a stale checkpoint after a schema change. For each, capture the trace, write the root cause, fix it, and add a regression test or dataset example.",
+        "deliverable": "A failures/ folder with six write-ups, each linking to a trace screenshot and the fixing commit.",
+        "acceptance": [
+          "Each failure has: symptom, trace evidence, root cause, fix, and a regression test",
+          "At least three failures are added to a LangSmith dataset and re-run after the fix",
+          "Recursion and loop failures are stopped by a limit, not by luck",
+          "README links the gallery with a one-line summary per failure"
+        ]
+      },
+      "article": {
+        "title": "Six ways my agent failed, and what each trace showed",
+        "angle": "Debugging as a method, not a list of bugs",
+        "detail": "Turn the failure gallery into a short field guide: for each failure, what you saw first, what the trace revealed, and the check that now prevents it.",
+        "acceptance": [
+          "Includes at least two annotated trace screenshots",
+          "Separates symptoms from root causes in every case",
+          "Ends with the three habits that found bugs fastest"
+        ]
+      },
+      "tierName": "Agentic stack",
+      "hours": 24,
+      "forecastEnd": "2027-08-15"
+    },
+    {
+      "order": 6,
+      "id": "s6",
+      "tier": 2,
+      "title": "Azure foundations and identity",
+      "goal": "Speak confidently about how Azure is organised and, above all, how code authenticates without secrets. This is the part interviewers and security teams probe first.",
+      "studyHours": 14,
+      "items": [
+        {
+          "id": "s6-account",
+          "label": "Set up your Azure account: subscription, a budget alert and cost guardrails, before you deploy anything",
+          "hours": 1,
+          "url": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets"
+        },
+        {
+          "id": "s6-arm",
+          "label": "Azure Resource Manager: tenants, subscriptions, resource groups, and how deployments are scoped",
+          "hours": 3,
+          "url": "https://learn.microsoft.com/azure/azure-resource-manager/management/overview"
+        },
+        {
+          "id": "s6-mi",
+          "label": "Managed identities: system-assigned vs user-assigned, and how RBAC role assignments work",
+          "hours": 4,
+          "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+        },
+        {
+          "id": "s6-dac",
+          "label": "DefaultAzureCredential: the credential chain locally vs in Azure",
+          "hours": 3,
+          "url": "https://learn.microsoft.com/python/api/azure-identity/azure.identity.defaultazurecredential"
+        },
+        {
+          "id": "s6-kv",
+          "label": "Key Vault: secrets, keys, access via RBAC instead of access policies",
+          "hours": 3,
+          "url": "https://learn.microsoft.com/azure/key-vault/general/overview"
+        }
+      ],
+      "project": {
+        "repo": "azure-identity-lab",
+        "hours": 8,
+        "title": "A service that reads a secret with no keys in code or env",
+        "detail": "Write a small Python service that reads a Key Vault secret using DefaultAzureCredential. Run it locally with your az login identity, then deploy it to a managed compute (Container Apps or App Service) with a managed identity and the narrowest role that works. Document every role assignment.",
+        "deliverable": "Repo with the service, a short ACCESS.md listing identities and roles, and the commands used.",
+        "acceptance": [
+          "No secret, key or connection string appears in code, config or git history",
+          "The identity has only the role it needs, scoped to the vault, not the subscription",
+          "ACCESS.md explains who can read the secret and how you verified that",
+          "You can explain what changes between local and deployed authentication"
+        ]
+      },
+      "article": {
+        "title": "No API keys in the repo: Azure identity for people who only used .env files",
+        "angle": "A mental-model bridge from environment variables to identities and roles",
+        "detail": "Explain managed identity and RBAC using the exact mistakes you made while setting it up (wrong scope, role propagation delay, local vs deployed credential).",
+        "acceptance": [
+          "Includes the credential chain diagram in your own words",
+          "Lists at least two errors you hit with the real error messages and fixes",
+          "Says what you would audit first in an unfamiliar Azure project"
+        ]
+      },
+      "tierName": "Azure",
+      "hours": 25,
+      "forecastEnd": "2027-09-26"
+    },
+    {
+      "order": 7,
+      "id": "s7",
+      "tier": 2,
+      "title": "Azure OpenAI and Foundry Agent Service",
+      "goal": "Know how Azure's managed model and agent runtime compares with the LangGraph stack you built in Tier 1, and where each one wins.",
+      "studyHours": 11,
+      "items": [
+        {
+          "id": "s7-foundry",
+          "label": "Foundry Agent Service: agents, threads, runs, tools, and knowledge",
+          "hours": 4,
+          "url": "https://learn.microsoft.com/azure/ai-foundry/agents/overview"
+        },
+        {
+          "id": "s7-aoai",
+          "label": "Azure OpenAI: deployments, quotas, regions, and content filter configuration",
+          "hours": 4,
+          "url": "https://learn.microsoft.com/azure/ai-services/openai/overview"
+        },
+        {
+          "id": "s7-auth",
+          "label": "Calling models and agents with Entra ID instead of API keys",
+          "hours": 3,
+          "url": "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+        }
+      ],
+      "project": {
+        "repo": "foundry-agent-port",
+        "hours": 8,
+        "title": "The same agent task on Foundry, compared with your LangGraph version",
+        "detail": "Pick one task from your S3 task set. Implement it on Foundry Agent Service using managed identity authentication, run the same inputs, and compare it with agent-lab on success, latency, cost, observability, and how much control you had.",
+        "deliverable": "A repo and a one-page comparison with a small results table.",
+        "acceptance": [
+          "Authentication uses Entra ID, not an API key",
+          "At least five tasks run through both implementations with recorded results",
+          "The comparison names two things Foundry made easier and two it made harder",
+          "Setup steps are scripted or documented well enough to repeat"
+        ]
+      },
+      "article": {
+        "title": "Same agent, two runtimes: LangGraph vs Azure AI Foundry",
+        "angle": "A comparison written for someone choosing, not a feature list",
+        "detail": "Report what actually differed when you ran the same task on both, and what you would choose for a regulated enterprise team versus a fast prototype.",
+        "acceptance": [
+          "Based on your own measurements, with the table included",
+          "Takes a position on when to pick each, with reasons",
+          "States what you could not test (for example scale or cost at volume)"
+        ]
+      },
+      "tierName": "Azure",
+      "hours": 22,
+      "forecastEnd": "2027-11-07"
+    },
+    {
+      "order": 8,
+      "id": "s8",
+      "tier": 2,
+      "title": "Infrastructure as Code: Bicep and Terraform",
+      "goal": "Describe, review and deploy infrastructure from code. Rabobank flagged this as important, so you need to read a template, spot problems, and explain a deployment plan.",
+      "studyHours": 12,
+      "items": [
+        {
+          "id": "s8-bicep",
+          "label": "Bicep overview: resources, parameters, modules, outputs, and how it compiles to ARM",
+          "hours": 3,
+          "url": "https://learn.microsoft.com/azure/azure-resource-manager/bicep/overview"
+        },
+        {
+          "id": "s8-path",
+          "label": "Microsoft Learn path: deploy and manage resources with Bicep (the first modules plus what-if)",
+          "hours": 6,
+          "url": "https://learn.microsoft.com/en-us/training/paths/bicep-deploy"
+        },
+        {
+          "id": "s8-tf",
+          "label": "IaC concepts and Terraform: state, plan/apply, and drift",
+          "hours": 3,
+          "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code"
+        }
+      ],
+      "project": {
+        "repo": "agent-infra",
+        "hours": 8,
+        "title": "Bicep for the agent platform from S6 and S7",
+        "detail": "Write Bicep that creates the resource group contents for your agent: user-assigned managed identity, Key Vault, a Log Analytics workspace, and role assignments. Use modules and a parameter file per environment (dev, test). Then rewrite one module in Terraform to feel the difference.",
+        "deliverable": "Repo with modules, parameter files, a GitHub Actions workflow that runs build and what-if, and a short DECISIONS.md.",
+        "acceptance": [
+          "bicep build and linting pass in CI",
+          "What-if output for dev and test is saved and reviewed in the pull request",
+          "No hard-coded names, IDs or secrets; everything comes from parameters",
+          "DECISIONS.md compares Bicep and Terraform for this case in your own words"
+        ]
+      },
+      "article": {
+        "title": "Bicep or Terraform for an AI team? What I'd choose and why",
+        "angle": "A decision for a specific team and cloud, not a general ranking",
+        "detail": "Compare the two on the module you wrote in both: readability, state handling, tooling, and what happens when the team uses more than one cloud.",
+        "acceptance": [
+          "Both snippets shown side by side",
+          "A clear recommendation for an Azure-only bank team and a different one for a multi-cloud team",
+          "Mentions state management and drift, not only syntax"
+        ]
+      },
+      "tierName": "Azure",
+      "hours": 23,
+      "forecastEnd": "2027-12-12"
+    },
+    {
+      "order": 9,
+      "id": "s9",
+      "tier": 2,
+      "title": "Regulated environments: monitoring, safety, networking",
+      "goal": "Know what a bank's security and risk teams will ask about an LLM service and which Azure control answers each question.",
+      "studyHours": 14,
+      "items": [
+        {
+          "id": "s9-otel",
+          "label": "Azure Monitor and Application Insights with OpenTelemetry for Python",
+          "hours": 4,
+          "url": "https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable"
+        },
+        {
+          "id": "s9-safety",
+          "label": "Azure AI Content Safety: categories, severity thresholds, prompt shields",
+          "hours": 3,
+          "url": "https://learn.microsoft.com/azure/ai-services/content-safety/overview"
+        },
+        {
+          "id": "s9-pe",
+          "label": "Private endpoints and network isolation for AI services",
+          "hours": 3,
+          "url": "https://learn.microsoft.com/azure/private-link/private-endpoint-overview"
+        },
+        {
+          "id": "s9-aml",
+          "label": "Azure Machine Learning basics: workspaces, jobs, and where they fit next to Foundry",
+          "hours": 4,
+          "url": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-ml"
+        }
+      ],
+      "project": {
+        "repo": "agent-observability-azure",
+        "hours": 8,
+        "title": "Instrument agent-lab with OpenTelemetry and a safety gate",
+        "detail": "Send traces from agent-lab to Application Insights through OpenTelemetry. Add an input and output check through Content Safety. Write KQL queries and a workbook for p95 latency, tokens per request, error rate and blocked requests.",
+        "deliverable": "Repo changes, a saved workbook or query pack, and screenshots of the traces and dashboard.",
+        "acceptance": [
+          "A single request produces one end-to-end trace including the model and tool calls",
+          "Blocked content is logged with the reason and never reaches the model",
+          "KQL queries are committed to the repo and documented",
+          "README states which data is logged and which is deliberately not (for example raw prompts)"
+        ]
+      },
+      "article": {
+        "title": "What a bank's security team will ask about your LLM service",
+        "angle": "A question-by-question checklist mapped to Azure controls",
+        "detail": "List the questions (identity, data location, logging, content risk, network, change control) and show which control or service in your project answers each, and where the gaps still are.",
+        "acceptance": [
+          "At least eight questions, each with the control and where you implemented it",
+          "An honest section on what your project does not cover",
+          "No claims about compliance certification you cannot back up"
+        ]
+      },
+      "tierName": "Azure",
+      "hours": 25,
+      "forecastEnd": "2028-01-30"
+    },
+    {
+      "order": 10,
+      "id": "s10",
+      "tier": 3,
+      "title": "Statistics for evaluation",
+      "goal": "Tell whether a score difference is real. Every claim your team makes about a metric rests on this.",
+      "studyHours": 12,
+      "items": [
+        {
+          "id": "s10-hyp",
+          "label": "Hypothesis testing, p-values, and confidence intervals: read the core chapters of Think Stats",
+          "hours": 4,
+          "url": "https://greenteapress.com/thinkstats2/html/index.html"
+        },
+        {
+          "id": "s10-boot",
+          "label": "The bootstrap and permutation tests with SciPy",
+          "hours": 3,
+          "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html"
+        },
+        {
+          "id": "s10-power",
+          "label": "Power and sample size: how many examples do you need to see a 3-point difference?",
+          "hours": 3,
+          "url": "https://www.statsmodels.org/stable/stats.html"
+        },
+        {
+          "id": "s10-multi",
+          "label": "Multiple comparisons: why testing 20 metrics finds a “win” by chance (Holm, Benjamini-Hochberg)",
+          "hours": 2,
+          "url": "https://www.statsmodels.org/stable/stats.html"
+        }
+      ],
+      "project": {
+        "repo": "eval-stats-kit",
+        "hours": 8,
+        "title": "A small library that says whether system B really beats system A",
+        "detail": "Given per-example scores for two systems on the same dataset, produce a paired bootstrap confidence interval for the difference, a permutation-test p-value, the sample size needed for a target effect, and Holm-corrected results across several metrics. Validate it on synthetic data where you know the truth.",
+        "deliverable": "Installable package with a CLI or function API, tests, and a notebook showing a worked example.",
+        "acceptance": [
+          "A simulation shows your 95% intervals contain the true difference about 95% of the time",
+          "With no true difference, false positives stay near the chosen alpha, including after correction",
+          "Handles ties, missing examples and unequal lengths with clear errors",
+          "README explains each output in plain language for a non-statistician"
+        ]
+      },
+      "article": {
+        "title": "Is your new prompt actually better? Confidence intervals for people who eyeball accuracy",
+        "angle": "Show how often a “win” on 50 examples is just noise",
+        "detail": "Use your simulation to show how wide the uncertainty is at typical eval sizes, and give a short procedure a team can follow before declaring an improvement.",
+        "acceptance": [
+          "Contains a chart of interval width against sample size",
+          "Gives a concrete rule of thumb with its assumptions stated",
+          "Links to eval-stats-kit"
+        ]
+      },
+      "tierName": "Evaluation depth and data science",
+      "hours": 23,
+      "forecastEnd": "2028-03-05"
+    },
+    {
+      "order": 11,
+      "id": "s11",
+      "tier": 3,
+      "title": "Data science workflow and classical ML",
+      "goal": "Own the standard DS practices a ResGen colleague will assume you know: baselines, pipelines, validation, leakage.",
+      "studyHours": 11,
+      "items": [
+        {
+          "id": "s11-intro",
+          "label": "Kaggle Learn: Intro to Machine Learning (models, validation, over/underfitting)",
+          "hours": 4,
+          "url": "https://www.kaggle.com/learn/intro-to-machine-learning"
+        },
+        {
+          "id": "s11-inter",
+          "label": "Kaggle Learn: Intermediate ML (pipelines, cross-validation, leakage)",
+          "hours": 5,
+          "url": "https://www.kaggle.com/learn/intermediate-machine-learning"
+        },
+        {
+          "id": "s11-rules",
+          "label": "Google's Rules of Machine Learning: the ones about metrics and launch",
+          "hours": 2,
+          "url": "https://developers.google.com/machine-learning/guides/rules-of-ml"
+        }
+      ],
+      "project": {
+        "repo": "classical-ml-lab",
+        "hours": 8,
+        "title": "A tabular prediction project done properly",
+        "detail": "Pick a public tabular dataset. Build a dummy baseline, then a scikit-learn Pipeline with preprocessing, then compare three model types with cross-validation. Use eval-stats-kit from S10 to say whether the best model truly beats the runner-up. Include a leakage audit.",
+        "deliverable": "Repo with a reproducible notebook or script, a fixed random seed, and a results table with intervals.",
+        "acceptance": [
+          "A dummy baseline is reported first, and every model is compared to it",
+          "All preprocessing happens inside the Pipeline, so no information leaks into validation folds",
+          "Metrics are chosen and justified for the problem (not accuracy by default)",
+          "A leakage audit section lists what you checked and what you found"
+        ]
+      },
+      "article": {
+        "title": "Three ways I got a great score for the wrong reason",
+        "angle": "Leakage and validation mistakes, shown with real numbers",
+        "detail": "Deliberately introduce three leaks in your project (scaling before the split, a target proxy feature, duplicate rows across folds) and show how much each inflates the score.",
+        "acceptance": [
+          "Shows score with and without each leak",
+          "Explains how you would detect each one in someone else's code",
+          "Links to the repo"
+        ]
+      },
+      "tierName": "Evaluation depth and data science",
+      "hours": 22,
+      "forecastEnd": "2028-04-16"
+    },
+    {
+      "order": 12,
+      "id": "s12",
+      "tier": 3,
+      "title": "Metric design and experiments",
+      "goal": "Design a metric another team can rely on: say what it measures, what it misses, and how it can be gamed.",
+      "studyHours": 10,
+      "items": [
+        {
+          "id": "s12-evals",
+          "label": "Hamel Husain: “Your AI Product Needs Evals”",
+          "hours": 2,
+          "url": "https://hamel.dev/blog/posts/evals/"
+        },
+        {
+          "id": "s12-field",
+          "label": "Hamel Husain: “A Field Guide to Rapidly Improving AI Products” (error analysis first)",
+          "hours": 3,
+          "url": "https://hamel.dev/blog/posts/field-guide/"
+        },
+        {
+          "id": "s12-skeval",
+          "label": "scikit-learn model evaluation: precision, recall, F-scores, ROC, and calibration",
+          "hours": 3,
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+        },
+        {
+          "id": "s12-ab",
+          "label": "A/B testing pitfalls: peeking, stopping early, and unequal groups",
+          "hours": 2,
+          "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html"
+        }
+      ],
+      "project": {
+        "repo": "metric-design-lab",
+        "hours": 8,
+        "title": "Choose between three candidate metrics using human labels",
+        "detail": "Pick one task (for example summary quality or answer correctness). Hand-label 50 outputs. Define three candidate metrics (for example exact match, embedding similarity, an LLM judge) and measure which agrees best with your labels, with confidence intervals. Write a one-page metric spec for the winner.",
+        "deliverable": "Repo with the labelled set, metric implementations, agreement results, and METRIC_SPEC.md.",
+        "acceptance": [
+          "Agreement with human labels is reported with intervals, not a single number",
+          "METRIC_SPEC.md states what it measures, what it ignores, and at least two ways to game it",
+          "At least five cases where the best metric still disagrees with you are shown and explained",
+          "Includes a recommendation on how many labelled examples a team would need to trust it"
+        ]
+      },
+      "article": {
+        "title": "A metric is a claim: how I check whether an evaluation metric is any good",
+        "angle": "A short method a team can reuse before adopting a metric",
+        "detail": "Describe the procedure you used (label, compare, quantify uncertainty, document failure modes) with your results as the worked example.",
+        "acceptance": [
+          "A reusable checklist of five to seven steps",
+          "Uses your real disagreement cases as examples",
+          "Mentions Goodhart's law and one way you'd monitor for it"
+        ]
+      },
+      "tierName": "Evaluation depth and data science",
+      "hours": 21,
+      "forecastEnd": "2028-05-21"
+    },
+    {
+      "order": 13,
+      "id": "s13",
+      "tier": 3,
+      "title": "LLM-as-judge and agent trajectory evaluation",
+      "goal": "Use an LLM as an evaluator without fooling yourself: calibrate it against humans and know its biases.",
+      "studyHours": 11,
+      "items": [
+        {
+          "id": "s13-yan",
+          "label": "Eugene Yan: “Evaluating the Effectiveness of LLM-Evaluators”",
+          "hours": 3,
+          "url": "https://eugeneyan.com/writing/llm-evaluators/"
+        },
+        {
+          "id": "s13-hamel",
+          "label": "Hamel Husain: “Creating an LLM-as-a-Judge That Drives Business Results”",
+          "hours": 3,
+          "url": "https://hamel.dev/blog/posts/llm-judge/"
+        },
+        {
+          "id": "s13-mtbench",
+          "label": "Zheng et al., “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena” — read the bias sections",
+          "hours": 2,
+          "url": "https://arxiv.org/abs/2306.05685"
+        },
+        {
+          "id": "s13-traj",
+          "label": "Evaluating agent trajectories: tool-call correctness and path checks, not just final answers",
+          "hours": 3,
+          "url": "https://docs.smith.langchain.com/"
+        }
+      ],
+      "project": {
+        "repo": "judge-calibration",
+        "hours": 8,
+        "title": "Calibrate an LLM judge against 60 human labels",
+        "detail": "Build an LLM judge for agent-lab outputs. Hand-label 60 runs. Measure agreement (Cohen's kappa) plus true-positive and true-negative rates. Test position bias by swapping answer order and verbosity bias by padding answers. Iterate the judge prompt and show the improvement. Add one trajectory check that inspects the tool-call sequence.",
+        "deliverable": "Repo with judge prompts per version, the labelled set, and a calibration report.",
+        "acceptance": [
+          "Judge versions are compared on the same labelled set with intervals",
+          "Position and verbosity bias are each measured, with the effect size reported",
+          "Failures are reported as TPR and TNR, not just overall accuracy",
+          "The trajectory check catches a seeded wrong-tool-call case"
+        ]
+      },
+      "article": {
+        "title": "Can you trust your LLM judge? I measured mine against 60 human labels",
+        "angle": "Calibration results, including the embarrassing ones",
+        "detail": "Report agreement, biases found, and what prompt changes helped or did not. End with the conditions under which you would let the judge run unattended.",
+        "acceptance": [
+          "Includes a bias test with swapped order and padded answers",
+          "States agreement with uncertainty",
+          "Gives a go/no-go rule for putting the judge into CI"
+        ]
+      },
+      "tierName": "Evaluation depth and data science",
+      "hours": 22,
+      "forecastEnd": "2028-07-02"
+    },
+    {
+      "order": 14,
+      "id": "s14",
+      "tier": 3,
+      "title": "Evaluation frameworks other teams can adopt",
+      "goal": "This is the ResGen job: build the thing other teams use to evaluate their models, with datasets, metrics, thresholds, reports and CI.",
+      "studyHours": 12,
+      "items": [
+        {
+          "id": "s14-chip",
+          "label": "Chip Huyen, AI Engineering: the evaluation chapters (methodology, judges, pipelines)",
+          "hours": 4,
+          "url": "https://www.oreilly.com/library/view/ai-engineering/9781098166298/"
+        },
+        {
+          "id": "s14-ci",
+          "label": "Evals in CI: gating a pull request on a regression, using Promptfoo or pytest as the runner",
+          "hours": 3,
+          "url": "https://www.promptfoo.dev/docs/"
+        },
+        {
+          "id": "s14-cards",
+          "label": "Model Cards for Model Reporting: how to document what a model or metric is for",
+          "hours": 2,
+          "url": "https://arxiv.org/abs/1810.03993"
+        },
+        {
+          "id": "s14-golden",
+          "label": "Golden datasets: versioning, coverage, and avoiding contamination (re-read the Field Guide sections)",
+          "hours": 3,
+          "url": "https://hamel.dev/blog/posts/field-guide/"
+        }
+      ],
+      "project": {
+        "repo": "eval-framework",
+        "hours": 8,
+        "title": "A small eval framework a different team could pick up",
+        "detail": "A library and CLI where a team declares an eval suite in YAML (dataset, metrics, thresholds). Metrics are pluggable: exact match, regex, your LLM judge from S13, and the statistics from S10. It writes a JSON and Markdown report with confidence intervals and exits non-zero on a regression, so it can gate CI. Include an example suite for agent-lab.",
+        "deliverable": "Repo with docs a stranger can follow, an example suite, and a GitHub Actions workflow that runs it.",
+        "acceptance": [
+          "A new team can add a suite by writing YAML only, with no code changes",
+          "Reports show intervals and say when a difference is not significant",
+          "A deliberately worse model version makes CI fail, and the failure message says why",
+          "Dataset and metric versions are recorded in every report"
+        ]
+      },
+      "article": {
+        "title": "Designing an eval framework other teams will actually use",
+        "angle": "Interface and adoption decisions, from a framework builder's view",
+        "detail": "Explain the design choices that make a framework usable by people who are not you: declarative config, defaults, readable failures, versioning. Say what you cut.",
+        "acceptance": [
+          "Shows the YAML and the report side by side",
+          "Lists three design decisions with the alternative you rejected",
+          "Describes how you tested it as if you were a new user"
+        ]
+      },
+      "tierName": "Evaluation depth and data science",
+      "hours": 23,
+      "forecastEnd": "2028-08-06"
+    },
+    {
+      "order": 15,
+      "id": "s15",
+      "tier": 3,
+      "title": "Evaluation tooling shoot-out",
+      "goal": "Know the main tools well enough to recommend one for a given team, and say where Foundry's evaluators fit in an Azure bank.",
+      "studyHours": 15,
+      "items": [
+        {
+          "id": "s15-ragas",
+          "label": "Ragas: RAG metrics such as faithfulness and context precision",
+          "hours": 3,
+          "url": "https://docs.ragas.io/"
+        },
+        {
+          "id": "s15-deepeval",
+          "label": "DeepEval: pytest-style LLM and agent tests",
+          "hours": 3,
+          "url": "https://deepeval.com/docs/introduction"
+        },
+        {
+          "id": "s15-foundry",
+          "label": "Foundry evaluators and the Azure AI Evaluation SDK",
+          "hours": 3,
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/built-in-evaluators"
+        },
+        {
+          "id": "s15-foundry-run",
+          "label": "Running a Foundry evaluation on a dataset",
+          "hours": 2,
+          "url": "https://learn.microsoft.com/azure/foundry/how-to/evaluate-generative-ai-app"
+        },
+        {
+          "id": "s15-langfuse",
+          "label": "Langfuse: tracing and evals, self-hosting options",
+          "hours": 2,
+          "url": "https://langfuse.com/docs"
+        },
+        {
+          "id": "s15-phoenix",
+          "label": "Arize Phoenix: OpenTelemetry-based tracing and evaluation",
+          "hours": 2,
+          "url": "https://docs.arize.com/phoenix"
+        }
+      ],
+      "project": {
+        "repo": "eval-shootout",
+        "hours": 8,
+        "title": "One dataset, four evaluation tools",
+        "detail": "Take a 30-example dataset and run it through LangSmith evaluators, Ragas, DeepEval, and Foundry evaluators. Compare score agreement between tools, setup effort, CI fit, custom-metric support, and cost. Optionally trace the same run in Langfuse and Phoenix.",
+        "deliverable": "Repo with one runner per tool, a results table, and a recommendation matrix.",
+        "acceptance": [
+          "Same dataset and inputs for every tool, with the scripts committed",
+          "Score agreement between tools is quantified, and at least one disagreement is explained",
+          "Recommendation matrix covers CI fit, custom metrics, data residency and cost",
+          "States what you would pick for a bank team on Azure, with reasons"
+        ]
+      },
+      "article": {
+        "title": "Four eval tools, one dataset: where they agree and where they don't",
+        "angle": "A comparison anchored in numbers from your own run",
+        "detail": "Show the agreement table and walk through the biggest disagreement and its cause. Finish with a short recommendation by team type.",
+        "acceptance": [
+          "Includes the table and the shared dataset description",
+          "Explains at least one disagreement in terms of how each tool computes the metric",
+          "A recommendation per team type (startup, bank on Azure, research team)"
+        ]
+      },
+      "tierName": "Evaluation depth and data science",
+      "hours": 26,
+      "forecastEnd": "2028-09-24"
+    }
+  ],
+  "tier4": [
+    {
+      "order": 16,
+      "id": "b1",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "Python depth and design patterns",
+      "goal": "The Python you left out of Sprint 1: object model, packaging, patterns, clean design.",
+      "itemIds": [
+        "py-oop-decorators",
+        "py-dunders-closures",
+        "py-packaging",
+        "design-patterns",
+        "solid-clean-code"
+      ],
+      "projectHours": 8,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 17,
+      "id": "b2",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "Data pipelines and quality",
+      "goal": "Pandas depth, ETL patterns, and validating data before it reaches a model.",
+      "itemIds": [
+        "pandas-numpy",
+        "data-pipelines",
+        "data-quality"
+      ],
+      "projectHours": 8,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 18,
+      "id": "b3",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "PostgreSQL deep dive",
+      "goal": "Indexing, query plans, transactions and migrations.",
+      "itemIds": [
+        "sql-fundamentals-refresh",
+        "pg-indexing",
+        "pg-transactions",
+        "pg-migrations"
+      ],
+      "projectHours": 8,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 19,
+      "id": "b5",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "Docker deep dive",
+      "goal": "Smaller images, better caching, multi-service Compose setups.",
+      "itemIds": [
+        "docker-refresher",
+        "docker-image-size",
+        "docker-compose"
+      ],
+      "projectHours": 8,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 20,
+      "id": "b4",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "ClickHouse",
+      "goal": "Columnar analytics, and when it beats Postgres.",
+      "itemIds": [
+        "clickhouse-fundamentals"
+      ],
+      "projectHours": 8,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 21,
+      "id": "b6",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "Kubernetes and distributed-systems vocabulary",
+      "goal": "Run your agent on a cluster, plus queue, search and system-design basics.",
+      "itemIds": [
+        "k8s-fundamentals",
+        "k8s-config",
+        "k8s-scaling",
+        "eventdriven-skim",
+        "elastic-skim",
+        "sysdesign-skim"
+      ],
+      "projectHours": 8,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 22,
+      "id": "b9",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "Security and compliance agent, part 1",
+      "goal": "Start the OWASP-mapped open-source security agent.",
+      "itemIds": [
+        "owasp-llm",
+        "owasp-agentic"
+      ],
+      "projectHours": 22,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 23,
+      "id": "b10",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "Security and compliance agent, part 2",
+      "goal": "Custom checks and the excessive-agency auditor.",
+      "itemIds": [],
+      "projectHours": 22,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 24,
+      "id": "b11",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "Security and compliance agent, part 3",
+      "goal": "Harden, containerize and deploy the agent.",
+      "itemIds": [],
+      "projectHours": 15,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 25,
+      "id": "b8",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "RAG: vector database breadth",
+      "goal": "Qdrant and Weaviate next to pgvector, with a recall and latency benchmark.",
+      "itemIds": [
+        "qdrant-quickstart",
+        "weaviate-academy"
+      ],
+      "projectHours": 17,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 26,
+      "id": "b7",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "What is happening underneath",
+      "goal": "CPython internals, the GIL, memory, and OS and networking fundamentals.",
+      "itemIds": [
+        "cpython-internals",
+        "os-networking-fundamentals"
+      ],
+      "projectHours": 8,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 27,
+      "id": "b12",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "Fine-tuning an embedding model",
+      "goal": "Transformer basics, quantization, and contrastive fine-tuning for your RAG corpus.",
+      "itemIds": [
+        "transformer-arch",
+        "weights-quant",
+        "embedding-finetune"
+      ],
+      "projectHours": 10,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 28,
+      "id": "b13",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "Fine-tuning an open-weight LLM",
+      "goal": "SFT, DPO and parameter-efficient fine-tuning, plus hosting basics.",
+      "itemIds": [
+        "dlai-posttraining",
+        "hosting-skim"
+      ],
+      "projectHours": 12,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 29,
+      "id": "b14",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "Reasoning model internals",
+      "goal": "Chain-of-thought, self-reflection and test-time compute.",
+      "itemIds": [
+        "reasoning-internals"
+      ],
+      "projectHours": 8,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 30,
+      "id": "b15",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "LangGraph Platform and sandbox runtimes",
+      "goal": "Framework-native deployment, and where sandboxed code execution fits.",
+      "itemIds": [
+        "langgraph-platform",
+        "sandbox-skim"
+      ],
+      "projectHours": 8,
+      "articleHours": 3,
+      "parked": false,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    },
+    {
+      "order": 31,
+      "id": "b16",
+      "tier": 4,
+      "tierName": "Breadth and depth",
+      "title": "AWS Bedrock",
+      "goal": "Parked until an AWS account is possible. Not counted in totals.",
+      "itemIds": [
+        "bedrock-docs",
+        "bedrock-labs",
+        "cloud-interview-prep"
+      ],
+      "projectHours": 10,
+      "articleHours": 3,
+      "parked": true,
+      "note": "Item details (labels, hours, links) live in the original tracker HTML; ask Maede for rabobank-learning-tracker.html"
+    }
+  ],
+  "radarSources": [
+    [
+      "Anthropic Engineering",
+      "https://www.anthropic.com/engineering"
+    ],
+    [
+      "LangChain blog",
+      "https://blog.langchain.com/"
+    ],
+    [
+      "Latent Space",
+      "https://www.latent.space/"
+    ],
+    [
+      "Simon Willison",
+      "https://simonwillison.net/"
+    ],
+    [
+      "Microsoft Foundry blog",
+      "https://devblogs.microsoft.com/foundry/"
+    ],
+    [
+      "Hamel Husain",
+      "https://hamel.dev/"
+    ],
+    [
+      "Eugene Yan",
+      "https://eugeneyan.com/"
+    ],
+    [
+      "Hugging Face blog",
+      "https://huggingface.co/blog"
+    ],
+    [
+      "The Pragmatic Engineer",
+      "https://newsletter.pragmaticengineer.com/"
+    ]
+  ]
+}

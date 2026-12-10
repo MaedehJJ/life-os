@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 2027 Wheel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and personal: a calm, motivating year planner
+   IDEA a garden almanac: the wheel is a flower, the quarters are seasons ("romanticize every season")
+   PICTURE a nine-petal flower; each petal's length is today's score, a dashed petal shows the 2027 target
+   COLOUR deep moss field for the vision, white ground, one flower colour per area, marigold for what to push
+   TYPE Fraunces for titles and the letter, Manrope for everything else
+   LAYOUT laptop: vision band, then wheel beside its list, then four seasons; phone: one column in that order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12150e);--ink:light-dark(#1c2315,#eaeee0);--muted:light-dark(#566050,#a9b29b);--line:light-dark(#e1e6d8,#2d3526);--panel:light-dark(#f4f6ef,#1a1f14);--moss:light-dark(#2d3a22,#1c2616);--onmoss:#eef2e3;--onmoss2:#bfcaa9;--gold:#e3a72f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,56px)}
+h2{font-size:clamp(28px,3.6vw,38px)}
+h3{font-size:20px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.hero{background:var(--moss);color:var(--onmoss)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.letter{font-family:Fraunces,Georgia,serif;font-size:clamp(17px,1.6vw,19px);line-height:1.6;max-width:62ch}
+.letter p{margin:0 0 14px}
+.letter p:first-child{font-size:clamp(20px,2vw,24px);line-height:1.35}
+.sign{color:var(--onmoss2);font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.14);border-radius:14px;overflow:hidden;margin-top:6px}
+.stat{background:var(--moss);padding:18px 18px 16px}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(28px,3vw,36px);line-height:1.1;white-space:nowrap}
+.stat span{color:var(--onmoss2);font-size:14px}
+.note{color:var(--onmoss2);font-size:13px;margin:12px 0 0}
+.wheelband .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.fig{position:relative;min-height:520px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.petal{cursor:pointer}
+.petal .now{transition:opacity .2s}
+.petal:hover .now,.petal:focus .now{opacity:1!important}
+.petal:focus{outline:none}
+.petal:focus .tip{stroke:var(--ink);stroke-width:2}
+.lede{color:var(--muted);margin:10px 0 18px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{border-bottom:1px solid var(--line)}
+.rows button{display:grid;grid-template-columns:12px minmax(0,8.5em) minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:48px;padding:8px 4px;background:none;border:0;text-align:left;cursor:pointer}
+.rows button:hover{background:var(--panel)}
+.dot{width:12px;height:12px;border-radius:50%}
+.nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meter{position:relative;height:10px;background:var(--panel);border-radius:6px}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.meter u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);text-decoration:none}
+.sc{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;color:var(--muted)}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--gold);color:#2a1e05;margin-left:6px}
+.seasons{background:var(--panel)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);border-radius:22px;cursor:pointer;font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.season{background:var(--bg);border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.shead{padding:16px 18px 14px;color:#1d2416;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.shead h3{font-size:24px}
+.shead small{grid-column:1;font-size:14px;font-weight:500;opacity:.8}
+.shead svg{grid-row:1/3;grid-column:2;width:44px;height:44px}
+.items{list-style:none;margin:0;padding:8px 10px 14px;flex:1}
+.items li{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;font-size:15px;line-height:1.4;cursor:pointer}
+.items li:hover{background:var(--panel)}
+.items li .dot{flex:none;margin-top:5px}
+.items li.gate{cursor:default;font-weight:700;margin-top:6px;border-top:1px dashed var(--line);border-radius:0;padding-top:12px}
+.items li.gate:hover{background:none}
+.diamond{flex:none;width:11px;height:11px;margin-top:5px;transform:rotate(45deg);border:2px solid var(--ink)}
+.items li.dim{opacity:.22}
+.empty{color:var(--muted);font-size:14px;padding:8px}
+#detail{display:none}
+body.open #detail{display:block}
+body.open .main{display:none}
+.dhead{color:#fff;padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(255,255,255,.18);border:0;color:#fff;font-weight:700;cursor:pointer;margin-bottom:22px}
+.dtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.big{font-family:Fraunces,Georgia,serif;font-size:clamp(48px,8vw,88px);line-height:1;white-space:nowrap}
+.big small{font-size:.4em;opacity:.85;margin-left:8px}
+.looks{font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2.2vw,26px);line-height:1.35;max-width:40ch;margin:18px 0 0}
+.dbody .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.dbody h3{margin-bottom:10px}
+.dbody ul{margin:0;padding-left:20px}
+.dbody li{margin-bottom:8px}
+.dbody p{margin:0 0 14px}
+.tg{margin-bottom:16px!important}
+.tg li::marker{color:var(--gold)}
+.when{list-style:none;padding:0!important}
+.when li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding:8px 0;margin:0!important}
+.when b{white-space:nowrap}
+.dbody .pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.pn button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.months{background:var(--bg)}
+.mtop{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.sync{color:var(--muted);font-size:14px;margin:0}
+.summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0 26px}
+.sum{background:var(--panel);border-radius:14px;padding:14px 16px}
+.sum b{display:block;font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum span{font-size:14px;color:var(--muted)}
+.sum .bar{height:6px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
+.sum .bar i{display:block;height:100%;background:var(--moss)}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.month{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.month.next{box-shadow:0 0 0 2px var(--gold)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;color:#1d2416}
+.mhead h3{font-size:22px}
+.mhead small{font-size:13px;font-weight:500;opacity:.8;display:block}
+.ring{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.ring svg{width:34px;height:34px}
+.mbody{padding:6px 12px 12px}
+.ln{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;border-bottom:1px solid var(--line);font-size:15px}
+.ln:last-child{border-bottom:0}
+.ln .lab{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer;line-height:1.35;padding:6px 0}
+.ln input[type=checkbox]{appearance:none;width:22px;height:22px;flex:none;border:2px solid var(--muted);border-radius:6px;margin:0;display:grid;place-items:center;cursor:pointer;background:var(--bg)}
+.ln input[type=checkbox]:checked{background:var(--moss);border-color:var(--moss)}
+.ln input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.ln.done .lab span{color:var(--muted);text-decoration:line-through}
+.ctr{display:flex;align-items:center;gap:6px;flex:none}
+.ctr button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:18px;line-height:1;cursor:pointer}
+.ctr output{min-width:3.4em;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.sv{display:block;padding:10px 0 6px}
+.sv .t{font-size:14px;color:var(--muted);margin-bottom:6px}
+.sv .t b{color:var(--ink)}
+.sv label{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.sv input{font:inherit;font-size:16px;width:8em;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.sv .diff{font-size:13px;font-weight:700;white-space:nowrap}
+.sv .diff.up{color:#3f7a2e}.sv .diff.down{color:#b34a2b}
+.pots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.pots div{background:var(--panel);border-radius:10px;padding:8px 8px 7px}
+.pots span{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
+.pots b{display:block;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pots small{display:block;font-size:11.5px;color:var(--muted);line-height:1.2}
+.pots .tot{background:var(--moss);color:var(--onmoss)}
+.pots .tot span{color:var(--onmoss2)}
+.oneoff{font-size:13px;color:var(--muted);margin:8px 0 0;font-weight:700}
+@media(max-width:1000px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.mgrid{grid-template-columns:minmax(0,1fr)}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.dbody .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap,.wheelband .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}}
+@media(max-width:600px){.grid4,.dbody .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:360px}.dtop{grid-template-columns:minmax(0,1fr)}.rows button{grid-template-columns:12px minmax(0,7em) minmax(0,1fr) auto;gap:8px}.tag{display:none}}
+@media(prefers-reduced-motion:reduce){.petal .now{transition:none}}
+</style>
+</head>
+<body>
+<div class="main">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>My 2027</h1>
+      <div class="letter" style="margin-top:22px">
+        <p>It's December 2027, and our life in the Netherlands finally feels like ours.</p>
+        <p>I wake at seven in our sage and olive home in Utrecht. Three mornings a week I run before the city is busy, then I spend an hour on my roadmap before work. Training is simply what I do now: the gym two or three times a week, and a run on the mornings I'm home.</p>
+        <p>At Rabobank I do work I'm proud of, I gave a talk at a meetup, and twelve videos of our life and travels are online. Ali and I saw six new countries this year, from Venice to the fjords of Norway. We have six months of costs set aside, our money is invested, and Japan is already on its way.</p>
+        <p>I didn't wait for life to start. I lived the small moments, in every season.</p>
+        <p class="sign">Maede</p>
+      </div>
+    </div>
+    <div>
+      <div class="stats" id="stats"></div>
+      <p class="note">Money figures assume Ali starts in February at €90k gross without the 30% ruling (about €4,150 net a month), and a 6-month buffer of about €23k.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band wheelband" aria-labelledby="wh">
+  <div class="wrap">
+    <div class="fig"><svg id="wheel" role="img" aria-label="Wheel of life: today's score and the 2027 target for nine areas"></svg></div>
+    <div>
+      <h2 id="wh">Where I am, where I'm going</h2>
+      <p class="lede">The filled petal is today, the dashed one is December 2027. Open an area to see its plan.</p>
+      <ul class="rows" id="rows"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band seasons" aria-labelledby="sh">
+  <div class="wrap">
+    <h2 id="sh">The year, season by season</h2>
+    <div class="chips" id="chips" role="group" aria-label="Show one area"></div>
+    <div class="grid4" id="quarters"></div>
+  </div>
+</section>
+<section class="band months" aria-labelledby="mh">
+  <div class="wrap">
+    <div class="mtop">
+      <div><h2 id="mh">Month by month</h2><p class="lede" style="margin-bottom:0">The fixed monthly numbers, plus each month's one-offs. Tick things off as they happen.</p></div>
+      <p class="sync" id="sync">Loading your progress…</p>
+    </div>
+    <div class="summary" id="summary"></div>
+    <div class="mgrid" id="mgrid"></div>
+    <p class="note" style="color:var(--muted)">Savings targets are the running total of buffer, investments and the Japan fund, assuming Ali starts in February. With two incomes, about €4,800 a month is put away: €4,000 to the buffer or investments and €800 to the travel fund, which pays for every trip. What's left covers yearly bills and surprises. In Q1, €500 a month goes to finishing the house, so the buffer gets less. Figures are month-end balances; trip costs are rough estimates for two.</p>
+  </div>
+</section>
+</div>
+
+<div id="detail" aria-live="polite"></div>
+
+<script>
+{
+const AREAS=[
+{id:'health',targets:["2–3 gym sessions a week, about 9–12 a month", "Run 5 km without stopping by the end of June", "Run 5 km in under 30 minutes by December", "+15–20% on 3 lifts against a January baseline, re-tested in June and December"],nice:["Tennis or swimming on Saturdays from April"],name:'Health',now:3,to:7,role:'Push',col:'#d9583b',looks:'Strong, rested and moving most days. Training is simply what I do.',goal:'Train 2–3 times a week, coaching myself, and with Ali when we can.',habits:['Gym 2–3 times a week, ideally Mon, Wed and Fri: an hour of strength, then cardio','A 20–30 minute run outside on Mon, Wed and Fri mornings','Enough sleep that the 7:00 alarm feels easy'],done:'I average 2–3 sessions a week across the year, with no gap longer than two weeks except holidays.'},
+{id:'creativity',targets:["12 videos online, Entry 01 by 31 March", "A Sunday creative block most weeks, about 40 in the year"],name:'Creativity',now:3,to:6,role:'Push',col:'#e3a72f',looks:'The channel is live, and I still love making videos.',goal:'One video a month: 12 in the year, starting with Entry 01 by the end of March.',habits:['A Sunday creative block of 2–3 hours for filming and editing','DIY puzzles with Ali, just for play','Every trip becomes a video'],done:'12 videos are published, and I still enjoy making them in December.'},
+{id:'growth',targets:["About 200 roadmap hours: through sprint 8, Infrastructure as Code", "A project shipped and an article published for every sprint finished", "About 80 curiosity-box sessions", "A written investing plan by June", "An answer from Rabobank on Dutch lessons by the end of January"],name:'Growth',now:3,to:6,role:'Push',col:'#6f8f3a',looks:'I learn something every week again, and it feels like curiosity, not homework.',goal:'Follow my AI Engineering Roadmap, learn how money works here, and keep a curiosity box.',habits:['Roadmap for an hour before work, 4 of 5 weekdays, never on weekends','One of the five study hours a week is the weekly radar: news, one new tool, a verdict','Curiosity box: two 30-minute sessions a week on anything','Books and NotebookLM podcasts on Dutch and international markets','Dutch lessons, if Rabobank pays for them'],done:'I\'m on track with my roadmap milestones, and we have a written investing plan by June.'},
+{id:'career',targets:["A permanent contract by the end of Q3", "1 internal demo by Q3 and 1 meetup talk by Q4", "12 meetups and 12 LinkedIn posts"],name:'Career',now:8,to:8,role:'Steady',col:'#3e6b4f',looks:'Excellent, visible work, and a permanent contract.',goal:'Earn a permanent contract at Rabobank.',habits:['An internal demo or knowledge session by Q3','One tech meetup a month, talking to at least two new people','One LinkedIn post a month','A talk at a meetup by Q4'],done:'The contract is permanent by the end of Q3. If it isn\'t, I start looking for a new job right away.'},
+{id:'finances',targets:["A 6-month buffer of €23k by July", "About €18.6k invested by December", "A €6k Japan fund by December", "Q1 house spending within €1,500"],name:'Finances',now:6,to:8,role:'Steady',col:'#2f7a72',looks:'A full safety net, our money working for us, and Japan already funded.',goal:'A 6-month buffer first, then invest every month.',habits:['Budget check-in on the last date night of each month','€4,000 a month to the buffer until it reaches about €23k, then to investments','€800 a month to a travel fund that pays for every trip','From October, €2,000 a month to the Japan fund'],done:'The 6-month buffer is full in July, and investing has started.'},
+{id:'relationship',targets:["45 or more date nights", "Every trip planned together", "Ali's 2027 wheel done in December"],name:'Relationship',now:9,to:9,role:'Steady',col:'#d17a8c',looks:'Still each other\'s favourite person, with time that\'s only ours.',goal:'Protect our time together.',habits:['Date night every Friday, never skipped for work','Training together when we can','Planning every trip together','A wheel-of-life session for Ali\'s 2027 in December'],done:'We still look forward to Fridays in December.'},
+{id:'social',targets:["12 meetups", "No friend quota, on purpose"],name:'Social',now:7,to:8,role:'Steady',col:'#8e7bb5',looks:'A few real friends here, and close ties back home.',goal:'Build a community in the Netherlands without forcing it.',habits:['One tech meetup a month','Say yes to invitations, with no weekly quota','Video calls with family and friends back home in free evenings','Time with my uncle'],done:'There are people here I can call on a Saturday.'},
+{id:'travel',targets:["6 new countries: 10 of my 30", "About 9–11 leave days, keeping two weeks for Japan 2028"],name:'Fun and travel',short:'Travel',now:5,to:7,role:'Steady',col:'#4f8dbf',looks:'Six new countries, each one a memory and a video.',goal:'6 new countries in 2027: one trip every two months.',habits:['One trip every two months, mostly long weekends','Book Norway only after the 31 March checkpoint','All trips stay inside Schengen: no visas this year','Keep enough leave for two weeks in Japan in spring 2028'],done:'Belgium, Italy, Norway, France, Austria and Germany: 10 of my 30 countries.'},
+{id:'home',targets:["Finished by 31 March", "Within the €1,500 Q1 budget", "A creative corner and a filming corner"],name:'Home',now:4,to:8,role:'Q1 project',col:'#a8744f',looks:'A calm, cozy home that feels like us.',goal:'Finish the Utrecht house by the end of March.',habits:['The park and olive palette: oat, sage, olive, moss and clay','A creative corner for editing and puzzles','A filming corner with good light','After March, one small improvement a month at most'],done:'By April, every room feels finished.'}];
+const SEASONS=[
+{q:1,name:'Winter',theme:'Settle',months:'Jan to Mar',col:'#cfdbe6'},
+{q:2,name:'Spring',theme:'Build',months:'Apr to Jun',col:'#d6e6bd'},
+{q:3,name:'Summer',theme:'Explore',months:'Jul to Sep',col:'#f4d98e'},
+{q:4,name:'Autumn',theme:'Consolidate',months:'Oct to Dec',col:'#ebc2a2'}];
+const ITEMS=[
+{q:1,a:'home',t:'Finish the house within a €1,500 budget: textiles, lighting, plants and the creative corner'},
+{q:1,a:'health',t:'Gym 2–3 times a week, back in routine'},
+{q:1,a:'health',t:'Test 3 lifts in the first week of January'},
+{q:1,a:'creativity',t:'Videography course on Saturday mornings'},
+{q:1,a:'creativity',t:'Entry 01, the Netherlands, live by the end of March'},
+{q:1,a:'social',t:'First tech meetup in Utrecht or Amsterdam'},
+{q:1,a:'finances',t:'Ali starts work in February; the buffer reaches about €12.5k'},
+{q:1,a:'travel',t:'Belgium in February'},
+{q:1,a:'growth',t:'Roadmap sprints 1–2: Python for agent work, then LangChain and LangGraph'},
+{q:1,a:'growth',t:'Ask Rabobank about paid Dutch lessons'},
+{q:1,gate:1,t:'31 March checkpoint: is Ali\'s contract signed?'},
+{q:2,a:'health',t:'Run 5 km without stopping by the end of June'},
+{q:2,a:'health',t:'Nice to have: tennis or swimming on Saturdays'},
+{q:2,a:'health',t:'Re-test the 3 lifts in June'},
+{q:2,a:'travel',t:'Venice on the King\'s Day weekend, 24–27 April'},
+{q:2,a:'travel',t:'Norway in June'},
+
+{q:2,a:'growth',t:'Roadmap sprints 3–4: multi-agent orchestration, then tools and MCP'},
+{q:2,a:'growth',t:'Investing plan written with Ali by June'},
+{q:2,a:'finances',t:'Travel fund pays for Venice and Norway'},{q:2,a:'finances',t:'First Dutch tax return filed by 1 July'},
+
+{q:2,gate:1,t:'Mid-year review'},
+{q:3,a:'travel',t:'Paris, a summer weekend by train'},
+{q:3,a:'travel',t:'Vienna in September'},
+{q:3,a:'travel',t:'Surf lesson on the Dutch coast'},
+
+{q:3,a:'growth',t:'Roadmap sprints 5–6: LangSmith observability, then Azure foundations'},
+{q:3,a:'career',t:'Internal demo at Rabobank'},
+{q:3,a:'relationship',t:'My birthday on 30 July'},
+{q:3,a:'finances',t:'6-month buffer full in July, about €23k; investing starts'},
+{q:3,gate:1,t:'Permanent contract decided'},
+{q:4,a:'career',t:'Give a talk at a meetup'},
+{q:4,a:'travel',t:'Christmas markets in Germany, December'},
+{q:4,a:'finances',t:'Start saving for Japan 2028'},
+{q:4,a:'creativity',t:'The 12th video goes online'},
+{q:4,a:'health',t:'Run 5 km in under 30 minutes; final lift test'},
+{q:4,a:'relationship',t:'Ali\'s wheel of life for his 2028, together'},
+{q:4,a:'growth',t:'Roadmap sprints 7–8: Foundry Agent Service, then Infrastructure as Code'},
+{q:4,a:'growth',t:'Plan 2028'},
+{q:4,gate:1,t:'Year review and a new wheel'}];
+const STATS=[['€23k','6-month safety net'],['~€19k','invested by December'],['6','new countries'],['12','videos online'],['2–3×','gym a week'],['5 h','roadmap a week']];
+const ICONS={1:'<path d="M22 6v32M8 14l28 16M8 30l28-16" stroke="#1d2416" stroke-width="2.5" stroke-linecap="round" fill="none"/>',2:'<path d="M22 40V20" stroke="#1d2416" stroke-width="2.5" stroke-linecap="round"/><path d="M22 22c0-8 6-13 14-13 0 8-6 13-14 13zM22 26c0-7-5-11-12-11 0 7 5 11 12 11z" fill="#1d2416"/>',3:'<circle cx="22" cy="22" r="8" fill="#1d2416"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6M9 9l4 4M31 31l4 4M35 9l-4 4M13 31l-4 4" stroke="#1d2416" stroke-width="2.5" stroke-linecap="round"/>',4:'<path d="M10 34C10 18 20 8 36 8c0 16-10 26-26 26z" fill="#1d2416"/><path d="M8 38l18-18" stroke="#f4f6ef" stroke-width="2" stroke-linecap="round"/>'};
+const byId=id=>AREAS.find(a=>a.id===id);
+const art=n=>n===8?'an':'a';
+let filter='all';
+
+document.getElementById('stats').innerHTML=STATS.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+
+document.getElementById('rows').innerHTML=AREAS.map(a=>`<li><button data-open="${a.id}"><span class="dot" style="background:${a.col}"></span><span class="nm">${a.short||a.name}${a.role==='Push'?'<span class="tag">Push</span>':''}</span><span class="meter" aria-hidden="true"><i style="width:${a.now*10}%;background:${a.col}"></i><u style="left:calc(${a.to*10}% - 1px)"></u></span><span class="sc">${a.now} → ${a.to}</span></button></li>`).join('');
+
+const svg=document.getElementById('wheel');
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const small=W<520,cx=W/2,cy=H/2,R=Math.min(W,H)/2-(small?64:72),r0=R*.15;
+  const rad=v=>r0+(R-r0)*v/10,pol=(a,r)=>[(cx+Math.cos(a)*r).toFixed(1),(cy+Math.sin(a)*r).toFixed(1)];
+  const petal=(a,r)=>{const t=pol(a,r),c1=pol(a-.36,r*.74),c2=pol(a+.36,r*.74);return `M${cx},${cy} Q${c1} ${t} Q${c2} ${cx},${cy}Z`};
+  let o=`<circle cx="${cx}" cy="${cy}" r="${rad(10)}" fill="none" stroke="var(--line)"/><circle cx="${cx}" cy="${cy}" r="${rad(5)}" fill="none" stroke="var(--line)" stroke-dasharray="2 5"/>`;
+  AREAS.forEach((a,i)=>{
+    const ang=-Math.PI/2+i*2*Math.PI/AREAS.length,push=a.role==='Push';
+    const [lx,ly]=pol(ang,R+(small?12:20)).map(Number),c=Math.cos(ang),s=Math.sin(ang);
+    const anchor=c>.3?'start':c<-.3?'end':'middle',dy=s<-.6?-12:s>.6?14:0;
+    o+=`<g class="petal" data-open="${a.id}" tabindex="0" role="button" aria-label="${a.name}: ${a.now} now, ${a.to} target">`+
+      `<path class="now" d="${petal(ang,rad(a.now))}" fill="${a.col}" opacity="${push?.95:.6}"/>`+
+      `<path class="tip" d="${petal(ang,rad(a.to))}" fill="${a.col}" fill-opacity=".08" stroke="${a.col}" stroke-width="1.6" stroke-dasharray="5 4"/>`+
+      `<text x="${lx}" y="${ly+dy}" text-anchor="${anchor}" font-size="${small?12:14}" font-weight="700" fill="var(--ink)">${a.short||a.name}</text>`+
+      `<text x="${lx}" y="${ly+dy+(small?15:18)}" text-anchor="${anchor}" font-size="${small?12:13}" fill="var(--muted)">${a.now} → ${a.to}</text></g>`;
+  });
+  o+=`<circle cx="${cx}" cy="${cy}" r="${r0}" fill="var(--bg)" stroke="var(--line)"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="${small?15:19}" font-weight="600" fill="var(--ink)">2027</text>`;
+  svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+const chips=document.getElementById('chips');
+chips.innerHTML=`<button class="chip" data-f="all" aria-pressed="true">All areas</button>`+AREAS.map(a=>`<button class="chip" data-f="${a.id}" aria-pressed="false"><span class="dot" style="background:${a.col}"></span>${a.short||a.name}</button>`).join('');
+const renderQ=()=>{
+  document.getElementById('quarters').innerHTML=SEASONS.map(s=>{
+    const list=ITEMS.filter(x=>x.q===s.q).map(x=>x.gate?`<li class="gate"><span class="diamond"></span>${x.t}</li>`:`<li data-open="${x.a}" class="${filter!=='all'&&filter!==x.a?'dim':''}" title="Open ${byId(x.a).name}"><span class="dot" style="background:${byId(x.a).col}"></span><span>${x.t}</span></li>`).join('');
+    return `<article class="season"><div class="shead" style="background:${s.col}"><h3>${s.name} · ${s.theme}</h3><small>${s.months}</small><svg viewBox="0 0 44 44" aria-hidden="true">${ICONS[s.q]}</svg></div><ul class="items">${list}</ul></article>`;
+  }).join('');
+};
+renderQ();
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderQ();});
+
+const detail=document.getElementById('detail');
+const showDetail=id=>{
+  const a=byId(id);if(!a){document.body.classList.remove('open');detail.innerHTML='';requestAnimationFrame(draw);return;}
+  const i=AREAS.indexOf(a),prev=AREAS[(i+AREAS.length-1)%AREAS.length],next=AREAS[(i+1)%AREAS.length];
+  const when=SEASONS.map(s=>{const its=ITEMS.filter(x=>x.a===id&&x.q===s.q);return its.length?`<li><b>${s.name}</b><span>${its.map(x=>x.t).join('<br>')}</span></li>`:''}).join('')||'<li><b>All year</b><span>The habits carry this area; nothing extra to schedule.</span></li>';
+  detail.innerHTML=`<section class="dhead" style="background:${a.col}"><div class="wrap"><button class="back" data-back>← Back to the wheel</button><div class="dtop"><div><h1>${a.name}</h1><p class="looks">What ${art(a.to)} ${a.to} looks like: ${a.looks}</p></div><div class="big">${a.now} → ${a.to}<small>${a.role}</small></div></div></div></section>`+
+  `<section class="band dbody"><div class="wrap"><div><h3>The goal</h3><p>${a.goal}</p><h3>2027 targets</h3><ul class="tg">${a.targets.map(t=>`<li>${t}</li>`).join('')}</ul>${a.nice?`<h3>Nice to have</h3><ul class="tg">${a.nice.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}<h3>Done when</h3><p>${a.done}</p></div><div><h3>Habits that get me there</h3><ul>${a.habits.map(h=>`<li>${h}</li>`).join('')}</ul></div><div><h3>Through the year</h3><ul class="when">${when}</ul></div></div><div class="wrap pn"><button data-open="${prev.id}">← ${prev.short||prev.name}</button><button data-open="${next.id}">${next.short||next.name} →</button></div></section>`;
+  document.body.classList.add('open');window.scrollTo(0,0);
+  const bk=detail.querySelector('.back');if(bk)bk.focus({preventScroll:true});
+};
+const route=()=>showDetail((location.hash||'').slice(1));
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-back]')){location.hash='';showDetail('');return;}
+  const t=e.target.closest('[data-open]');if(t)location.hash=t.dataset.open;
+});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.petal');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=g.dataset.open;}});
+
+const MONTHS=[
+{m:'jan',name:'January',q:1,gym:12,video:0,buf:5500,inv:0,tf:300,jp:0,how:'€500 to the buffer, €300 to travel, €500 house budget (your income only, a tight month)',x:['Test 3 lifts for my baseline','Videography course starts','GP, dentist and insurance admin','Write the house shopping list: €1,500 for all of Q1','Track real spending for the first time']},
+{m:'feb',name:'February',q:1,gym:12,video:0,buf:7000,inv:0,tf:400,jp:0,how:'€1,500 to the buffer, €500 to travel, €500 house budget (Ali\'s partial first month). Belgium ~€400 from the travel fund',x:['Ali starts work','Belgium weekend','Film Entry 01','Set up payday standing orders to the savings pots']},
+{m:'mar',name:'March',q:1,gym:12,video:1,buf:10500,inv:0,tf:1200,jp:0,how:'€3,500 to the buffer, €800 to travel, €500 house budget (the last month of it)',x:['Entry 01 goes live','House finished','31 March checkpoint: Ali\'s contract signed?']},
+{m:'apr',name:'April',q:2,gym:12,video:1,buf:14500,inv:0,tf:1100,jp:0,how:'€4,000 to the buffer, €800 to travel. Venice ~€900',x:['Venice, King\'s Day weekend 24–27 April','Nice to have: try tennis or swimming','Book Norway']},
+{m:'may',name:'May',q:2,gym:12,video:2,buf:18500,inv:0,tf:1900,jp:0,how:'€4,000 to the buffer, €800 to travel',x:['Plan the Norway route','Gather papers for the tax return']},
+{m:'jun',name:'June',q:2,gym:10,video:1,buf:22200,inv:0,tf:0,jp:0,how:'Norway ~€3,000: the travel fund pays all but €300. €3,700 to the buffer',x:['Norway','Run 5 km without stopping','Re-test the 3 lifts','Investing plan written with Ali','Tax return filed by 1 July','Mid-year review']},
+{m:'jul',name:'July',q:3,gym:12,video:2,buf:23000,inv:3200,tf:800,jp:0,how:'Buffer full: €800 to the buffer, €3,200 invested, €800 to travel',x:['Buffer full: about €23k','My birthday, 30 July','Surf lesson on the Dutch coast','Book Paris and Vienna']},
+{m:'aug',name:'August',q:3,gym:12,video:1,buf:23000,inv:7200,tf:800,jp:0,how:'€4,000 invested, €800 to travel. Paris ~€800',x:['Paris, a summer weekend by train','Prepare the internal demo']},
+{m:'sep',name:'September',q:3,gym:12,video:1,buf:23000,inv:11200,tf:600,jp:0,how:'€4,000 invested, €800 to travel. Vienna ~€1,000',x:['Vienna','Internal demo at Rabobank','Permanent contract decided','Q3 review']},
+{m:'oct',name:'October',q:4,gym:12,video:1,buf:23000,inv:14000,tf:600,jp:2000,how:'€2,800 invested, €2,000 to the Japan fund',x:['Start saving for Japan 2028','Prepare the meetup talk']},
+{m:'nov',name:'November',q:4,gym:12,video:1,buf:23000,inv:16800,tf:600,jp:4000,how:'€2,800 invested, €2,000 to the Japan fund',x:['Give a talk at a meetup']},
+{m:'dec',name:'December',q:4,gym:10,video:1,buf:23000,inv:18600,tf:100,jp:6000,how:'€1,800 invested, €2,000 to the Japan fund (holiday month). Germany ~€500 from the travel fund',x:['Christmas markets in Germany','Run 5 km in under 30 minutes','Final lift test','12th video goes online','Wheel of life with Ali','Year review and plan 2028']}];
+MONTHS.forEach(M=>{M.total=M.buf+M.inv+M.tf+M.jp;});
+const GOAL=MONTHS.at(-1).total;
+const FIXED=[['meetup','One tech meetup'],['post','One LinkedIn post'],['budget','Budget check-in on date night']];
+const KEY='my2027-progress';
+let st={c:{},t:{},s:{}};
+try{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(l&&typeof l==='object')st={c:l.c||{},t:l.t||{},s:l.s||{}};}catch(e){}
+const eur=n=>'€'+Math.round(n).toLocaleString('en-US');
+const k2=n=>'€'+(Math.round(n/100)/10).toString()+'k';
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+const seasonCol=q=>SEASONS.find(s=>s.q===q).col;
+const gMin=M=>M.gym===10?8:9;
+const mProg=M=>{let d=0,t=0;const g=Math.min(num(st.c[M.m+'.gym']),gMin(M));d+=g/gMin(M);t+=1;if(M.video){d+=Math.min(num(st.c[M.m+'.video']),M.video)/M.video;t+=1;}FIXED.forEach(f=>{t+=1;if(st.t[M.m+'.'+f[0]])d+=1;});M.x.forEach((x,i)=>{t+=1;if(st.t[M.m+'.x'+i])d+=1;});t+=1;if(num(st.s[M.m])>=M.total)d+=1;return [d,t];};
+const ringSvg=p=>{const r=13,c=2*Math.PI*r;return `<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="${r}" fill="none" stroke="rgba(29,36,22,.18)" stroke-width="4"/>${p>0?`<circle cx="17" cy="17" r="${r}" fill="none" stroke="#1d2416" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 17 17)"/>`:''}</svg>`;};
+const renderMonths=()=>{
+  const nextM='jan';
+  document.getElementById('mgrid').innerHTML=MONTHS.map(M=>{
+    const [d,t]=mProg(M),p=t?d/t:0;
+    const ctr=(key,label,target,lo)=>{const v=num(st.c[M.m+'.'+key]),min=lo||target;return `<div class="ln${v>=min?' done':''}"><span class="lab" style="cursor:default"><span>${label}</span></span><span class="ctr"><button data-dec="${M.m}.${key}" aria-label="One less: ${label}">−</button><output>${v} / ${lo?lo+'–'+target:target}</output><button data-inc="${M.m}.${key}" aria-label="One more: ${label}">+</button></span></div>`;};
+    const chk=(key,label)=>{const on=!!st.t[M.m+'.'+key];return `<div class="ln${on?' done':''}"><label class="lab"><input type="checkbox" data-t="${M.m}.${key}" ${on?'checked':''}><span>${label}</span></label></div>`;};
+    const act=st.s[M.m],has=act!==undefined&&act!=='';
+    const diff=has?num(act)-M.total:0;
+    return `<article class="month${M.m===nextM?' next':''}"><div class="mhead" style="background:${seasonCol(M.q)}"><div><h3>${M.name}</h3><small>${M.m===nextM?'Next up · ':''}${Math.round(p*100)}% done</small></div><div class="ring">${ringSvg(p)}</div></div><div class="mbody">`+
+      ctr('gym','Gym sessions',M.gym,gMin(M))+(M.video?ctr('video',M.video>1?'YouTube videos':'YouTube video',M.video):'')+FIXED.map(f=>chk(f[0],f[1])).join('')+
+      `<div class="sv"><div class="pots"><div><span>Buffer</span><b>${eur(M.buf)}</b></div><div><span>Invested</span><b>${eur(M.inv)}</b></div><div><span>Travel fund</span><b>${eur(M.tf+M.jp)}</b>${M.jp?`<small>incl. Japan ${eur(M.jp)}</small>`:''}</div><div class="tot"><span>Total</span><b>${eur(M.total)}</b></div></div><div class="t">${M.how}</div><label>Actual total €<input type="number" inputmode="numeric" min="0" step="100" id="sv-${M.m}" data-s="${M.m}" value="${has?num(act):''}" placeholder="Enter total">${has?`<span class="diff ${diff>=0?'up':'down'}">${diff>=0?'+':'−'}${eur(Math.abs(diff))} ${diff>=0?'ahead':'behind'}</span>`:''}</label></div>`+
+      `<p class="oneoff">This month</p>`+M.x.map((x,i)=>chk('x'+i,x)).join('')+`</div></article>`;
+  }).join('');
+  const sumC=k=>MONTHS.reduce((a,M)=>a+Math.min(num(st.c[M.m+'.'+k]),k==='gym'?M.gym:M.video),0);
+  const sumT=k=>MONTHS.filter(M=>st.t[M.m+'.'+k]).length;
+  const gT=MONTHS.reduce((a,M)=>a+M.gym,0),vT=MONTHS.reduce((a,M)=>a+M.video,0);
+  const last=[...MONTHS].reverse().find(M=>st.s[M.m]!==undefined&&st.s[M.m]!=='');
+  const gL=MONTHS.reduce((a,M)=>a+gMin(M),0);
+  const tiles=[[sumC('gym'),gL,'gym sessions',gL+'–'+gT],[sumC('video'),vT,'videos online'],[sumT('meetup'),12,'meetups'],[sumT('post'),12,'LinkedIn posts']];
+  document.getElementById('summary').innerHTML=tiles.map(x=>`<div class="sum"><b>${x[0]} / ${x[3]||x[1]}</b><span>${x[2]}</span><div class="bar"><i style="width:${Math.min(100,x[0]/x[1]*100)}%"></i></div></div>`).join('')+
+    `<div class="sum"><b>${last?k2(num(st.s[last.m])):'€5k'}</b><span>${last?'saved by end of '+last.name:'saved today'} · goal ${k2(GOAL)}</span><div class="bar"><i style="width:${Math.min(100,(last?num(st.s[last.m]):5000)/GOAL*100)}%"></i></div></div>`;
+};
+renderMonths();
+
+let db=null,ref=null,writing=false,pending=false,timer=null;
+const sync=document.getElementById('sync');
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const flush=async()=>{
+  if(!ref){return;}
+  if(writing){pending=true;return;}
+  writing=true;
+  try{await ref.set({c:st.c,t:st.t,s:st.s});sync.textContent='Saved';}
+  catch(e){sync.textContent=e&&e.code==='invalid_argument'?'Only the owner can save changes here':'Couldn\'t save. Your ticks are kept on this device.';}
+  writing=false;
+  if(pending){pending=false;flush();}
+};
+const changed=()=>{saveLocal();renderMonths();if(ref){sync.textContent='Saving…';clearTimeout(timer);timer=setTimeout(flush,700);}};
+const mg=document.getElementById('mgrid');
+mg.addEventListener('click',e=>{
+  const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]');
+  if(inc){const k=inc.dataset.inc;st.c[k]=Math.min(99,num(st.c[k])+1);changed();const b=mg.querySelector(`[data-inc="${k}"]`);if(b)b.focus();}
+  else if(dec){const k=dec.dataset.dec;st.c[k]=Math.max(0,num(st.c[k])-1);changed();const b=mg.querySelector(`[data-dec="${k}"]`);if(b)b.focus();}
+});
+mg.addEventListener('change',e=>{
+  const c=e.target.closest('[data-t]');if(c){st.t[c.dataset.t]=c.checked;changed();const b=mg.querySelector(`[data-t="${c.dataset.t}"]`);if(b)b.focus();return;}
+  const s=e.target.closest('[data-s]');if(s){const v=s.value.trim();if(v==='')delete st.s[s.dataset.s];else st.s[s.dataset.s]=Math.max(0,num(v));changed();}
+});
+(async()=>{
+  const load=setTimeout(()=>{if(!ref)sync.textContent='Saved on this device only';},10000);
+  try{db=window.claude&&window.claude.use?await window.claude.use('db'):null;}catch(e){db=null;}
+  if(!db){clearTimeout(load);sync.textContent='Saved on this device only';return;}
+  ref=db.doc('progress/y2027');
+  ref.onSnapshot(snap=>{
+    clearTimeout(load);
+    if(snap.exists){const d=snap.data()||{};if(!snap.metadata.hasPendingWrites){st={c:{...(d.c||{})},t:{...(d.t||{})},s:{...(d.s||{})}};saveLocal();renderMonths();}}
+    if(!snap.metadata.fromCache)sync.textContent='Saved and synced';
+  },()=>{clearTimeout(load);sync.textContent='Saved on this device only';ref=null;});
+})();
+route();
+}
+</script>
+</body>
+</html>

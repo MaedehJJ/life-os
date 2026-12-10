@@ -1,0 +1,66 @@
+{
+  "note": "Maede's default week, hour by hour (decimal hours, 7.25 = 07:15). Work is 09:00-17:00; office days are Tue and Thu (10-minute walk). Categories map to wheel areas.",
+  "categories": {
+    "work": "Career",
+    "growth": "Growth (roadmap, curiosity box, weekly review)",
+    "health": "Health",
+    "creative": "Creativity",
+    "together": "Relationship / social",
+    "rest": "Routine and rest"
+  },
+  "days": {
+    "mon": [
+      {"s": 7, "e": 8, "l": "Run (~20 min), shower, breakfast", "c": "health"},
+      {"s": 8, "e": 9, "l": "AI Engineering Roadmap", "c": "growth"},
+      {"s": 9, "e": 12.5, "l": "Deep work (home office)", "c": "work"},
+      {"s": 12.5, "e": 13, "l": "Lunch", "c": "rest"},
+      {"s": 13, "e": 17, "l": "Work", "c": "work"},
+      {"s": 17.5, "e": 18.75, "l": "Gym", "c": "health"},
+      {"s": 19, "e": 20, "l": "Dinner", "c": "rest"},
+      {"s": 20, "e": 22.5, "l": "Free time", "c": "rest"}
+    ],
+    "tue": [
+      {"s": 7.25, "e": 7.75, "l": "Breakfast", "c": "rest"},
+      {"s": 7.75, "e": 8.75, "l": "AI Engineering Roadmap", "c": "growth"},
+      {"s": 9, "e": 17, "l": "Office day (walk instead of run)", "c": "work"},
+      {"s": 17.5, "e": 19, "l": "Cook, dinner", "c": "rest"},
+      {"s": 19, "e": 19.5, "l": "Curiosity box", "c": "growth"},
+      {"s": 19.5, "e": 22.5, "l": "Free time", "c": "rest"}
+    ],
+    "wed": "same as mon",
+    "thu": "same as tue (monthly tech meetup ~18:30-21:00 replaces the evening once a month)",
+    "fri": [
+      {"s": 7, "e": 8, "l": "Run, shower, breakfast", "c": "health"},
+      {"s": 8, "e": 9, "l": "AI Engineering Roadmap", "c": "growth"},
+      {"s": 9, "e": 12.5, "l": "Deep work (home office)", "c": "work"},
+      {"s": 12.5, "e": 13, "l": "Lunch", "c": "rest"},
+      {"s": 13, "e": 17, "l": "Work", "c": "work"},
+      {"s": 17.25, "e": 18.5, "l": "Gym", "c": "health"},
+      {"s": 19.5, "e": 22.5, "l": "Date night (last Friday: + budget check-in)", "c": "together"}
+    ],
+    "sat": [
+      {"s": 8.5, "e": 9.5, "l": "Breakfast", "c": "rest"},
+      {"s": 9.5, "e": 10.75, "l": "Nice to have: tennis or swimming", "c": "health"},
+      {"s": 11, "e": 13, "l": "Videography course (Q1)", "c": "creative"},
+      {"s": 13, "e": 14, "l": "Lunch", "c": "rest"},
+      {"s": 14, "e": 17.5, "l": "Home, friends", "c": "together"},
+      {"s": 18.5, "e": 22.5, "l": "Open evening", "c": "rest"}
+    ],
+    "sun": [
+      {"s": 9, "e": 11, "l": "Slow reading", "c": "rest"},
+      {"s": 11, "e": 13.5, "l": "Creative block (film, edit)", "c": "creative"},
+      {"s": 13.5, "e": 14.5, "l": "Lunch", "c": "rest"},
+      {"s": 14.5, "e": 17, "l": "Walk + shop", "c": "rest"},
+      {"s": 17, "e": 18.5, "l": "Cook for the week", "c": "rest"},
+      {"s": 19, "e": 20, "l": "Dinner", "c": "rest"},
+      {"s": 20, "e": 20.5, "l": "Weekly review", "c": "growth"},
+      {"s": 20.5, "e": 22.5, "l": "Free time", "c": "rest"}
+    ]
+  },
+  "rules": [
+    "Gym target is a range: 2-3 sessions a week (ideally Mon, Wed, Fri).",
+    "Roadmap: 1 hour before work on weekdays; 4 of 5 weekdays is a good week; a missed morning is simply missed (no evening make-up).",
+    "Runs happen on home-office days only; on office days the walk replaces the run.",
+    "Curiosity box: two 30-minute sessions a week on any topic (Tue, Thu)."
+  ]
+}

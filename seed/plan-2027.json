@@ -1,0 +1,658 @@
+{
+  "areas": [
+    {
+      "id": "health",
+      "targets": [
+        "2–3 gym sessions a week, about 9–12 a month",
+        "Run 5 km without stopping by the end of June",
+        "Run 5 km in under 30 minutes by December",
+        "+15–20% on 3 lifts against a January baseline, re-tested in June and December"
+      ],
+      "nice": [
+        "Tennis or swimming on Saturdays from April"
+      ],
+      "name": "Health",
+      "now": 3,
+      "to": 7,
+      "role": "Push",
+      "col": "#d9583b",
+      "looks": "Strong, rested and moving most days. Training is simply what I do.",
+      "goal": "Train 2–3 times a week, coaching myself, and with Ali when we can.",
+      "habits": [
+        "Gym 2–3 times a week, ideally Mon, Wed and Fri: an hour of strength, then cardio",
+        "A 20–30 minute run outside on Mon, Wed and Fri mornings",
+        "Enough sleep that the 7:00 alarm feels easy"
+      ],
+      "done": "I average 2–3 sessions a week across the year, with no gap longer than two weeks except holidays."
+    },
+    {
+      "id": "creativity",
+      "targets": [
+        "12 videos online, Entry 01 by 31 March",
+        "A Sunday creative block most weeks, about 40 in the year"
+      ],
+      "name": "Creativity",
+      "now": 3,
+      "to": 6,
+      "role": "Push",
+      "col": "#e3a72f",
+      "looks": "The channel is live, and I still love making videos.",
+      "goal": "One video a month: 12 in the year, starting with Entry 01 by the end of March.",
+      "habits": [
+        "A Sunday creative block of 2–3 hours for filming and editing",
+        "DIY puzzles with Ali, just for play",
+        "Every trip becomes a video"
+      ],
+      "done": "12 videos are published, and I still enjoy making them in December."
+    },
+    {
+      "id": "growth",
+      "targets": [
+        "About 180 roadmap hours, 4 mornings a week",
+        "About 80 curiosity-box sessions",
+        "A written investing plan by June",
+        "An answer from Rabobank on Dutch lessons by the end of January"
+      ],
+      "name": "Growth",
+      "now": 3,
+      "to": 6,
+      "role": "Push",
+      "col": "#6f8f3a",
+      "looks": "I learn something every week again, and it feels like curiosity, not homework.",
+      "goal": "Follow my AI Engineering Roadmap, learn how money works here, and keep a curiosity box.",
+      "habits": [
+        "Roadmap for an hour before work, 4 of 5 weekdays",
+        "Curiosity box: two 30-minute sessions a week on anything",
+        "Books and NotebookLM podcasts on Dutch and international markets",
+        "Dutch lessons, if Rabobank pays for them"
+      ],
+      "done": "I'm on track with my roadmap milestones, and we have a written investing plan by June."
+    },
+    {
+      "id": "career",
+      "targets": [
+        "A permanent contract by the end of Q3",
+        "1 internal demo by Q3 and 1 meetup talk by Q4",
+        "12 meetups and 12 LinkedIn posts"
+      ],
+      "name": "Career",
+      "now": 8,
+      "to": 8,
+      "role": "Steady",
+      "col": "#3e6b4f",
+      "looks": "Excellent, visible work, and a permanent contract.",
+      "goal": "Earn a permanent contract at Rabobank.",
+      "habits": [
+        "An internal demo or knowledge session by Q3",
+        "One tech meetup a month, talking to at least two new people",
+        "One LinkedIn post a month",
+        "A talk at a meetup by Q4"
+      ],
+      "done": "The contract is permanent by the end of Q3. If it isn't, I start looking for a new job right away."
+    },
+    {
+      "id": "finances",
+      "targets": [
+        "A 6-month buffer of €23k by July",
+        "About €18.6k invested by December",
+        "A €6k Japan fund by December",
+        "Q1 house spending within €1,500"
+      ],
+      "name": "Finances",
+      "now": 6,
+      "to": 8,
+      "role": "Steady",
+      "col": "#2f7a72",
+      "looks": "A full safety net, our money working for us, and Japan already funded.",
+      "goal": "A 6-month buffer first, then invest every month.",
+      "habits": [
+        "Budget check-in on the last date night of each month",
+        "€4,000 a month to the buffer until it reaches about €23k, then to investments",
+        "€800 a month to a travel fund that pays for every trip",
+        "From October, €2,000 a month to the Japan fund"
+      ],
+      "done": "The 6-month buffer is full in July, and investing has started."
+    },
+    {
+      "id": "relationship",
+      "targets": [
+        "45 or more date nights",
+        "Every trip planned together",
+        "Ali's 2027 wheel done in December"
+      ],
+      "name": "Relationship",
+      "now": 9,
+      "to": 9,
+      "role": "Steady",
+      "col": "#d17a8c",
+      "looks": "Still each other's favourite person, with time that's only ours.",
+      "goal": "Protect our time together.",
+      "habits": [
+        "Date night every Friday, never skipped for work",
+        "Training together when we can",
+        "Planning every trip together",
+        "A wheel-of-life session for Ali's 2027 in December"
+      ],
+      "done": "We still look forward to Fridays in December."
+    },
+    {
+      "id": "social",
+      "targets": [
+        "12 meetups",
+        "No friend quota, on purpose"
+      ],
+      "name": "Social",
+      "now": 7,
+      "to": 8,
+      "role": "Steady",
+      "col": "#8e7bb5",
+      "looks": "A few real friends here, and close ties back home.",
+      "goal": "Build a community in the Netherlands without forcing it.",
+      "habits": [
+        "One tech meetup a month",
+        "Say yes to invitations, with no weekly quota",
+        "Video calls with family and friends back home in free evenings",
+        "Time with my uncle"
+      ],
+      "done": "There are people here I can call on a Saturday."
+    },
+    {
+      "id": "travel",
+      "targets": [
+        "6 new countries: 10 of my 30",
+        "About 9–11 leave days, keeping two weeks for Japan 2028"
+      ],
+      "name": "Fun and travel",
+      "short": "Travel",
+      "now": 5,
+      "to": 7,
+      "role": "Steady",
+      "col": "#4f8dbf",
+      "looks": "Six new countries, each one a memory and a video.",
+      "goal": "6 new countries in 2027: one trip every two months.",
+      "habits": [
+        "One trip every two months, mostly long weekends",
+        "Book Norway only after the 31 March checkpoint",
+        "All trips stay inside Schengen: no visas this year",
+        "Keep enough leave for two weeks in Japan in spring 2028"
+      ],
+      "done": "Belgium, Italy, Norway, France, Austria and Germany: 10 of my 30 countries."
+    },
+    {
+      "id": "home",
+      "targets": [
+        "Finished by 31 March",
+        "Within the €1,500 Q1 budget",
+        "A creative corner and a filming corner"
+      ],
+      "name": "Home",
+      "now": 4,
+      "to": 8,
+      "role": "Q1 project",
+      "col": "#a8744f",
+      "looks": "A calm, cozy home that feels like us.",
+      "goal": "Finish the Utrecht house by the end of March.",
+      "habits": [
+        "The park and olive palette: oat, sage, olive, moss and clay",
+        "A creative corner for editing and puzzles",
+        "A filming corner with good light",
+        "After March, one small improvement a month at most"
+      ],
+      "done": "By April, every room feels finished."
+    }
+  ],
+  "seasons": [
+    {
+      "q": 1,
+      "name": "Winter",
+      "theme": "Settle",
+      "months": "Jan to Mar",
+      "col": "#cfdbe6"
+    },
+    {
+      "q": 2,
+      "name": "Spring",
+      "theme": "Build",
+      "months": "Apr to Jun",
+      "col": "#d6e6bd"
+    },
+    {
+      "q": 3,
+      "name": "Summer",
+      "theme": "Explore",
+      "months": "Jul to Sep",
+      "col": "#f4d98e"
+    },
+    {
+      "q": 4,
+      "name": "Autumn",
+      "theme": "Consolidate",
+      "months": "Oct to Dec",
+      "col": "#ebc2a2"
+    }
+  ],
+  "seasonItems": [
+    {
+      "q": 1,
+      "a": "home",
+      "t": "Finish the house within a €1,500 budget: textiles, lighting, plants and the creative corner"
+    },
+    {
+      "q": 1,
+      "a": "health",
+      "t": "Gym 2–3 times a week, back in routine"
+    },
+    {
+      "q": 1,
+      "a": "health",
+      "t": "Test 3 lifts in the first week of January"
+    },
+    {
+      "q": 1,
+      "a": "creativity",
+      "t": "Videography course on Saturday mornings"
+    },
+    {
+      "q": 1,
+      "a": "creativity",
+      "t": "Entry 01, the Netherlands, live by the end of March"
+    },
+    {
+      "q": 1,
+      "a": "social",
+      "t": "First tech meetup in Utrecht or Amsterdam"
+    },
+    {
+      "q": 1,
+      "a": "finances",
+      "t": "Ali starts work in February; the buffer reaches about €12.5k"
+    },
+    {
+      "q": 1,
+      "a": "travel",
+      "t": "Belgium in February"
+    },
+    {
+      "q": 1,
+      "a": "growth",
+      "t": "Ask Rabobank about paid Dutch lessons"
+    },
+    {
+      "q": 1,
+      "gate": 1,
+      "t": "31 March checkpoint: is Ali's contract signed?"
+    },
+    {
+      "q": 2,
+      "a": "health",
+      "t": "Run 5 km without stopping by the end of June"
+    },
+    {
+      "q": 2,
+      "a": "health",
+      "t": "Nice to have: tennis or swimming on Saturdays"
+    },
+    {
+      "q": 2,
+      "a": "health",
+      "t": "Re-test the 3 lifts in June"
+    },
+    {
+      "q": 2,
+      "a": "travel",
+      "t": "Venice on the King's Day weekend, 24–27 April"
+    },
+    {
+      "q": 2,
+      "a": "travel",
+      "t": "Norway in June"
+    },
+    {
+      "q": 2,
+      "a": "growth",
+      "t": "Investing plan written with Ali by June"
+    },
+    {
+      "q": 2,
+      "a": "finances",
+      "t": "Travel fund pays for Venice and Norway"
+    },
+    {
+      "q": 2,
+      "a": "finances",
+      "t": "First Dutch tax return filed by 1 July"
+    },
+    {
+      "q": 2,
+      "gate": 1,
+      "t": "Mid-year review"
+    },
+    {
+      "q": 3,
+      "a": "travel",
+      "t": "Paris, a summer weekend by train"
+    },
+    {
+      "q": 3,
+      "a": "travel",
+      "t": "Vienna in September"
+    },
+    {
+      "q": 3,
+      "a": "travel",
+      "t": "Surf lesson on the Dutch coast"
+    },
+    {
+      "q": 3,
+      "a": "career",
+      "t": "Internal demo at Rabobank"
+    },
+    {
+      "q": 3,
+      "a": "relationship",
+      "t": "My birthday on 30 July"
+    },
+    {
+      "q": 3,
+      "a": "finances",
+      "t": "6-month buffer full in July, about €23k; investing starts"
+    },
+    {
+      "q": 3,
+      "gate": 1,
+      "t": "Permanent contract decided"
+    },
+    {
+      "q": 4,
+      "a": "career",
+      "t": "Give a talk at a meetup"
+    },
+    {
+      "q": 4,
+      "a": "travel",
+      "t": "Christmas markets in Germany, December"
+    },
+    {
+      "q": 4,
+      "a": "finances",
+      "t": "Start saving for Japan 2028"
+    },
+    {
+      "q": 4,
+      "a": "creativity",
+      "t": "The 12th video goes online"
+    },
+    {
+      "q": 4,
+      "a": "health",
+      "t": "Run 5 km in under 30 minutes; final lift test"
+    },
+    {
+      "q": 4,
+      "a": "relationship",
+      "t": "Ali's wheel of life for his 2028, together"
+    },
+    {
+      "q": 4,
+      "a": "growth",
+      "t": "Plan 2028"
+    },
+    {
+      "q": 4,
+      "gate": 1,
+      "t": "Year review and a new wheel"
+    }
+  ],
+  "yearStats": [
+    [
+      "€23k",
+      "6-month safety net"
+    ],
+    [
+      "~€19k",
+      "invested by December"
+    ],
+    [
+      "6",
+      "new countries"
+    ],
+    [
+      "12",
+      "videos online"
+    ],
+    [
+      "2–3×",
+      "gym a week"
+    ],
+    [
+      "5 h",
+      "roadmap a week"
+    ]
+  ],
+  "months": [
+    {
+      "m": "jan",
+      "name": "January",
+      "q": 1,
+      "gym": 12,
+      "video": 0,
+      "buf": 5500,
+      "inv": 0,
+      "tf": 300,
+      "jp": 0,
+      "how": "€500 to the buffer, €300 to travel, €500 house budget (your income only, a tight month)",
+      "x": [
+        "Test 3 lifts for my baseline",
+        "Videography course starts",
+        "GP, dentist and insurance admin",
+        "Write the house shopping list: €1,500 for all of Q1",
+        "Track real spending for the first time"
+      ]
+    },
+    {
+      "m": "feb",
+      "name": "February",
+      "q": 1,
+      "gym": 12,
+      "video": 0,
+      "buf": 7000,
+      "inv": 0,
+      "tf": 400,
+      "jp": 0,
+      "how": "€1,500 to the buffer, €500 to travel, €500 house budget (Ali's partial first month). Belgium ~€400 from the travel fund",
+      "x": [
+        "Ali starts work",
+        "Belgium weekend",
+        "Film Entry 01",
+        "Set up payday standing orders to the savings pots"
+      ]
+    },
+    {
+      "m": "mar",
+      "name": "March",
+      "q": 1,
+      "gym": 12,
+      "video": 1,
+      "buf": 10500,
+      "inv": 0,
+      "tf": 1200,
+      "jp": 0,
+      "how": "€3,500 to the buffer, €800 to travel, €500 house budget (the last month of it)",
+      "x": [
+        "Entry 01 goes live",
+        "House finished",
+        "31 March checkpoint: Ali's contract signed?"
+      ]
+    },
+    {
+      "m": "apr",
+      "name": "April",
+      "q": 2,
+      "gym": 12,
+      "video": 1,
+      "buf": 14500,
+      "inv": 0,
+      "tf": 1100,
+      "jp": 0,
+      "how": "€4,000 to the buffer, €800 to travel. Venice ~€900",
+      "x": [
+        "Venice, King's Day weekend 24–27 April",
+        "Nice to have: try tennis or swimming",
+        "Book Norway"
+      ]
+    },
+    {
+      "m": "may",
+      "name": "May",
+      "q": 2,
+      "gym": 12,
+      "video": 2,
+      "buf": 18500,
+      "inv": 0,
+      "tf": 1900,
+      "jp": 0,
+      "how": "€4,000 to the buffer, €800 to travel",
+      "x": [
+        "Plan the Norway route",
+        "Gather papers for the tax return"
+      ]
+    },
+    {
+      "m": "jun",
+      "name": "June",
+      "q": 2,
+      "gym": 10,
+      "video": 1,
+      "buf": 22200,
+      "inv": 0,
+      "tf": 0,
+      "jp": 0,
+      "how": "Norway ~€3,000: the travel fund pays all but €300. €3,700 to the buffer",
+      "x": [
+        "Norway",
+        "Run 5 km without stopping",
+        "Re-test the 3 lifts",
+        "Investing plan written with Ali",
+        "Tax return filed by 1 July",
+        "Mid-year review"
+      ]
+    },
+    {
+      "m": "jul",
+      "name": "July",
+      "q": 3,
+      "gym": 12,
+      "video": 2,
+      "buf": 23000,
+      "inv": 3200,
+      "tf": 800,
+      "jp": 0,
+      "how": "Buffer full: €800 to the buffer, €3,200 invested, €800 to travel",
+      "x": [
+        "Buffer full: about €23k",
+        "My birthday, 30 July",
+        "Surf lesson on the Dutch coast",
+        "Book Paris and Vienna"
+      ]
+    },
+    {
+      "m": "aug",
+      "name": "August",
+      "q": 3,
+      "gym": 12,
+      "video": 1,
+      "buf": 23000,
+      "inv": 7200,
+      "tf": 800,
+      "jp": 0,
+      "how": "€4,000 invested, €800 to travel. Paris ~€800",
+      "x": [
+        "Paris, a summer weekend by train",
+        "Prepare the internal demo"
+      ]
+    },
+    {
+      "m": "sep",
+      "name": "September",
+      "q": 3,
+      "gym": 12,
+      "video": 1,
+      "buf": 23000,
+      "inv": 11200,
+      "tf": 600,
+      "jp": 0,
+      "how": "€4,000 invested, €800 to travel. Vienna ~€1,000",
+      "x": [
+        "Vienna",
+        "Internal demo at Rabobank",
+        "Permanent contract decided",
+        "Q3 review"
+      ]
+    },
+    {
+      "m": "oct",
+      "name": "October",
+      "q": 4,
+      "gym": 12,
+      "video": 1,
+      "buf": 23000,
+      "inv": 14000,
+      "tf": 600,
+      "jp": 2000,
+      "how": "€2,800 invested, €2,000 to the Japan fund",
+      "x": [
+        "Start saving for Japan 2028",
+        "Prepare the meetup talk"
+      ]
+    },
+    {
+      "m": "nov",
+      "name": "November",
+      "q": 4,
+      "gym": 12,
+      "video": 1,
+      "buf": 23000,
+      "inv": 16800,
+      "tf": 600,
+      "jp": 4000,
+      "how": "€2,800 invested, €2,000 to the Japan fund",
+      "x": [
+        "Give a talk at a meetup"
+      ]
+    },
+    {
+      "m": "dec",
+      "name": "December",
+      "q": 4,
+      "gym": 10,
+      "video": 1,
+      "buf": 23000,
+      "inv": 18600,
+      "tf": 100,
+      "jp": 6000,
+      "how": "€1,800 invested, €2,000 to the Japan fund (holiday month). Germany ~€500 from the travel fund",
+      "x": [
+        "Christmas markets in Germany",
+        "Run 5 km in under 30 minutes",
+        "Final lift test",
+        "12th video goes online",
+        "Wheel of life with Ali",
+        "Year review and plan 2028"
+      ]
+    }
+  ],
+  "monthlyFixedChecks": [
+    [
+      "meetup",
+      "One tech meetup"
+    ],
+    [
+      "post",
+      "One LinkedIn post"
+    ],
+    [
+      "budget",
+      "Budget check-in on date night"
+    ]
+  ]
+}

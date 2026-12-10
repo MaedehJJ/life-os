@@ -242,7 +242,7 @@ input[type=checkbox].ck:checked::after{content:"";width:6px;height:11px;border:s
 @media(prefers-reduced-motion:reduce){.petal .now,.qt{transition:none}.sheet,.scrim{animation:none}}
 
 /* =================== Stage 2–4 =================== */
-.tabs{grid-template-columns:repeat(5,1fr)}
+.tabs{grid-template-columns:repeat(6,1fr)}
 .page-hero{background:var(--moss);color:var(--onmoss);padding:calc(clamp(20px,4vw,48px) + env(safe-area-inset-top)) max(5vw,16px) 24px}
 .page-hero .eyebrow{color:var(--onmoss2);font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
 .page-hero h1{font-size:clamp(30px,6vw,52px)}
@@ -397,3 +397,4 @@ input[type=checkbox].ck:checked::after{content:"";width:6px;height:11px;border:s
 @media(max-width:600px){.tbl .pot{display:none}.tbl input{width:6em}}
 @media(min-width:900px){.tabs{grid-template-columns:1fr}}
 .score{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));max-width:420px}.score button{width:auto;min-width:0;height:38px;padding:0}
+@media(max-width:380px){.tab{font-size:11px;letter-spacing:-.01em}}

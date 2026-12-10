@@ -432,3 +432,32 @@ input[type=checkbox].ck:checked::after{content:"";width:6px;height:11px;border:s
 .ai-suggest .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
 .ai-suggest .up{color:var(--up,#5a8f3c);font-weight:700}
 .ai-suggest .down{color:var(--down);font-weight:700}
+
+/* ---------- Inbox: email digest + tasks ---------- */
+.digest{border:1px solid var(--line);border-radius:16px;padding:14px 18px 6px;background:var(--bg)}
+.digest h3{font-size:18px;margin:12px 0 6px}
+.digest h3:first-child{margin-top:2px}
+.digest ul{margin:0 0 10px;padding-left:20px}
+.digest li{margin:4px 0;line-height:1.45;font-size:15px}
+.digest li::marker{color:var(--gold)}
+.digest p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.digest a,.newsitem a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+.news{display:grid;gap:10px}
+.newsitem{background:var(--panel);border-radius:14px;padding:12px 16px;border-left:4px solid var(--gold)}
+.newsitem small{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.newsitem b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;line-height:1.25;margin:2px 0 6px}
+.newsitem p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.olddigest{margin:0 0 10px}
+.olddigest>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;padding:0 4px;color:var(--muted)}
+.olddigest[open]>summary{color:var(--ink)}
+.ln.task .tmeta{display:flex;align-items:center;gap:8px;flex:none}
+.due{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.due.late{background:var(--gold);color:#2a1e05}
+.src{color:var(--muted);text-decoration:none;font-size:15px;min-width:24px;text-align:center}
+.addtask{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0 4px}
+.addtask .inp{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:15px}
+.addtask .inp:first-child{flex:1 1 180px}
+.addtask .btn.sm{min-height:44px;padding:0 18px}
+.addtask .err{flex-basis:100%;margin:0}
+.inboxcard h2 a{text-decoration:none}
+.inboxcard .more{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}

@@ -3,6 +3,7 @@ import { getMe } from "@/lib/me";
 import { getToday } from "@/lib/data";
 import TodayClient from "./TodayClient";
 import CalendarToday from "./CalendarToday";
+import InboxToday from "./InboxToday";
 
 export const dynamic = "force-dynamic";
 
@@ -13,5 +14,6 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const calendar = me.settings?.calendarIcsUrl
     ? <Suspense fallback={<p className="calnote">Loading your calendar…</p>}><CalendarToday url={me.settings.calendarIcsUrl} day={data.day} tz={me.timezone} /></Suspense>
     : null;
-  return <TodayClient name={me.name} {...data} autoLog={log ?? null} calendar={calendar} />;
+  const inbox = <Suspense fallback={null}><InboxToday me={me} day={data.day} /></Suspense>;
+  return <TodayClient name={me.name} {...data} autoLog={log ?? null} calendar={calendar} inbox={inbox} />;
 }

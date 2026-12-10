@@ -44,6 +44,8 @@ export default function TodayClient(props: {
   name: string; day: string; goals: GoalProgress[]; blocks: Block[]; logs: LogRow[]; oneOffs: OneOff[]; autoLog: string | null;
   /** Server-rendered, streamed in: today's events from the connected calendar. */
   calendar?: React.ReactNode;
+  /** Server-rendered, streamed in: open tasks from the Inbox (email digest). */
+  inbox?: React.ReactNode;
   sprint: { key: string; title: string; order: number } | null; nonNegotiables: string[];
 }) {
   const router = useRouter();
@@ -241,6 +243,7 @@ export default function TodayClient(props: {
               ))}
               {checks.length === 0 && oneOffs.length === 0 && <p className="empty">Nothing planned for this month.</p>}
             </div>
+            {props.inbox}
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { getMe } from "@/lib/me";
 import { makeToken, linkSecret } from "@/lib/secret";
 import { botUsername, linkCode, telegramReady } from "@/lib/telegram";
+import { ingestKey, recentDigests } from "@/lib/inbox";
 import ConnectionsClient from "./ConnectionsClient";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,7 @@ export default async function ConnectionsPage() {
   const feedToken = makeToken("cal-feed", me.id);
   const bot = telegramReady() ? await botUsername() : null;
   const code = linkCode(me.id);
+  const [lastDigest] = await recentDigests(me, 1).catch(() => []);
   let calHost: string | null = null;
   try { calHost = me.settings?.calendarIcsUrl ? new URL(me.settings.calendarIcsUrl).hostname : null; } catch {}
   return (
@@ -25,6 +27,7 @@ export default async function ConnectionsPage() {
         link: bot && code ? `https://t.me/${bot}?start=${code}` : null,
         linked: !!me.settings?.telegramChatId,
       }}
+      digest={{ key: ingestKey(me.id), url: `${origin}/api/ingest/email-digest`, host: h.get("host") ?? "", last: lastDigest?.day ?? null }}
     />
   );
 }

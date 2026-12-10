@@ -12,7 +12,7 @@ const fmtDay = (iso: string) => new Intl.DateTimeFormat("en-GB", { day: "numeric
 type Radar = { id: number; day: string; tool: string; verdict: "adopt" | "watch" | "skip"; note: string | null };
 
 export default function RoadmapClient(props: {
-  sprints: SprintView[]; tierOrder: number[]; pace: number;
+  sprints: SprintView[]; tierOrder: number[]; interleave: boolean; custom: boolean; pace: number;
   totals: { planKnown: number; done: number; loggedMinutes: number; unknownItemSprints: number };
   end2027: { seq: number; title: string } | null; radar: Radar[]; streakWeeks: boolean[]; streak: number; started: boolean; start: string;
 }) {
@@ -61,11 +61,13 @@ export default function RoadmapClient(props: {
         <div className="wrap cards2">
           <div className="panel">
             <h3 style={{ marginBottom: 6 }}>Order and pace</h3>
-            <p className="small muted" style={{ marginTop: 0 }}>Open decision: evaluation is the core of your job, but in the original order it lands in 2028. Switching moves Tier 3 ahead of Azure and reflows every forecast.</p>
-            <div className="seg" role="group" aria-label="Tier order">
-              <button aria-pressed={!evalFirst} disabled={settings.busy} onClick={() => settings.call("PUT", "/api/roadmap/settings", { tierOrder: [1, 2, 3, 4] })}>Azure first</button>
-              <button aria-pressed={evalFirst} disabled={settings.busy} onClick={() => settings.call("PUT", "/api/roadmap/settings", { tierOrder: [1, 3, 2, 4] })}>Evaluation first</button>
+            <p className="small muted" style={{ marginTop: 0 }}>Azure and evaluation are both top priority for the new job. “Alternate” takes one Azure sprint, then one evaluation sprint, so both move forward in 2027. Every choice reflows the forecasts.</p>
+            <div className="seg" role="group" aria-label="Order after Tier 1">
+              <button aria-pressed={!props.custom && props.interleave} disabled={settings.busy} onClick={() => settings.call("PUT", "/api/roadmap/settings", { interleave: true, tierOrder: [1, 2, 3, 4] })}>Alternate</button>
+              <button aria-pressed={!props.custom && !props.interleave && !evalFirst} disabled={settings.busy} onClick={() => settings.call("PUT", "/api/roadmap/settings", { interleave: false, tierOrder: [1, 2, 3, 4] })}>Azure first</button>
+              <button aria-pressed={!props.custom && !props.interleave && evalFirst} disabled={settings.busy} onClick={() => settings.call("PUT", "/api/roadmap/settings", { interleave: false, tierOrder: [1, 3, 2, 4] })}>Evaluation first</button>
             </div>
+            {props.custom && <p className="small muted" style={{ margin: "8px 0 0" }}>Using your chosen order: S1, S2, then Azure and evaluation alternating, then S3–S5 and Tier 4. Picking an option above replaces it.</p>}
             <div className="row" style={{ marginTop: 14 }}>
               <span className="small muted">Sprint hours a week</span>
               <div className="seg" role="group" aria-label="Sprint hours per week">
@@ -74,7 +76,7 @@ export default function RoadmapClient(props: {
             </div>
             {settings.error && <p className="err">{settings.error}</p>}
             {props.totals.unknownItemSprints > 0 && (
-              <p className="small muted" style={{ marginBottom: 0 }}>Tier 4 study-item hours aren&apos;t in the seed (they live in rabobank-learning-tracker.html), so Tier 4 dates count only project and article hours and are optimistic.</p>
+              <p className="small muted" style={{ marginBottom: 0 }}>In Tier 4 the reading is optional: each sprint is its small project and article, so Tier 4 dates count those hours only.</p>
             )}
           </div>
           <RadarPanel radar={props.radar} streakWeeks={props.streakWeeks} />

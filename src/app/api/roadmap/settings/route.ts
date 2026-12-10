@@ -11,6 +11,14 @@ export const PUT = handler(async (me, req) => {
     if (!Array.isArray(t) || t.length !== 4 || [...t].sort().join() !== "1,2,3,4") return bad("tierOrder must be a permutation of 1-4");
     settings.roadmapTierOrder = t;
   }
+  if (typeof b?.interleave === "boolean") settings.roadmapInterleave = b.interleave;
+  if (b?.sequence !== undefined) {
+    if (b.sequence === null) delete settings.roadmapSequence;
+    else if (Array.isArray(b.sequence) && b.sequence.every((k: unknown) => typeof k === "string" && /^[a-z0-9]{1,8}$/.test(k)) && b.sequence.length <= 60) settings.roadmapSequence = b.sequence;
+    else return bad("sequence must be a list of sprint keys like \"s1\"");
+  }
+  // Picking a tier-based order clears a custom sequence.
+  if (b?.tierOrder !== undefined || b?.interleave !== undefined) if (b?.sequence === undefined) delete settings.roadmapSequence;
   if (b?.pace !== undefined) {
     const p = num(b.pace);
     if (p == null || p < 0.5 || p > 40) return bad("pace 0.5-40 h/week");

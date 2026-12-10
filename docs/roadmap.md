@@ -30,7 +30,11 @@ Dates assume no weeks off. With six trips and holidays in 2027, expect them 4–
 
 **The honest picture:** the full plan is 770 h. 2027 holds about 207 h, enough for Tier 1 and most of Tier 2. **Evaluation, the core of her job, lands in 2028** in the current order.
 
-## Open decision (ask Maede)
+## Decided order (10 Dec 2026)
+
+Azure and evaluation are both top priority for the new job. Order: S1, S2, then alternating S6, S10, S7, S13, S8, S12, S9, S11, S14, S15, then S3, S4, S5, then Tier 4 (full version, not slimmed). Every sprint ends with a small project and an article; in Tier 4 the reading is optional. The app seeds this as `settings.roadmapSequence` and it can be changed on /roadmap.
+
+## Former open decision (now answered above)
 
 The roadmap chat offered two changes, and she hasn't chosen yet:
 1. Move Tier 3 (evaluation) ahead of Tier 2 (Azure), so evaluation work happens in 2027.

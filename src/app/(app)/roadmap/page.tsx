@@ -25,6 +25,8 @@ export default async function RoadmapPage() {
     <RoadmapClient
       sprints={rm.sprints}
       tierOrder={rm.tierOrder}
+      interleave={rm.interleave}
+      custom={rm.custom}
       pace={rm.pace}
       totals={rm.totals!}
       end2027={rm.end2027 ? { seq: rm.end2027.seq, title: rm.end2027.title } : null}

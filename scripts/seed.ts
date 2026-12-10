@@ -11,7 +11,8 @@ import week from "../seed/week.json";
 import roadmap from "../seed/roadmap.json";
 
 const YEAR = 2027;
-const PLAN_DATE = "2026-12-10"; // handoff date of the plan (docs/context.md)
+const PLAN_DATE = "2026-12-10";
+const ROADMAP_SEQUENCE = ["s1", "s2", "s6", "s10", "s7", "s13", "s8", "s12", "s9", "s11", "s14", "s15", "s3", "s4", "s5"]; // then Tier 4 // handoff date of the plan (docs/context.md)
 const MONTH_NUM: Record<string, number> = {
   jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
 };
@@ -89,6 +90,11 @@ async function main() {
     return u;
   };
   const maede = await upsertUser("maede", "Maede", maedeEmail, VISION);
+  // Sprint order Maede chose on 10 Dec 2026: Azure and evaluation are both top priority, so they alternate
+  // after S1-S2, and S3-S5 follow. Only set if she hasn't changed the order in the app.
+  if (!maede.settings?.roadmapSequence) {
+    await db.update(s.users).set({ settings: { ...maede.settings, roadmapSequence: ROADMAP_SEQUENCE } }).where(eq(s.users.id, maede.id));
+  }
   await upsertUser("ali", "Ali", aliEmail, null); // Ali starts with an empty wheel
 
   // Areas + habits

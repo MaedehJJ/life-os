@@ -35,7 +35,7 @@ function hours(sp: { projectHours: number; articleHours: number; projectDone: bo
 
 export async function getRoadmap(me: User) {
   const sprints = await db.select().from(s.roadmapSprints).where(eq(s.roadmapSprints.userId, me.id));
-  if (!sprints.length) return { sprints: [] as SprintView[], current: null as SprintView | null, tierOrder: DEFAULT_TIER_ORDER, pace: DEFAULT_SPRINT_HOURS, end2027: null as SprintView | null, totals: null };
+  if (!sprints.length) return { sprints: [] as SprintView[], current: null as SprintView | null, tierOrder: DEFAULT_TIER_ORDER, interleave: false, custom: false, pace: DEFAULT_SPRINT_HOURS, end2027: null as SprintView | null, totals: null };
   const items = await db.select().from(s.roadmapItems)
     .where(inArray(s.roadmapItems.sprintId, sprints.map((x) => x.id))).orderBy(asc(s.roadmapItems.sort));
 
@@ -48,7 +48,24 @@ export async function getRoadmap(me: User) {
   const tierOrder = me.settings?.roadmapTierOrder?.length ? me.settings.roadmapTierOrder : DEFAULT_TIER_ORDER;
   const pace = me.settings?.sprintHoursPerWeek || DEFAULT_SPRINT_HOURS;
   const rank = (t: number) => { const i = tierOrder.indexOf(t); return i < 0 ? 99 : i; };
-  const ordered = [...sprints].sort((a, b) => rank(a.tier) - rank(b.tier) || a.order - b.order);
+  const sequence = me.settings?.roadmapSequence?.length ? me.settings.roadmapSequence : null;
+  const interleave = !sequence && !!me.settings?.roadmapInterleave;
+  let ordered = [...sprints].sort((a, b) => rank(a.tier) - rank(b.tier) || a.order - b.order);
+  if (interleave) {
+    // Azure (2) and Evaluation (3) alternate, starting with whichever tier comes first in tierOrder.
+    const [first, second] = tierOrder.filter((t) => t === 2 || t === 3);
+    const A = ordered.filter((x) => x.tier === first), B = ordered.filter((x) => x.tier === second);
+    const mixed: typeof ordered = [];
+    for (let i = 0; i < Math.max(A.length, B.length); i++) { if (A[i]) mixed.push(A[i]); if (B[i]) mixed.push(B[i]); }
+    const at = ordered.findIndex((x) => x.tier === 2 || x.tier === 3);
+    ordered = [...ordered.slice(0, at), ...mixed, ...ordered.filter((x, i) => i >= at && x.tier !== 2 && x.tier !== 3)];
+  }
+  if (sequence) {
+    // An explicit sprint order (keys like "s1", "s6"); sprints it doesn't list keep their default order after it.
+    const pos = (k: string) => { const i = sequence.indexOf(k); return i < 0 ? 1000 : i; };
+    const base = new Map(ordered.map((x, i) => [x.key, i]));
+    ordered = [...ordered].sort((a, b) => pos(a.key) - pos(b.key) || base.get(a.key)! - base.get(b.key)!);
+  }
 
   const today = todayISO(me.timezone);
   let cursor = today > ROADMAP_START ? today : ROADMAP_START;
@@ -90,7 +107,7 @@ export async function getRoadmap(me: User) {
     loggedMinutes: logged.reduce((a, l) => a + l.min, 0),
     unknownItemSprints: active.filter((v) => v.planHours == null).length,
   };
-  return { sprints: views, current, tierOrder, pace, end2027, totals };
+  return { sprints: views, current, tierOrder, interleave, custom: !!sequence, pace, end2027, totals };
 }
 
 export async function getRadar(me: User) {

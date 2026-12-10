@@ -3,6 +3,7 @@ import { getReviews } from "@/lib/data";
 import { todayISO } from "@/lib/dates";
 import { Spark } from "@/components/charts";
 import ReviewForms from "./ReviewForms";
+import { aiReady } from "@/lib/review-ai";
 
 export const dynamic = "force-dynamic";
 const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-GB", { ...o, timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
@@ -53,6 +54,7 @@ export default async function ReviewsPage() {
         areas={areas.map((a) => ({ key: a.key, name: a.shortName || a.name, colour: a.colour, score: a.scoreNow }))}
         month={{ notes: monthReview?.notes ?? "", scores: monthReview?.wheelScores ?? null }}
         quarter={{ notes: quarterReview?.notes ?? "", lesson: quarterReview?.data?.lesson ?? "", joy: quarterReview?.data?.joy ?? "", adjust: quarterReview?.data?.adjust ?? "" }}
+        aiReady={aiReady()}
       />
       <section className="sec" style={{ paddingBottom: 40 }}>
         <div className="wrap">

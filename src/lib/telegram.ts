@@ -3,8 +3,9 @@ import { eq, sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import type { User } from "@/db/schema";
 import { eventsOn } from "./calendar";
-import { getToday } from "./data";
-import { fmtHours, longDate, todayISO } from "./dates";
+import { and, eq as eqd } from "drizzle-orm";
+import { getToday, getWeek } from "./data";
+import { addDays, fmtHours, longDate, todayISO, weekday, weekRange } from "./dates";
 import { createLog, undoLastToday } from "./logs";
 import { getRoadmap } from "./roadmap";
 import { makeToken, readToken, sign } from "./secret";
@@ -50,6 +51,7 @@ export const HELP = [
   "/study 45: log roadmap minutes",
   "/log &lt;goal&gt; [value]: any goal by key, e.g. /log datenight",
   "/undo: remove today's last log",
+  "/plan a; b; c: next week's three non-negotiables",
 ].join("\n");
 
 const fmtVal = (v: number, unit: string | null) => unit === "min" ? `${Math.round(v / 6) / 10} h` : `${v}`;
@@ -75,6 +77,39 @@ export async function morningBrief(me: User, origin: string) {
   if (t.nonNegotiables.length) lines.push("", "<b>Non-negotiables</b>", ...t.nonNegotiables.map((n: string) => `• ${h(n)}`));
   lines.push("", `<a href="${origin}/today">Open Today</a>`);
   return lines.join("\n");
+}
+
+/** Sunday evening: how the week went against the goals, and a nudge to plan the next one. */
+export async function sundayNudge(me: User, origin: string) {
+  const today = todayISO(me.timezone);
+  const w = await getWeek(me, today);
+  const lines = [`<b>Sunday review</b> · week of ${h(longDate(w.from))}`];
+  const goals = w.goals.filter((g) => g.min != null);
+  if (goals.length) {
+    const hit = goals.filter((g) => g.value >= g.min!).length;
+    lines.push("", `<b>${hit} of ${goals.length} weekly goals hit</b>`, ...goals.map((g) =>
+      `${g.value >= g.min! ? "✓" : "·"} ${h(g.title)}: ${fmtVal(g.value, g.unit)} / ${fmtVal(g.min!, g.unit)}${g.max && g.max !== g.min ? `–${fmtVal(g.max, g.unit)}` : ""}`));
+  }
+  if (w.lastWeeksPlan.length) lines.push("", "<b>This week's non-negotiables</b>", ...w.lastWeeksPlan.map((n: string) => `• ${h(n)}`), "Did they happen?");
+  const planned = w.review?.data?.nonNegotiables?.length ? w.review.data.nonNegotiables : null;
+  lines.push("", planned
+    ? `Next week is planned: ${planned.map((n: string) => h(n)).join("; ")}. Change it with /plan.`
+    : "Pick next week's three non-negotiables:\n<code>/plan first; second; third</code>");
+  lines.push("", `<a href="${origin}/week">Write the full review</a>`);
+  return lines.join("\n");
+}
+
+/** Save up to three non-negotiables. On Monday they're for the week that just started, otherwise for next week. */
+async function savePlan(me: User, items: string[]) {
+  const today = todayISO(me.timezone);
+  const monday = weekRange(today)[0];
+  const reviewDay = weekday(today) === 1 ? addDays(monday, -7) : monday; // Today shows last week's review's plan
+  const [existing] = await db.select().from(s.reviews)
+    .where(and(eqd(s.reviews.userId, me.id), eqd(s.reviews.periodType, "week"), eqd(s.reviews.day, reviewDay)));
+  const data = { ...(existing?.data ?? {}), nonNegotiables: items };
+  await db.insert(s.reviews).values({ userId: me.id, periodType: "week", day: reviewDay, data, notes: existing?.notes ?? null, updatedAt: new Date() })
+    .onConflictDoUpdate({ target: [s.reviews.userId, s.reviews.periodType, s.reviews.day], set: { data, updatedAt: new Date() } });
+  return weekday(today) === 1 ? "this week" : "next week";
 }
 
 async function userForChat(chatId: number) {
@@ -129,6 +164,12 @@ export async function handleUpdate(update: { message?: { chat?: { id?: number; t
     case "/log": {
       if (!args[0]) return void send(chatId, "Usage: /log &lt;goal key&gt; [value]");
       return void logged(args[0].toLowerCase(), n(args[1]));
+    }
+    case "/plan": {
+      const items = text.slice(cmdRaw.length).split(/[;\n]/).map((x) => x.trim()).filter(Boolean).slice(0, 3).map((x) => x.slice(0, 200));
+      if (!items.length) return void send(chatId, "Usage: /plan first; second; third");
+      const which = await savePlan(me, items);
+      return void send(chatId, `Saved for ${which}:\n${items.map((x) => `• ${h(x)}`).join("\n")}\n\nThey'll show on Today.`);
     }
     case "/undo": {
       const r = await undoLastToday(me);

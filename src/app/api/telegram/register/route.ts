@@ -15,6 +15,7 @@ export const POST = handler(async (_me, req) => {
     { command: "study", description: "Log roadmap minutes: /study 45" },
     { command: "log", description: "Log any goal: /log datenight" },
     { command: "undo", description: "Remove today's last log" },
+    { command: "plan", description: "Next week's 3 non-negotiables: /plan a; b; c" },
   ] });
   return json({ ok: true, url: `${origin}/api/telegram/webhook` });
 });

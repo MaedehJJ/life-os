@@ -7,8 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function RoadmapPage() {
   const me = (await getMe())!;
-  const rm = await getRoadmap(me);
-  const radar = await getRadar(me);
+  const [rm, radar] = await Promise.all([getRoadmap(me), getRadar(me)]);
   const today = todayISO(me.timezone);
 
   // Radar streak: the last 8 weeks, did a verdict get logged?
@@ -28,6 +27,7 @@ export default async function RoadmapPage() {
       interleave={rm.interleave}
       custom={rm.custom}
       pace={rm.pace}
+      pythonSpread={rm.pythonSpread}
       totals={rm.totals!}
       end2027={rm.end2027 ? { seq: rm.end2027.seq, title: rm.end2027.title } : null}
       radar={radar.map((r) => ({ id: r.id, day: r.day, tool: r.tool, verdict: r.verdict, note: r.note }))}

@@ -22,7 +22,7 @@ export const users = pgTable("app_user", {
   timezone: text("timezone").notNull().default("Europe/Amsterdam"),
   /** Vision letter paragraphs + year stats for the Year view. Null = not written yet. */
   /** Per-person settings, e.g. roadmap tier order (open decision: evaluation before Azure). */
-  settings: jsonb("settings").$type<{ roadmapTierOrder?: number[]; roadmapInterleave?: boolean; roadmapSequence?: string[]; sprintHoursPerWeek?: number }>().notNull().default({}),
+  settings: jsonb("settings").$type<{ roadmapTierOrder?: number[]; roadmapInterleave?: boolean; roadmapSequence?: string[]; sprintHoursPerWeek?: number; pythonSpread?: boolean; telegramChatId?: number; calendarIcsUrl?: string }>().notNull().default({}),
   vision: jsonb("vision").$type<{ title: string; letter: string[]; sign: string; stats: [string, string][]; note?: string } | null>(),
 });
 

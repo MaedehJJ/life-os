@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import type { User } from "@/db/schema";
 import { addDays, todayISO } from "./dates";
@@ -7,13 +7,20 @@ import { addDays, todayISO } from "./dates";
 export const ROADMAP_START = "2027-01-04";
 export const DEFAULT_TIER_ORDER = [1, 2, 3, 4];
 export const DEFAULT_SPRINT_HOURS = 4; // 5 h/week minus the 1 h weekly radar
+/** Python thread: S1's study items, in the order they get handed to the next sprints (one per sprint).
+ *  With Maede's order (S2, S6, S10, S7, S13) that pairs Pydantic with LangChain, typing with Azure foundations,
+ *  asyncio with statistics, FastAPI async with Azure OpenAI and pytest with LLM-as-judge. */
+const PYTHON_SPRINTS = ["s1", "b1"]; // S1 Python for agent work, Tier 4's B1 Python depth and design patterns
+const PYTHON_ITEM_ORDER = ["s1-pydantic", "s1-typing", "s1-asyncio", "s1-fastapi-async", "s1-pytest"];
 
 export type SprintView = {
   id: number; key: string; order: number; tier: number; tierName: string; title: string; goal: string;
   project: s.Sprint["project"]; article: s.Sprint["article"];
   projectHours: number; articleHours: number; projectDone: boolean; projectUrl: string | null;
   articleDone: boolean; articleUrl: string | null; parked: boolean; note: string | null;
-  items: { id: number; key: string; label: string; hours: number | null; url: string | null; done: boolean }[];
+  items: { id: number; key: string; label: string; hours: number | null; url: string | null; done: boolean; python?: boolean }[];
+  /** S1 when Python is spread out: only its project and article are left, after the last Python item. */
+  pythonCapstone?: boolean;
   planHours: number | null; // null when item hours are unknown (Tier 4)
   doneHours: number; remainingHours: number | null; loggedMinutes: number;
   status: "done" | "current" | "next" | "parked";
@@ -34,16 +41,18 @@ function hours(sp: { projectHours: number; articleHours: number; projectDone: bo
 }
 
 export async function getRoadmap(me: User) {
-  const sprints = await db.select().from(s.roadmapSprints).where(eq(s.roadmapSprints.userId, me.id));
-  if (!sprints.length) return { sprints: [] as SprintView[], current: null as SprintView | null, tierOrder: DEFAULT_TIER_ORDER, interleave: false, custom: false, pace: DEFAULT_SPRINT_HOURS, end2027: null as SprintView | null, totals: null };
-  const items = await db.select().from(s.roadmapItems)
-    .where(inArray(s.roadmapItems.sprintId, sprints.map((x) => x.id))).orderBy(asc(s.roadmapItems.sort));
-
-  // Minutes logged against each sprint (roadmap goal logs carry meta.sprint).
-  const [goal] = await db.select().from(s.goals).where(and(eq(s.goals.userId, me.id), eq(s.goals.key, "roadmap")));
-  const logged = goal ? await db.select({
-    sprint: sql<string>`${s.logs.meta}->>'sprint'`, min: sql<number>`coalesce(sum(${s.logs.value}),0)::float`,
-  }).from(s.logs).where(eq(s.logs.goalId, goal.id)).groupBy(sql`1`) : [];
+  // One round trip: sprints, their items (via join on user) and the roadmap goal's minutes per sprint.
+  const [sprints, items, logged] = await Promise.all([
+    db.select().from(s.roadmapSprints).where(eq(s.roadmapSprints.userId, me.id)),
+    db.select({ i: s.roadmapItems }).from(s.roadmapItems)
+      .innerJoin(s.roadmapSprints, eq(s.roadmapItems.sprintId, s.roadmapSprints.id))
+      .where(eq(s.roadmapSprints.userId, me.id)).orderBy(asc(s.roadmapItems.sort)).then((r) => r.map((x) => x.i)),
+    db.select({
+      sprint: sql<string>`${s.logs.meta}->>'sprint'`, min: sql<number>`coalesce(sum(${s.logs.value}),0)::float`,
+    }).from(s.logs).innerJoin(s.goals, eq(s.logs.goalId, s.goals.id))
+      .where(and(eq(s.goals.userId, me.id), eq(s.goals.key, "roadmap"))).groupBy(sql`1`),
+  ]);
+  if (!sprints.length) return { sprints: [] as SprintView[], current: null as SprintView | null, tierOrder: DEFAULT_TIER_ORDER, interleave: false, custom: false, pace: DEFAULT_SPRINT_HOURS, end2027: null as SprintView | null, totals: null, pythonSpread: true };
 
   const tierOrder = me.settings?.roadmapTierOrder?.length ? me.settings.roadmapTierOrder : DEFAULT_TIER_ORDER;
   const pace = me.settings?.sprintHoursPerWeek || DEFAULT_SPRINT_HOURS;
@@ -67,11 +76,40 @@ export async function getRoadmap(me: User) {
     ordered = [...ordered].sort((a, b) => pos(a.key) - pos(b.key) || base.get(a.key)! - base.get(b.key)!);
   }
 
+  // Python spread (default on, 10 Dec 2026): instead of a 29 h Python-only block up front, S1's study items
+  // ride along one per sprint in the following sprints, and S1 shrinks to its project + article right after.
+  const spread = me.settings?.pythonSpread !== false;
+  const hostOf = new Map<number, string>(); // item id -> host sprint key
+  const capstones = new Set<string>();
+  if (spread) {
+    const isDone = (sp: (typeof ordered)[number]) => sp.projectDone && sp.articleDone && items.filter((i) => i.sprintId === sp.id).every((i) => i.done);
+    for (const key of PYTHON_SPRINTS) {
+      const py = ordered.find((x) => x.key === key);
+      if (!py || py.parked) continue;
+      const pyItems = items.filter((i) => i.sprintId === py.id)
+        .sort((a, b) => (PYTHON_ITEM_ORDER.indexOf(a.key) + 1 || 99) - (PYTHON_ITEM_ORDER.indexOf(b.key) + 1 || 99));
+      // Hosts: the next sprints after this one that aren't Python blocks, parked or finished.
+      const after = ordered.slice(ordered.indexOf(py) + 1);
+      const hosts = after.filter((x) => !PYTHON_SPRINTS.includes(x.key) && !x.parked && !isDone(x)).slice(0, pyItems.length);
+      if (!hosts.length) continue;
+      pyItems.forEach((it, i) => { if (hosts[i]) hostOf.set(it.id, hosts[i].key); });
+      const rest = ordered.filter((x) => x !== py);
+      rest.splice(rest.indexOf(hosts[hosts.length - 1]) + 1, 0, py);
+      ordered = rest;
+      capstones.add(key);
+    }
+  }
+  const itemsOf = (sp: (typeof ordered)[number]) => [
+    ...items.filter((i) => i.sprintId === sp.id && !hostOf.has(i.id)),
+    ...items.filter((i) => hostOf.get(i.id) === sp.key),
+  ];
+
   const today = todayISO(me.timezone);
   let cursor = today > ROADMAP_START ? today : ROADMAP_START;
   let cum = 0, seq = 0, currentFound = false, nextFound = false;
   const views: SprintView[] = ordered.map((sp) => {
-    const its = items.filter((i) => i.sprintId === sp.id);
+    const its = itemsOf(sp);
+    const capstone = capstones.has(sp.key);
     const h = hours(sp, its);
     const isDone = its.every((i) => i.done) && sp.projectDone && sp.articleDone;
     let status: SprintView["status"] = "next";
@@ -88,11 +126,14 @@ export async function getRoadmap(me: User) {
       }
     }
     return {
-      id: sp.id, key: sp.key, order: sp.order, tier: sp.tier, tierName: sp.tierName, title: sp.title, goal: sp.goal,
+      id: sp.id, key: sp.key, order: sp.order, tier: sp.tier, tierName: sp.tierName,
+      title: capstone ? `Python capstone: ${sp.project?.repo ?? sp.title}` : sp.title,
+      goal: capstone ? `${sp.goal} The study items ran alongside the sprints before this one; this is where you put them together.` : sp.goal,
+      pythonCapstone: capstone,
       project: sp.project, article: sp.article, projectHours: sp.projectHours, articleHours: sp.articleHours,
       projectDone: sp.projectDone, projectUrl: sp.projectUrl, articleDone: sp.articleDone, articleUrl: sp.articleUrl,
       parked: sp.parked, note: sp.note,
-      items: its.map((i) => ({ id: i.id, key: i.key, label: i.label, hours: i.hours, url: i.url, done: i.done })),
+      items: its.map((i) => ({ id: i.id, key: i.key, label: i.label, hours: i.hours, url: i.url, done: i.done, python: i.sprintId !== sp.id })),
       planHours: h.plan, doneHours: h.done, remainingHours: h.remaining,
       loggedMinutes: logged.find((l) => l.sprint === sp.key)?.min ?? 0,
       status, forecastEnd, seq: sp.parked ? 0 : seq,
@@ -107,7 +148,7 @@ export async function getRoadmap(me: User) {
     loggedMinutes: logged.reduce((a, l) => a + l.min, 0),
     unknownItemSprints: active.filter((v) => v.planHours == null).length,
   };
-  return { sprints: views, current, tierOrder, interleave, custom: !!sequence, pace, end2027, totals };
+  return { sprints: views, current, tierOrder, interleave, custom: !!sequence, pace, end2027, totals, pythonSpread: spread };
 }
 
 export async function getRadar(me: User) {

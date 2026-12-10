@@ -21,11 +21,18 @@ Start with `CLAUDE.md`, then `docs/context.md` and `docs/build-spec.md`. The des
 | `/progress` | Gym per week against the 2–3 band, runs with pace, savings actual vs plan, honest KPIs (average, longest gap, longest run, best 5 km) |
 | `/reviews` | Wheel history (small multiples), monthly re-score of every area, quarterly review (2026 lesson, small joy, adjustments), history |
 | `/more` | Hub for the pages above, theme, install help, sign out |
+| `/connections` | Google Calendar in (paste the calendar's secret iCal address: today's events stream into Today) and out (subscribe to `/api/calendar/feed/<signed>.ics`: the weekly plan as recurring events from 4 Jan 2027, plus sprint forecast ends). Telegram bot: set webhook, link chat via a signed `/start` deep link, send a test brief |
+| `POST /api/telegram/webhook` | Bot commands `/today`, `/gym`, `/run 5.2 31`, `/study 45`, `/log <key> [value]`, `/undo`. Authenticated by Telegram's `secret_token` (derived from `LINK_SECRET`) |
+| `GET /api/cron/morning` | Vercel Cron, daily 05:00 UTC (06:00–07:00 Amsterdam on Hobby's hourly precision): morning brief to every linked chat. `Authorization: Bearer $CRON_SECRET` |
 | `GET /api/export` | Read-only JSON of a year (areas + score history, goals by month, runs, reviews, roadmap, money) for Claude's quarterly review. `Authorization: Bearer $EXPORT_TOKEN`; off unless `EXPORT_TOKEN` (24+ chars) is set |
 
 Open plan questions are kept as data rather than hardcoded: roadmap tier order and pace are per-user settings, money plans are rows in `month_plan`, and goals/targets are editable. Tier 4 study-item hours aren't in the seed (they're in `rabobank-learning-tracker.html`), so Tier 4 forecasts count only project and article hours and the UI says so.
 
-Not built from stage 4: Google Calendar and Strava sync (they need OAuth apps on your accounts; the `log` table already takes runs with km + minutes, so a Strava importer would just write logs).
+Not built from stage 4: Strava sync (needs an OAuth app; the `log` table already takes runs with km + minutes, so an importer would just write logs). Calendar uses iCal (secret address in, subscribed feed out) instead of the Google Calendar API, so there's no Google Cloud OAuth app to verify or tokens to refresh; the trade-off is that Google refreshes subscribed feeds every few hours.
+
+The roadmap's **Python spread** (default on, toggle on `/roadmap`): S1's five study items are handed one per sprint to the next five sprints in the chosen order (Pydantic with LangChain, typing with Azure foundations, asyncio with statistics, FastAPI async with Azure OpenAI, pytest with LLM-as-judge), and S1 shrinks to its llm-call-kit project and article right after them. Tier 4's B1 (Python depth) is spread over the Tier 4 sprints after it the same way. It's computed in `getRoadmap`, so item ticks and hours don't move in the DB.
+
+**Speed:** page data loads in parallel (`Promise.all`; each Neon HTTP query is a round trip), tab switches show a prefetched skeleton (`(app)/loading.tsx`) immediately, and the client router keeps visited pages for 30 s (`staleTimes.dynamic`; every write calls `router.refresh()`, so nothing goes stale after logging). The biggest remaining factor is distance: set the Vercel Function Region to the Neon database's region.
 
 Design decisions worth knowing:
 
@@ -41,7 +48,7 @@ Design decisions worth knowing:
 1. **Database:** in Vercel, add Neon from the Marketplace to the project. It sets `DATABASE_URL`.
 2. **Auth:** create a Clerk application (email sign-in is enough). Add `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` to Vercel. In Clerk → Configure → Restrictions, turn on the allowlist (or "Restricted" sign-up mode) with the two emails, so strangers can't even create accounts.
 3. **Env:** also set `MAEDE_EMAIL`, `ALI_EMAIL`, and `NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in`. See `.env.example`.
-4. **Optional:** `EXPORT_TOKEN` to enable the read-only export.
+4. **Optional:** `EXPORT_TOKEN` to enable the read-only export. For Connections: `LINK_SECRET` (24+ chars), `TELEGRAM_BOT_TOKEN` (from @BotFather) and `CRON_SECRET`. Then open More → Connections on the production URL and tap "Set webhook" and "Connect Telegram".
 5. **Schema + seed** (from your machine, with the production `DATABASE_URL` in `.env`):
    ```sh
    npm install

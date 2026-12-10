@@ -34,16 +34,35 @@ async function sumLogs(userId: number, goalIds: number[], from: string, to: stri
 export async function getToday(me: User) {
   const day = todayISO(me.timezone || TZ);
   const [y, m] = day.split("-").map(Number);
+  const { weekRange: wr, addDays: ad } = await import("./dates");
+  // Everything that doesn't depend on the goal list starts now, in parallel (each query is a network round trip).
+  const side = Promise.all([
+    db.select().from(s.scheduleBlocks)
+      .where(and(eq(s.scheduleBlocks.userId, me.id), eq(s.scheduleBlocks.weekday, weekday(day))))
+      .orderBy(asc(s.scheduleBlocks.start)),
+    db.select({
+      id: s.logs.id, goalId: s.logs.goalId, value: s.logs.value, meta: s.logs.meta, clientId: s.logs.clientId,
+      createdAt: s.logs.createdAt,
+    }).from(s.logs).where(and(eq(s.logs.userId, me.id), eq(s.logs.day, day))).orderBy(asc(s.logs.createdAt)),
+    db.select({ id: s.items.id, title: s.items.title, done: s.items.done })
+      .from(s.items)
+      .where(and(eq(s.items.userId, me.id), eq(s.items.year, y), eq(s.items.month, m)))
+      .orderBy(asc(s.items.sort)),
+    getRoadmap(me),
+    db.select({ data: s.reviews.data }).from(s.reviews)
+      .where(and(eq(s.reviews.userId, me.id), eq(s.reviews.periodType, "week"), eq(s.reviews.day, ad(wr(day)[0], -7)))),
+  ]);
   const gs = await goalsWithArea(me.id);
 
   // Progress per goal over its own period containing today.
   const byPeriod = new Map<string, number[]>();
   for (const { g } of gs) byPeriod.set(g.period, [...(byPeriod.get(g.period) ?? []), g.id]);
   const progress = new Map<number, { n: number; sum: number }>();
-  for (const [period, ids] of byPeriod) {
+  const sums = await Promise.all([...byPeriod].map(([period, ids]) => {
     const [from, to] = periodRange(period as Goal["period"], day);
-    for (const [k, v] of await sumLogs(me.id, ids, from, to)) progress.set(k, v);
-  }
+    return sumLogs(me.id, ids, from, to);
+  }));
+  for (const m of sums) for (const [k, v] of m) progress.set(k, v);
   const goals: GoalProgress[] = gs.map(({ g, colour, areaName, areaKey }) => {
     const p = progress.get(g.id) ?? { n: 0, sum: 0 };
     return {
@@ -53,36 +72,26 @@ export async function getToday(me: User) {
     };
   });
 
-  const blocks = await db.select().from(s.scheduleBlocks)
-    .where(and(eq(s.scheduleBlocks.userId, me.id), eq(s.scheduleBlocks.weekday, weekday(day))))
-    .orderBy(asc(s.scheduleBlocks.start));
-
-  const todaysLogs = await db.select({
-    id: s.logs.id, goalId: s.logs.goalId, value: s.logs.value, meta: s.logs.meta, clientId: s.logs.clientId,
-    createdAt: s.logs.createdAt,
-  }).from(s.logs).where(and(eq(s.logs.userId, me.id), eq(s.logs.day, day))).orderBy(asc(s.logs.createdAt));
-
-  const oneOffs = await db.select({ id: s.items.id, title: s.items.title, done: s.items.done })
-    .from(s.items)
-    .where(and(eq(s.items.userId, me.id), eq(s.items.year, y), eq(s.items.month, m)))
-    .orderBy(asc(s.items.sort));
-
-  const { current } = await getRoadmap(me);
-  const { weekRange: wr, addDays: ad } = await import("./dates");
-  const [prevWeek] = await db.select({ data: s.reviews.data }).from(s.reviews)
-    .where(and(eq(s.reviews.userId, me.id), eq(s.reviews.periodType, "week"), eq(s.reviews.day, ad(wr(day)[0], -7))));
+  const [blocks, todaysLogs, oneOffs, { current }, [prevWeek]] = await side;
   return { day, goals, blocks, nonNegotiables: prevWeek?.data?.nonNegotiables ?? [], sprint: current ? { key: current.key, title: current.title, order: current.seq } : null, logs: todaysLogs.map((l) => ({ ...l, createdAt: l.createdAt.toISOString() })), oneOffs };
 }
 
 export const FIXED_CHECKS = ["meetup", "post", "budget"] as const;
 
 export async function getMonths(me: User, year: number) {
-  const plans = await db.select().from(s.monthPlans)
-    .where(and(eq(s.monthPlans.householdId, me.householdId), eq(s.monthPlans.year, year)))
-    .orderBy(asc(s.monthPlans.month));
-  const actuals = await db.select().from(s.monthActuals)
-    .where(and(eq(s.monthActuals.householdId, me.householdId), eq(s.monthActuals.year, year)));
-  const gs = await db.select().from(s.goals).where(eq(s.goals.userId, me.id));
+  const [plans, actuals, gs, items, seasons] = await Promise.all([
+    db.select().from(s.monthPlans)
+      .where(and(eq(s.monthPlans.householdId, me.householdId), eq(s.monthPlans.year, year)))
+      .orderBy(asc(s.monthPlans.month)),
+    db.select().from(s.monthActuals)
+      .where(and(eq(s.monthActuals.householdId, me.householdId), eq(s.monthActuals.year, year))),
+    db.select().from(s.goals).where(eq(s.goals.userId, me.id)),
+    db.select({ id: s.items.id, title: s.items.title, done: s.items.done, month: s.items.month })
+      .from(s.items)
+      .where(and(eq(s.items.userId, me.id), eq(s.items.year, year), isNotNull(s.items.month)))
+      .orderBy(asc(s.items.month), asc(s.items.sort)),
+    db.select().from(s.seasons).where(eq(s.seasons.year, year)).orderBy(asc(s.seasons.quarter)),
+  ]);
   const keyed = new Map(gs.filter((g) => g.key).map((g) => [g.key!, g]));
   const ids = ["gym", "video", ...FIXED_CHECKS].map((k) => keyed.get(k)?.id).filter((x): x is number => !!x);
 
@@ -96,11 +105,6 @@ export async function getMonths(me: User, year: number) {
     return g ? counts.find((c) => c.goalId === g.id && c.month === month)?.n ?? 0 : 0;
   };
 
-  const items = await db.select({ id: s.items.id, title: s.items.title, done: s.items.done, month: s.items.month })
-    .from(s.items)
-    .where(and(eq(s.items.userId, me.id), eq(s.items.year, year), isNotNull(s.items.month)))
-    .orderBy(asc(s.items.month), asc(s.items.sort));
-
   const months = plans.map((p) => ({
     month: p.month, name: p.name, quarter: p.quarter, how: p.how,
     gymTarget: p.gymTarget, videoTarget: p.videoTarget,
@@ -111,18 +115,19 @@ export async function getMonths(me: User, year: number) {
     actual: actuals.find((a) => a.month === p.month)?.total ?? null,
     items: items.filter((i) => i.month === p.month).map(({ id, title, done }) => ({ id, title, done })),
   }));
-  const seasons = await db.select().from(s.seasons).where(eq(s.seasons.year, year)).orderBy(asc(s.seasons.quarter));
   return { months, seasons, hasGoals: keyed.has("gym") };
 }
 
 export async function getYear(me: User, year: number) {
-  const areas = await db.select().from(s.areas).where(eq(s.areas.userId, me.id)).orderBy(asc(s.areas.sort));
-  const seasons = await db.select().from(s.seasons).where(eq(s.seasons.year, year)).orderBy(asc(s.seasons.quarter));
-  const items = await db.select().from(s.items)
-    .where(and(eq(s.items.userId, me.id), eq(s.items.year, year), isNull(s.items.month)))
-    .orderBy(asc(s.items.quarter), asc(s.items.sort));
-  const trips = await db.select().from(s.trips)
-    .where(and(eq(s.trips.householdId, me.householdId), eq(s.trips.year, year))).orderBy(asc(s.trips.month));
+  const [areas, seasons, items, trips] = await Promise.all([
+    db.select().from(s.areas).where(eq(s.areas.userId, me.id)).orderBy(asc(s.areas.sort)),
+    db.select().from(s.seasons).where(eq(s.seasons.year, year)).orderBy(asc(s.seasons.quarter)),
+    db.select().from(s.items)
+      .where(and(eq(s.items.userId, me.id), eq(s.items.year, year), isNull(s.items.month)))
+      .orderBy(asc(s.items.quarter), asc(s.items.sort)),
+    db.select().from(s.trips)
+      .where(and(eq(s.trips.householdId, me.householdId), eq(s.trips.year, year))).orderBy(asc(s.trips.month)),
+  ]);
   return { areas, seasons, items, trips };
 }
 
@@ -131,22 +136,24 @@ export async function getArea(me: User, key: string, year: number) {
   const i = areas.findIndex((a) => a.key === key);
   if (i < 0) return null;
   const area = areas[i];
-  const habits = await db.select().from(s.habits).where(eq(s.habits.areaId, area.id)).orderBy(asc(s.habits.sort));
-  const seasons = await db.select().from(s.seasons).where(eq(s.seasons.year, year)).orderBy(asc(s.seasons.quarter));
-  const items = await db.select().from(s.items)
-    .where(and(eq(s.items.areaId, area.id), eq(s.items.year, year), isNull(s.items.month)))
-    .orderBy(asc(s.items.quarter), asc(s.items.sort));
-  // Goals in this area with progress for their current period.
   const day = todayISO(me.timezone);
-  const gs = await db.select().from(s.goals).where(and(eq(s.goals.areaId, area.id), eq(s.goals.active, true))).orderBy(asc(s.goals.sort));
-  const goals = [];
-  for (const g of gs) {
+  const [habits, seasons, items, gs, rm] = await Promise.all([
+    db.select().from(s.habits).where(eq(s.habits.areaId, area.id)).orderBy(asc(s.habits.sort)),
+    db.select().from(s.seasons).where(eq(s.seasons.year, year)).orderBy(asc(s.seasons.quarter)),
+    db.select().from(s.items)
+      .where(and(eq(s.items.areaId, area.id), eq(s.items.year, year), isNull(s.items.month)))
+      .orderBy(asc(s.items.quarter), asc(s.items.sort)),
+    db.select().from(s.goals).where(and(eq(s.goals.areaId, area.id), eq(s.goals.active, true))).orderBy(asc(s.goals.sort)),
+    area.key === "growth" ? getRoadmap(me) : Promise.resolve(null),
+  ]);
+  // Goals in this area with progress for their current period.
+  const goals = await Promise.all(gs.map(async (g) => {
     const [from, to] = periodRange(g.period, day);
     const p = (await sumLogs(me.id, [g.id], from, to)).get(g.id) ?? { n: 0, sum: 0 };
-    goals.push({ id: g.id, key: g.key, title: g.title, type: g.type, period: g.period, min: g.targetMin, max: g.targetMax,
-      unit: g.unit, due: g.dueDate, nice: g.niceToHave, value: measure(g) === "sum" ? p.sum : p.n, from, to });
-  }
-  const sprint = area.key === "growth" ? (await getRoadmap(me)).current : null;
+    return { id: g.id, key: g.key, title: g.title, type: g.type, period: g.period, min: g.targetMin, max: g.targetMax,
+      unit: g.unit, due: g.dueDate, nice: g.niceToHave, value: measure(g) === "sum" ? p.sum : p.n, from, to };
+  }));
+  const sprint = rm?.current ?? null;
   return {
     area, habits, seasons, items, goals, sprint,
     prev: areas[(i + areas.length - 1) % areas.length], next: areas[(i + 1) % areas.length],
@@ -164,6 +171,12 @@ export { monthRange };
 export async function getWeek(me: User, anyDay: string) {
   const { weekRange, addDays } = await import("./dates");
   const [from, to] = weekRange(anyDay);
+  const reviewsP = Promise.all([
+    db.select().from(s.reviews)
+      .where(and(eq(s.reviews.userId, me.id), eq(s.reviews.periodType, "week"), eq(s.reviews.day, from))),
+    db.select().from(s.reviews)
+      .where(and(eq(s.reviews.userId, me.id), eq(s.reviews.periodType, "week"), eq(s.reviews.day, addDays(from, -7)))),
+  ]);
   const gs = (await goalsWithArea(me.id)).filter(({ g }) => g.period === "week" || (g.period === "month" && g.type === "boolean"));
   const ids = gs.map(({ g }) => g.id);
   const rows = ids.length ? await db.select({ goalId: s.logs.goalId, day: s.logs.day, value: s.logs.value })
@@ -177,10 +190,7 @@ export async function getWeek(me: User, anyDay: string) {
       perDay: days.map((d) => { const r = mine.filter((x) => x.day === d); return measure(g) === "sum" ? r.reduce((a, x) => a + x.value, 0) : r.length; }),
     };
   });
-  const [review] = await db.select().from(s.reviews)
-    .where(and(eq(s.reviews.userId, me.id), eq(s.reviews.periodType, "week"), eq(s.reviews.day, from)));
-  const [prevReview] = await db.select().from(s.reviews)
-    .where(and(eq(s.reviews.userId, me.id), eq(s.reviews.periodType, "week"), eq(s.reviews.day, addDays(from, -7))));
+  const [[review], [prevReview]] = await reviewsP;
   return { from, to, days, goals, review: review ?? null, lastWeeksPlan: prevReview?.data?.nonNegotiables ?? [] };
 }
 
@@ -190,11 +200,12 @@ export async function getProgress(me: User, year: number) {
   const k = (key: string) => gs.find((g) => g.key === key);
   const range = (id?: number) => id ? db.select().from(s.logs)
     .where(and(eq(s.logs.goalId, id), between(s.logs.day, `${year - 1}-12-01`, `${year}-12-31`))).orderBy(asc(s.logs.day)) : Promise.resolve([]);
-  const [gym, runs] = await Promise.all([range(k("gym")?.id), range(k("run")?.id)]);
-  const plans = await db.select().from(s.monthPlans)
-    .where(and(eq(s.monthPlans.householdId, me.householdId), eq(s.monthPlans.year, year))).orderBy(asc(s.monthPlans.month));
-  const actuals = await db.select().from(s.monthActuals)
-    .where(and(eq(s.monthActuals.householdId, me.householdId), eq(s.monthActuals.year, year)));
+  const [gym, runs, plans, actuals] = await Promise.all([range(k("gym")?.id), range(k("run")?.id),
+    db.select().from(s.monthPlans)
+      .where(and(eq(s.monthPlans.householdId, me.householdId), eq(s.monthPlans.year, year))).orderBy(asc(s.monthPlans.month)),
+    db.select().from(s.monthActuals)
+      .where(and(eq(s.monthActuals.householdId, me.householdId), eq(s.monthActuals.year, year))),
+  ]);
   return {
     gymGoal: k("gym") ? { min: k("gym")!.targetMin, max: k("gym")!.targetMax } : null,
     gymDays: gym.map((l) => l.day),
@@ -208,15 +219,17 @@ export async function getProgress(me: User, year: number) {
 
 /* ---------------- Money ---------------- */
 export async function getMoney(me: User, year: number) {
-  const plans = await db.select().from(s.monthPlans)
-    .where(and(eq(s.monthPlans.householdId, me.householdId), eq(s.monthPlans.year, year))).orderBy(asc(s.monthPlans.month));
-  const actuals = await db.select().from(s.monthActuals)
-    .where(and(eq(s.monthActuals.householdId, me.householdId), eq(s.monthActuals.year, year)));
-  const trips = await db.select().from(s.trips)
-    .where(and(eq(s.trips.householdId, me.householdId), eq(s.trips.year, year))).orderBy(asc(s.trips.month));
-  const budgets = await db.select().from(s.budgets).where(eq(s.budgets.householdId, me.householdId));
-  const entries = await db.select().from(s.moneyEntries)
-    .where(eq(s.moneyEntries.householdId, me.householdId)).orderBy(asc(s.moneyEntries.day));
+  const [plans, actuals, trips, budgets, entries] = await Promise.all([
+    db.select().from(s.monthPlans)
+      .where(and(eq(s.monthPlans.householdId, me.householdId), eq(s.monthPlans.year, year))).orderBy(asc(s.monthPlans.month)),
+    db.select().from(s.monthActuals)
+      .where(and(eq(s.monthActuals.householdId, me.householdId), eq(s.monthActuals.year, year))),
+    db.select().from(s.trips)
+      .where(and(eq(s.trips.householdId, me.householdId), eq(s.trips.year, year))).orderBy(asc(s.trips.month)),
+    db.select().from(s.budgets).where(eq(s.budgets.householdId, me.householdId)),
+    db.select().from(s.moneyEntries)
+      .where(eq(s.moneyEntries.householdId, me.householdId)).orderBy(asc(s.moneyEntries.day)),
+  ]);
   return {
     months: plans.map((p) => ({
       month: p.month, name: p.name, how: p.how, buffer: p.buffer, invested: p.invested, travel: p.travel, japan: p.japan,
@@ -229,16 +242,20 @@ export async function getMoney(me: User, year: number) {
 
 /* ---------------- Reviews ---------------- */
 export async function getReviews(me: User) {
-  const reviews = await db.select().from(s.reviews).where(eq(s.reviews.userId, me.id)).orderBy(sql`${s.reviews.day} desc`);
-  const areas = await db.select().from(s.areas).where(eq(s.areas.userId, me.id)).orderBy(asc(s.areas.sort));
-  const scores = areas.length ? await db.select().from(s.areaScores)
-    .where(inArray(s.areaScores.areaId, areas.map((a) => a.id))).orderBy(asc(s.areaScores.day)) : [];
+  const [reviews, areas, scores] = await Promise.all([
+    db.select().from(s.reviews).where(eq(s.reviews.userId, me.id)).orderBy(sql`${s.reviews.day} desc`),
+    db.select().from(s.areas).where(eq(s.areas.userId, me.id)).orderBy(asc(s.areas.sort)),
+    db.select({ s: s.areaScores }).from(s.areaScores).innerJoin(s.areas, eq(s.areaScores.areaId, s.areas.id))
+      .where(eq(s.areas.userId, me.id)).orderBy(asc(s.areaScores.day)).then((r) => r.map((x) => x.s)),
+  ]);
   return { reviews, areas, scores };
 }
 
 /* ---------------- Goals admin ---------------- */
 export async function getGoalsAdmin(me: User) {
-  const areas = await db.select().from(s.areas).where(eq(s.areas.userId, me.id)).orderBy(asc(s.areas.sort));
-  const goals = await db.select().from(s.goals).where(eq(s.goals.userId, me.id)).orderBy(asc(s.goals.sort));
+  const [areas, goals] = await Promise.all([
+    db.select().from(s.areas).where(eq(s.areas.userId, me.id)).orderBy(asc(s.areas.sort)),
+    db.select().from(s.goals).where(eq(s.goals.userId, me.id)).orderBy(asc(s.goals.sort)),
+  ]);
   return { areas, goals };
 }

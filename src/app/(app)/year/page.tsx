@@ -11,9 +11,8 @@ export const dynamic = "force-dynamic";
 
 export default async function YearPage() {
   const me = (await getMe())!;
-  const { areas, seasons, items, trips } = await getYear(me, PLAN_YEAR);
+  const [{ areas, seasons, items, trips }, { current: sprint }] = await Promise.all([getYear(me, PLAN_YEAR), getRoadmap(me)]);
   const v = me.vision;
-  const { current: sprint } = await getRoadmap(me);
 
   return (
     <main>

@@ -34,6 +34,8 @@ Dates assume no weeks off. With six trips and holidays in 2027, expect them 4–
 
 Azure and evaluation are both top priority for the new job. Order: S1, S2, then alternating S6, S10, S7, S13, S8, S12, S9, S11, S14, S15, then S3, S4, S5, then Tier 4 (full version, not slimmed). Every sprint ends with a small project and an article; in Tier 4 the reading is optional. The app seeds this as `settings.roadmapSequence` and it can be changed on /roadmap.
 
+**Python spread (10 Dec 2026):** Maede didn't want a long Python-only block, so S1's study items run one per sprint alongside the next five sprints, and S1's project and article follow them (same for Tier 4's B1). Toggle "Spread out / One block" on /roadmap.
+
 ## Former open decision (now answered above)
 
 The roadmap chat offered two changes, and she hasn't chosen yet:

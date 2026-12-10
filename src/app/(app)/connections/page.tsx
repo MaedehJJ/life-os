@@ -1,0 +1,30 @@
+import { headers } from "next/headers";
+import { getMe } from "@/lib/me";
+import { makeToken, linkSecret } from "@/lib/secret";
+import { botUsername, linkCode, telegramReady } from "@/lib/telegram";
+import ConnectionsClient from "./ConnectionsClient";
+
+export const dynamic = "force-dynamic";
+
+export default async function ConnectionsPage() {
+  const me = (await getMe())!;
+  const h = await headers();
+  const origin = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
+  const feedToken = makeToken("cal-feed", me.id);
+  const bot = telegramReady() ? await botUsername() : null;
+  const code = linkCode(me.id);
+  let calHost: string | null = null;
+  try { calHost = me.settings?.calendarIcsUrl ? new URL(me.settings.calendarIcsUrl).hostname : null; } catch {}
+  return (
+    <ConnectionsClient
+      secretSet={!!linkSecret()}
+      feedUrl={feedToken ? `${origin}/api/calendar/feed/${feedToken}.ics` : null}
+      calendarHost={calHost}
+      telegram={{
+        ready: telegramReady(), bot,
+        link: bot && code ? `https://t.me/${bot}?start=${code}` : null,
+        linked: !!me.settings?.telegramChatId,
+      }}
+    />
+  );
+}

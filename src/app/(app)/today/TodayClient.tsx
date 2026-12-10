@@ -42,6 +42,8 @@ const describe = (g: GoalProgress | undefined, l: LogRow) => {
 
 export default function TodayClient(props: {
   name: string; day: string; goals: GoalProgress[]; blocks: Block[]; logs: LogRow[]; oneOffs: OneOff[]; autoLog: string | null;
+  /** Server-rendered, streamed in: today's events from the connected calendar. */
+  calendar?: React.ReactNode;
   sprint: { key: string; title: string; order: number } | null; nonNegotiables: string[];
 }) {
   const router = useRouter();
@@ -196,6 +198,7 @@ export default function TodayClient(props: {
         <div className="wrap tgrid">
           <div>
             <h2 style={{ fontSize: 24, marginBottom: 12 }}>The day</h2>
+            {props.calendar}
             {props.blocks.length === 0 ? (
               <p className="empty">No schedule yet.</p>
             ) : (

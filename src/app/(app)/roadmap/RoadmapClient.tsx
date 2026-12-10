@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { send } from "@/lib/sync";
 import { useSave } from "@/lib/useSave";
@@ -14,10 +14,12 @@ type Radar = { id: number; day: string; tool: string; verdict: "adopt" | "watch"
 export default function RoadmapClient(props: {
   sprints: SprintView[]; tierOrder: number[]; interleave: boolean; custom: boolean; pace: number;
   totals: { planKnown: number; done: number; loggedMinutes: number; unknownItemSprints: number };
+  pythonSpread: boolean;
   end2027: { seq: number; title: string } | null; radar: Radar[]; streakWeeks: boolean[]; streak: number; started: boolean; start: string;
 }) {
   const router = useRouter();
   const [sprints, setSprints] = useState(props.sprints);
+  useEffect(() => setSprints(props.sprints), [props.sprints]); // reorder/reflow after a settings change
   const settings = useSave();
   const evalFirst = props.tierOrder.indexOf(3) < props.tierOrder.indexOf(2);
   const current = sprints.find((s) => s.status === "current");
@@ -69,6 +71,14 @@ export default function RoadmapClient(props: {
             </div>
             {props.custom && <p className="small muted" style={{ margin: "8px 0 0" }}>Using your chosen order: S1, S2, then Azure and evaluation alternating, then S3–S5 and Tier 4. Picking an option above replaces it.</p>}
             <div className="row" style={{ marginTop: 14 }}>
+              <span className="small muted">Python</span>
+              <div className="seg" role="group" aria-label="Python study">
+                <button aria-pressed={props.pythonSpread} disabled={settings.busy} onClick={() => settings.call("PUT", "/api/roadmap/settings", { pythonSpread: true })}>Spread out</button>
+                <button aria-pressed={!props.pythonSpread} disabled={settings.busy} onClick={() => settings.call("PUT", "/api/roadmap/settings", { pythonSpread: false })}>One block</button>
+              </div>
+            </div>
+            {props.pythonSpread && <p className="small muted" style={{ margin: "6px 0 0" }}>One Python topic rides along in each of the next five sprints, and the llm-call-kit project and article come right after them.</p>}
+            <div className="row" style={{ marginTop: 14 }}>
               <span className="small muted">Sprint hours a week</span>
               <div className="seg" role="group" aria-label="Sprint hours per week">
                 {[3, 4, 5].map((h) => <button key={h} aria-pressed={props.pace === h} disabled={settings.busy} onClick={() => settings.call("PUT", "/api/roadmap/settings", { pace: h })}>{h} h</button>)}
@@ -109,7 +119,7 @@ export default function RoadmapClient(props: {
                       <h4>Study</h4>
                       {sp.items.map((i) => (
                         <div key={i.id} className={`ln${i.done ? " done" : ""}`}>
-                          <label className="lab"><input type="checkbox" className="ck" checked={i.done} onChange={(e) => toggleItem(sp, i.id, e.target.checked)} /><span>{i.label}</span></label>
+                          <label className="lab"><input type="checkbox" className="ck" checked={i.done} onChange={(e) => toggleItem(sp, i.id, e.target.checked)} /><span>{i.python && <span className="pytag">Python</span>}{i.label}</span></label>
                           <span className="small muted" style={{ whiteSpace: "nowrap" }}>{i.hours != null ? `${i.hours} h` : ""}{i.url && <> · <a href={i.url} target="_blank" rel="noreferrer">link</a></>}</span>
                         </div>
                       ))}

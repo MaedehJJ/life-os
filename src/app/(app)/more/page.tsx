@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/progress", title: "Progress", text: "Gym per week, runs and pace, savings against the plan." },
   { href: "/reviews", title: "Reviews", text: "Monthly wheel re-score, quarterly review, and the wheel's history." },
   { href: "/goals", title: "Areas and goals", text: "Add, edit or remove areas and goals, and choose what's on Today." },
+  { href: "/connections", title: "Connections", text: "Google Calendar on Today, Life OS in your calendar, and the Telegram bot." },
   { href: "/year/vision", title: "Vision letter", text: "Edit the letter and the year stats." },
 ];
 

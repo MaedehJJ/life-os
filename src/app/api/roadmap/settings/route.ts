@@ -12,6 +12,7 @@ export const PUT = handler(async (me, req) => {
     settings.roadmapTierOrder = t;
   }
   if (typeof b?.interleave === "boolean") settings.roadmapInterleave = b.interleave;
+  if (typeof b?.pythonSpread === "boolean") settings.pythonSpread = b.pythonSpread;
   if (b?.sequence !== undefined) {
     if (b.sequence === null) delete settings.roadmapSequence;
     else if (Array.isArray(b.sequence) && b.sequence.every((k: unknown) => typeof k === "string" && /^[a-z0-9]{1,8}$/.test(k)) && b.sequence.length <= 60) settings.roadmapSequence = b.sequence;

@@ -4,16 +4,30 @@ import { neon } from "@neondatabase/serverless";
 import { Pool } from "pg";
 import * as schema from "./schema";
 
-const url = process.env.DATABASE_URL;
-if (!url) throw new Error("DATABASE_URL is not set");
+type DB = NodePgDatabase<typeof schema>;
+let instance: DB | null = null;
 
-// Neon's HTTP driver in production; plain node-postgres for a local Postgres during development.
-const isLocal = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
+/** Connects on first use, so builds (and envs without DATABASE_URL) don't fail at import time. */
+function connect(): DB {
+  if (instance) return instance;
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error("DATABASE_URL is not set");
+  // Neon's HTTP driver in production; plain node-postgres for a local Postgres during development.
+  const isLocal = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
+  // Both expose the same query builder; typed as one so unions don't break method signatures.
+  // (Don't use db.transaction(): neon-http doesn't support interactive transactions.)
+  instance = (isLocal
+    ? drizzlePg(new Pool({ connectionString: url }), { schema })
+    : drizzleNeon(neon(url), { schema })) as unknown as DB;
+  return instance;
+}
 
-// Both expose the same query builder; typed as one so unions don't break method signatures.
-// (Don't use db.transaction(): neon-http doesn't support interactive transactions.)
-export const db = (isLocal
-  ? drizzlePg(new Pool({ connectionString: url }), { schema })
-  : drizzleNeon(neon(url), { schema })) as unknown as NodePgDatabase<typeof schema>;
+export const db = new Proxy({} as DB, {
+  get(_t, prop) {
+    const real = connect();
+    const v = Reflect.get(real as object, prop);
+    return typeof v === "function" ? v.bind(real) : v;
+  },
+});
 
 export { schema };

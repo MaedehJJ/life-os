@@ -4,6 +4,8 @@ import { getMe } from "@/lib/me";
 import { getArea } from "@/lib/data";
 import { PLAN_YEAR } from "@/lib/config";
 import AreaGoals from "@/components/AreaGoals";
+import ResourceList from "@/components/ResourceList";
+import { DUTCH_TOPICS, RESOURCES } from "@/lib/resources";
 
 export const dynamic = "force-dynamic";
 
@@ -43,6 +45,15 @@ export default async function AreaPage({ params }: { params: Promise<{ key: stri
             <ul className="tg">{a.targets.map((t) => <li key={t}>{t}</li>)}</ul>
             {a.niceToHave.length > 0 && (<><h3>Nice to have</h3><ul className="tg">{a.niceToHave.map((t) => <li key={t}>{t}</li>)}</ul></>)}
             <h3>Done when</h3><p>{a.doneWhen}</p>
+            {a.key === "dutch" && (
+              <div className="panel dutchres" style={{ marginTop: 18 }}>
+                <h3 style={{ margin: 0 }}>Learn from</h3>
+                <p className="small muted" style={{ margin: "4px 0 0" }}>Three resources per part of the language. <Link href="/resources#dutch">All resources</Link></p>
+                {DUTCH_TOPICS.map((t) => (
+                  <div key={t.key}><h4>{t.label}</h4><ResourceList items={RESOURCES[t.key] ?? []} compact /></div>
+                ))}
+              </div>
+            )}
           </div>
           <div>
             <h3>Habits that get me there</h3>

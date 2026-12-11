@@ -5,6 +5,7 @@ import ThemePicker from "./ThemePicker";
 
 const LINKS = [
   { href: "/inbox", title: "Inbox", text: "Today's email digest, newsletter summaries and the tasks pulled from your mail." },
+  { href: "/resources", title: "Resources", text: "Three courses, books, videos or exercises for every roadmap study item and every part of Dutch." },
   { href: "/roadmap", title: "Roadmap", text: "AI Engineering sprints, study items, projects, articles, the weekly radar and a rolling forecast." },
   { href: "/money", title: "Money", text: "Pots by month, actual vs plan, the Q1 house budget and trip costs. Shared with Ali." },
   { href: "/progress", title: "Progress", text: "Gym per week, runs and pace, savings against the plan." },

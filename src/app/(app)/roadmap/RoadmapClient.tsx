@@ -4,6 +4,9 @@ import { useRouter } from "next/navigation";
 import { send } from "@/lib/sync";
 import { useSave } from "@/lib/useSave";
 import type { SprintView } from "@/lib/roadmap";
+import Link from "next/link";
+import ResourceList from "@/components/ResourceList";
+import { RESOURCES, itemLabel } from "@/lib/resources";
 
 const TIER_COL: Record<number, string> = { 1: "#d6e6bd", 2: "#cfdbe6", 3: "#f4d98e", 4: "#ebc2a2" };
 const fmtDate = (iso: string | null) => iso ? new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`)) : "";
@@ -50,6 +53,7 @@ export default function RoadmapClient(props: {
             {current?.forecastEnd ? `At ${props.pace} sprint hours a week this sprint ends around ${fmtDate(current.forecastEnd)}. ` : ""}
             {props.end2027 ? `2027 ends at sprint ${props.end2027.seq} (${props.end2027.title}).` : ""}
           </p>
+          <div className="navrow"><Link href="/resources">Resources for every item</Link></div>
           <div className="kpis">
             <div className="kpi"><b>{Math.round(props.totals.done)} h</b><span>done of ~{Math.round(props.totals.planKnown)} h planned</span></div>
             <div className="kpi"><b>{(props.totals.loggedMinutes / 60).toFixed(1)} h</b><span>study time logged</span></div>
@@ -118,9 +122,17 @@ export default function RoadmapClient(props: {
                       {sp.goal && <p style={{ margin: "10px 0 0" }}>{sp.goal}</p>}
                       <h4>Study</h4>
                       {sp.items.map((i) => (
-                        <div key={i.id} className={`ln${i.done ? " done" : ""}`}>
-                          <label className="lab"><input type="checkbox" className="ck" checked={i.done} onChange={(e) => toggleItem(sp, i.id, e.target.checked)} /><span>{i.python && <span className="pytag">Python</span>}{i.label}</span></label>
-                          <span className="small muted" style={{ whiteSpace: "nowrap" }}>{i.hours != null ? `${i.hours} h` : ""}{i.url && <> · <a href={i.url} target="_blank" rel="noreferrer">link</a></>}</span>
+                        <div key={i.id}>
+                          <div className={`ln${i.done ? " done" : ""}`}>
+                            <label className="lab"><input type="checkbox" className="ck" checked={i.done} onChange={(e) => toggleItem(sp, i.id, e.target.checked)} /><span>{i.python && <span className="pytag">Python</span>}{itemLabel(i.key, i.label)}</span></label>
+                            <span className="small muted" style={{ whiteSpace: "nowrap" }}>{i.hours != null ? `${i.hours} h` : ""}{i.url && <> · <a href={i.url} target="_blank" rel="noreferrer">link</a></>}</span>
+                          </div>
+                          {RESOURCES[i.key]?.length ? (
+                            <details className="res-in">
+                              <summary>{RESOURCES[i.key].length} resources</summary>
+                              <ResourceList items={RESOURCES[i.key]} compact />
+                            </details>
+                          ) : null}
                         </div>
                       ))}
                       <Ship label="Project" sub={sp.project ? `${sp.project.title ?? ""}${sp.project.repo ? ` (${sp.project.repo})` : ""}` : "Project"} hours={sp.projectHours}

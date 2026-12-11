@@ -19,7 +19,7 @@ Start with `CLAUDE.md`, then `docs/context.md` and `docs/build-spec.md`. The des
 | `/roadmap` | 30 sprints (+ parked Bedrock): study items, project shipped + link, article published + link, logged study hours (Today's roadmap minutes go to the current sprint), park/unpark, rolling forecast, "Azure first / Evaluation first" order and 3/4/5 h pace switches, weekly radar with Adopt/Watch/Skip and an 8-week streak |
 | `/money` | Plan vs actual chart, pots by month with editable actuals, Q1 house budget with spending entries, trips with status and actual cost (all household-shared) |
 | `/progress` | Gym per week against the 2–3 band, runs with pace, savings actual vs plan, honest KPIs (average, longest gap, longest run, best 5 km) |
-| `/reviews` | Wheel history (small multiples), monthly re-score of every area, quarterly review (2026 lesson, small joy, adjustments), history |
+| `/reviews` | Wheel history (small multiples), monthly re-score of every area, quarterly review (looking back, small joy, adjustments), history |
 | `/more` | Hub for the pages above, theme, install help, sign out |
 | `/connections` | Google Calendar in (paste the calendar's secret iCal address: today's events stream into Today) and out (subscribe to `/api/calendar/feed/<signed>.ics`: the weekly plan as recurring events from 4 Jan 2027, plus sprint forecast ends). Telegram bot: set webhook, link chat via a signed `/start` deep link, send a test brief |
 | `/inbox` | Email digest: today's summary (needs you / waiting / FYI), newsletter cards, earlier digests, and tasks (from email or typed) with due dates and a link back to the Gmail thread. Open tasks also show on Today |

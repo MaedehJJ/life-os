@@ -83,7 +83,7 @@ export default function ReviewForms(p: {
               <button type="button" className="linkbtn sm" onClick={() => setScores((cur) => ({ ...cur, ...Object.fromEntries(suggest.areas.map((x) => [x.key, x.score])) }))}>Put these in the monthly re-score</button>
             </div>
           )}
-          <label className="fl">Reread the 2026 lesson. What does it say about this quarter?<textarea value={qv.lesson} onChange={(e) => setQv({ ...qv, lesson: e.target.value })} /></label>
+          <label className="fl">Looking back: what held, and what slipped?<textarea value={qv.lesson} onChange={(e) => setQv({ ...qv, lesson: e.target.value })} /></label>
           <label className="fl">One small joy for the coming season<input value={qv.joy} onChange={(e) => setQv({ ...qv, joy: e.target.value })} maxLength={400} /></label>
           <label className="fl">What to adjust in the plan<textarea value={qv.adjust} onChange={(e) => setQv({ ...qv, adjust: e.target.value })} /></label>
           <label className="fl">Notes<textarea value={qv.notes} onChange={(e) => setQv({ ...qv, notes: e.target.value })} /></label>

@@ -53,7 +53,7 @@ Edinburgh moved to 2028. Japan: 14 days in spring 2028 (Tokyo, Kyoto, Osaka, Nar
 
 - Weekly (Sunday 20:00, 20 min): gym 2–3×, 4+ roadmap hours, 2 curiosity sessions, creative block; set next week's three non-negotiables.
 - Monthly (first Sunday): re-score the wheel 1–10. Budget check-in on the last date night.
-- Quarterly (half day end of Mar/Jun/Sep/Dec): reread the 2026 lesson, pick one small joy for the coming season, adjust the plan.
+- Quarterly (half day end of Mar/Jun/Sep/Dec): look back at what held and what slipped (Maede dropped the "2026 lesson" on 11 Dec 2026), pick one small joy for the coming season, adjust the plan.
 
 ## Q1 admin (first-year Netherlands)
 

@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { send } from "@/lib/sync";
 import { useSave } from "@/lib/useSave";
@@ -14,8 +15,8 @@ type Entry = { id: number; pot: string; day: string; amount: number; note: strin
 const eur = (n: number) => "€" + Math.round(n).toLocaleString("en-US");
 const STARTING_SAVINGS = 5000; // docs/context.md: "Savings today: ~€5k"
 
-export default function MoneyClient({ year, today, months: initial, trips, budgets, entries }: {
-  year: number; today: string; months: Month[]; trips: Trip[]; budgets: Budget[]; entries: Entry[];
+export default function MoneyClient({ year, today, months: initial, trips, budgets, entries, learning }: {
+  year: number; today: string; months: Month[]; trips: Trip[]; budgets: Budget[]; entries: Entry[]; learning: { done: number; total: number };
 }) {
   const router = useRouter();
   const [months, setMonths] = useState(initial);
@@ -50,6 +51,7 @@ export default function MoneyClient({ year, today, months: initial, trips, budge
               <div className="kpi"><b>{planNow ? eur(planNow.total) : "–"}</b><span>{planNow ? `plan for end of ${planNow.name}` : "plan starts in January"}</span></div>
             </div>
           )}
+          <div className="navrow"><Link href="/money/learn">Learning track · {learning.done} of {learning.total} topics</Link></div>
         </div>
       </section>
 

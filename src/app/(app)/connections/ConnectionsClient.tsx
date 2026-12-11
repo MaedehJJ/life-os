@@ -5,6 +5,7 @@ import { useSave } from "@/lib/useSave";
 type Props = {
   secretSet: boolean; feedUrl: string | null; calendarHost: string | null;
   telegram: { ready: boolean; bot: string | null; link: string | null; linked: boolean };
+  digest: { key: string | null; url: string; host: string; last: string | null };
 };
 
 export default function ConnectionsClient(p: Props) {
@@ -13,6 +14,7 @@ export default function ConnectionsClient(p: Props) {
   const [ics, setIcs] = useState("");
   const [copied, setCopied] = useState(false);
   const [note, setNote] = useState<string | null>(null);
+  const [keyCopied, setKeyCopied] = useState(false);
   const webcal = p.feedUrl?.replace(/^https?:/, "webcal:");
 
   return (
@@ -80,6 +82,25 @@ export default function ConnectionsClient(p: Props) {
                 <p className="small muted">A brief around 7:00 with your calendar, plan, weekly goals and the next roadmap item. Log by command: /gym, /run 5.2 31, /study 45, /log datenight, /undo, /today.</p>
               </>
             )}
+          </section>
+
+          <section className="panel conn">
+            <h3>Email digest</h3>
+            <p className="small muted">Every morning a Claude scheduled task reads your Gmail, writes a short digest with a task list and newsletter summaries, and posts it here. Life OS stores it on <a href="/inbox">Inbox</a>, adds the tasks, and sends it to your Telegram chat.</p>
+            {p.digest.last
+              ? <p className="small"><span className="ok-dot" /> Last digest: {p.digest.last}. <a href="/inbox">Open Inbox</a></p>
+              : <p className="small">No digest received yet.</p>}
+            <h4>Connect Claude (once)</h4>
+            {p.digest.key ? (
+              <ol className="steps small">
+                <li>
+                  Copy your ingest key.{" "}
+                  <button className="linkbtn sm" onClick={() => { navigator.clipboard.writeText(`Bearer ${p.digest.key}`); setKeyCopied(true); }}>{keyCopied ? "Copied ✓" : "Copy key"}</button>
+                </li>
+                <li>In Claude, open the Life OS project settings → Cloud environment → the gear beside <b>Default</b> → <b>Network secrets</b>. Add host <code>{p.digest.host}</code>, header <code>Authorization</code>, and paste the key as the value.</li>
+              </ol>
+            ) : <p className="small muted">Needs LINK_SECRET.</p>}
+            <p className="small muted">The key only lets Claude post digests for you; it can&apos;t read anything. Changing LINK_SECRET revokes it.</p>
           </section>
         </div>
       </div>

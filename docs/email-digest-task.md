@@ -25,6 +25,8 @@ Daily Life OS email digest for Maede. Time zone Europe/Amsterdam.
    - Newsletters: subscriptions/articles (Medium, Substack, course and blog newsletters).
    - Skip: pure promotions, notifications with no content. Mention them only as one "Skipped: …" line in FYI.
    Mail may be in Dutch; write everything in English.
+   Eneco / Guidion (warmte-aansluiting, "Maak nu je afspraak") mail is for Ali's contract, not Maede's: never a task
+   or "Needs you"; at most one FYI line saying it is Ali's, or fold it into "Skipped".
 3. Write summary_md in this markdown subset only: "## Heading", "- bullet", **bold**, [text](https://…).
    Sections in order: ## Needs you, ## Waiting on others, ## FYI. One bullet per thread, one or two sentences,
    who + what + what Maede should do, ending with [Open](<thread viewUrl>). Write "- Nothing today." for an empty section.

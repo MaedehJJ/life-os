@@ -22,7 +22,7 @@ export const users = pgTable("app_user", {
   timezone: text("timezone").notNull().default("Europe/Amsterdam"),
   /** Vision letter paragraphs + year stats for the Year view. Null = not written yet. */
   /** Per-person settings, e.g. roadmap tier order (open decision: evaluation before Azure). */
-  settings: jsonb("settings").$type<{ roadmapTierOrder?: number[]; roadmapInterleave?: boolean; roadmapSequence?: string[]; sprintHoursPerWeek?: number; pythonSpread?: boolean; telegramChatId?: number; calendarIcsUrl?: string; moneyLearned?: string[]; dutchDone?: string[] }>().notNull().default({}),
+  settings: jsonb("settings").$type<{ roadmapTierOrder?: number[]; roadmapInterleave?: boolean; roadmapSequence?: string[]; sprintHoursPerWeek?: number; pythonSpread?: boolean; telegramChatId?: number; calendarIcsUrl?: string; moneyLearned?: string[]; dutchDone?: string[]; mcpRev?: number }>().notNull().default({}),
   vision: jsonb("vision").$type<{ title: string; letter: string[]; sign: string; stats: [string, string][]; note?: string } | null>(),
 });
 
@@ -74,6 +74,8 @@ export const goals = pgTable("goal", {
   logKind: text("log_kind").$type<"tap" | "minutes" | "run" | null>(),
   tapValue: real("tap_value"),
   active: boolean("active").notNull().default(true),
+  /** Shared with the household: shows on the partner's Today/Week too, and logs from either person count. */
+  shared: boolean("shared").notNull().default(false),
   sort: integer("sort").notNull().default(0),
 }, (t) => [uniqueIndex("goal_user_key").on(t.userId, t.key)]);
 

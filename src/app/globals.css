@@ -464,3 +464,32 @@ input[type=checkbox].ck:checked::after{content:"";width:6px;height:11px;border:s
 .addtask .err{flex-basis:100%;margin:0}
 .inboxcard h2 a{text-decoration:none}
 .inboxcard .more{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}
+
+/* =================== Resources =================== */
+.resbar{display:grid;gap:12px;margin:4px 0 16px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{color:var(--ink)}
+.ressearch{font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;max-width:520px}
+.resitem{padding:12px 0 4px;border-bottom:1px solid var(--line)}
+.resitem:last-child{border-bottom:0}
+.resitem.done .reslabel{color:var(--muted)}
+.reslabel{margin:0 0 6px;font-weight:700;line-height:1.35}
+.reslist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.reslist li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:baseline}
+.reslist a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--gold) 70%,transparent);text-underline-offset:3px;line-height:1.35;overflow-wrap:anywhere}
+.reslist.compact{gap:4px;font-size:14px}
+.reslist.compact li{grid-template-columns:68px minmax(0,1fr)}
+.rtype{justify-self:start;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:10px;background:var(--panel);color:var(--muted);white-space:nowrap}
+.rtype.course{background:#d6e6bd;color:#24331a}
+.rtype.video,.rtype.podcast{background:#ebc2a2;color:#3d2310}
+.rtype.book,.rtype.paper{background:#cfdbe6;color:#1d2c3b}
+.rtype.practice{background:#f4d98e;color:#3b2c05}
+.res-in{margin:2px 0 8px 34px}
+.res-in summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.res-in summary::-webkit-details-marker{display:none}
+.res-in summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--panel);font-size:13px}
+.res-in[open] summary::before{content:"–"}
+.dutchres h4{margin:12px 0 4px;font-size:14px}
+.pills .pill{flex:none;white-space:nowrap}
+.rtype.docs,.rtype.article{background:#e6e9df}

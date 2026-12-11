@@ -167,6 +167,12 @@ export const scheduleBlocks = pgTable("schedule_block", {
   goalKey: text("goal_key"),
 });
 
+/** Claude's quarterly review draft (scheduled task or in-app button). Kept apart from what the person writes. */
+export type AiReview = {
+  headline: string; lesson: string; joy: string; adjust: string; notes: string;
+  areas: { key: string; score: number; why: string }[]; generatedAt: string; source: "task" | "api";
+};
+
 /** periodType: week | month | quarter. day = period start. data holds structured answers. */
 export const reviews = pgTable("review", {
   id: serial("id").primaryKey(),
@@ -174,7 +180,7 @@ export const reviews = pgTable("review", {
   periodType: text("period_type").notNull(),
   day: date("day").notNull(),
   notes: text("notes"),
-  data: jsonb("data").$type<{ nonNegotiables?: string[]; joy?: string; adjust?: string; wins?: string; lesson?: string }>(),
+  data: jsonb("data").$type<{ nonNegotiables?: string[]; joy?: string; adjust?: string; wins?: string; lesson?: string; ai?: AiReview }>(),
   wheelScores: jsonb("wheel_scores").$type<Record<string, number>>(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [uniqueIndex("review_user_period_day").on(t.userId, t.periodType, t.day)]);

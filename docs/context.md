@@ -16,17 +16,18 @@ Roots and rhythm: push three areas (Health, Creativity, Growth), keep the rest s
 | --- | --- | --- | --- |
 | Health | 3 → 7 | Push | Gym 2–3×/week; 20–30 min run on home-office mornings; run 5 km non-stop by end of June; 5 km under 30 min by December; +15–20% on 3 lifts vs January baseline. Nice to have: tennis or swimming on Saturdays from April |
 | Creativity | 3 → 6 | Push | 12 YouTube videos (travel + daily life), Entry 01 by 31 March; Sunday creative block; DIY puzzles with Ali. Watercolor was dropped |
-| Growth | 3 → 6 | Push | AI Engineering Roadmap 1 h before work (4 of 5 weekdays; no weekend study; ~1 h/week of it goes to AI news and trying new tools; 30 sprints, each a project + an article; agentic stack → Azure → evaluation/data science → breadth; 4 h/week sprints + 1 h weekly radar from 4 Jan 2027; 2027 reaches sprint 8; see `docs/roadmap.md`); curiosity box 2×30 min/week on any topic; money learning via books + NotebookLM podcasts on Dutch/international markets; Dutch lessons only if Rabobank pays |
+| Growth | 3 → 6 | Push | AI Engineering Roadmap 1 h before work (4 of 5 weekdays; no weekend study; ~1 h/week of it goes to AI news and trying new tools; 30 sprints, each a project + an article; agentic stack → Azure → evaluation/data science → breadth; 4 h/week sprints + 1 h weekly radar from 4 Jan 2027; 2027 reaches sprint 8; see `docs/roadmap.md`); curiosity box 2×30 min/week on any topic; money learning via books + NotebookLM podcasts on Dutch/international markets |
 | Career | 8 → 8 | Steady | Permanent contract; internal demo by Q3; meetup talk by Q4; 1 meetup + 1 LinkedIn post a month |
 | Finances | 6 → 8 | Steady | 6-month buffer (€23k) by July, then invest; travel fund; Japan fund from Q4 |
 | Relationship | 9 | Steady | Friday date night; last date night of the month includes the budget check-in |
 | Social | 7 → 8 | Steady | Monthly meetup; NO friend quota (she explicitly doesn't want the pressure); video calls with family/friends back home in free evenings |
 | Fun and travel | 5 → 7 | Steady | One trip every two months, 6 new countries (10 of her 30-before-30 goal by July 2031) |
 | Home | 4 → 8 | Q1 project | Finished by 31 March within a €1,500 Q1 budget; creative corner + filming corner |
+| Dutch | 1 → 3 (proposed) | Year-one project | Added 11 Dec 2026. Total beginner. ~3 h/week structured study (Mon/Wed 20:00, Tue/Thu 19:30, 30 min each, + 1 h Saturday "Dutch out loud"), nightly Duolingo (~10 min, not counted in the 3 h). A1 ≈ 80–120 h → about 100 h by end of September; A2 (≈180–250 h) is a 2028 milestone at this pace. If Rabobank pays for lessons, they replace the evening sessions |
 
 Mind/emotions is deliberately not an area: protected me-time is built into the week.
 
-**Not doing in 2027:** no job search (unless the Q3 contract decision says otherwise), Aprise stays parked, no new hobbies beyond running, gym, tennis/swimming and DIY puzzles (rock climbing waits for 2028), no self-funded Dutch course, no long-haul travel (Japan is spring 2028), no technical side-learning outside the roadmap, no UK in 2027.
+**Not doing in 2027:** no job search (unless the Q3 contract decision says otherwise), Aprise stays parked, no new hobbies beyond running, gym, tennis/swimming and DIY puzzles (rock climbing waits for 2028), no paid Dutch course unless Rabobank pays (self-study with a beginner course, Duolingo and a taalcafé instead), no long-haul travel (Japan is spring 2028), no technical side-learning outside the roadmap, no UK in 2027.
 
 ## 2027 trips (Schengen only, no visas)
 

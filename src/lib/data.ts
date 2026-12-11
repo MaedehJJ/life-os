@@ -200,7 +200,8 @@ export async function getProgress(me: User, year: number) {
   const k = (key: string) => gs.find((g) => g.key === key);
   const range = (id?: number) => id ? db.select().from(s.logs)
     .where(and(eq(s.logs.goalId, id), between(s.logs.day, `${year - 1}-12-01`, `${year}-12-31`))).orderBy(asc(s.logs.day)) : Promise.resolve([]);
-  const [gym, runs, plans, actuals] = await Promise.all([range(k("gym")?.id), range(k("run")?.id),
+  const [gym, runs, dutch, duo, plans, actuals] = await Promise.all([range(k("gym")?.id), range(k("run")?.id),
+    range(k("dutch")?.id), range(k("duolingo")?.id),
     db.select().from(s.monthPlans)
       .where(and(eq(s.monthPlans.householdId, me.householdId), eq(s.monthPlans.year, year))).orderBy(asc(s.monthPlans.month)),
     db.select().from(s.monthActuals)
@@ -210,6 +211,9 @@ export async function getProgress(me: User, year: number) {
     gymGoal: k("gym") ? { min: k("gym")!.targetMin, max: k("gym")!.targetMax } : null,
     gymDays: gym.map((l) => l.day),
     runs: runs.map((l) => ({ day: l.day, km: l.value, minutes: Number((l.meta as { minutes?: number } | null)?.minutes) || null })),
+    dutchGoal: k("dutch") ? { min: k("dutch")!.targetMin, max: k("dutch")!.targetMax } : null,
+    dutch: dutch.map((l) => ({ day: l.day, minutes: l.value })),
+    duolingoDays: duo.map((l) => l.day),
     savings: plans.map((p) => ({
       month: p.month, name: p.name, plan: p.buffer + p.invested + p.travel + p.japan,
       actual: actuals.find((a) => a.month === p.month)?.total ?? null,

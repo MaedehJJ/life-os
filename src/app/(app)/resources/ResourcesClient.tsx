@@ -51,7 +51,7 @@ export default function ResourcesClient({ groups }: { groups: Group[] }) {
             <div className="kpi"><b>{(free.get("course") ?? 0) + (free.get("video") ?? 0)}</b><span>courses and videos</span></div>
             <div className="kpi"><b>{(free.get("practice") ?? 0)}</b><span>hands-on practice</span></div>
           </div>
-          <div className="navrow"><Link href="/roadmap">Roadmap</Link><Link href="/area/dutch">Dutch</Link></div>
+          <div className="navrow"><Link href="/roadmap/ai">AI roadmap</Link><Link href="/roadmap/dutch">Dutch roadmap</Link></div>
         </div>
       </section>
 

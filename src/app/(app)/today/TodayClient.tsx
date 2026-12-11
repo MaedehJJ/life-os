@@ -175,10 +175,10 @@ export default function TodayClient(props: {
               })}
             </div>
             {props.sprint && byKey.has("roadmap") && (
-              <p className="hint" style={{ margin: "12px 0 0" }}>Study minutes go to sprint {props.sprint.order}: <a href="/roadmap">{props.sprint.title}</a></p>
+              <p className="hint" style={{ margin: "12px 0 0" }}>Study minutes go to sprint {props.sprint.order}: <a href="/roadmap/ai">{props.sprint.title}</a></p>
             )}
             {props.dutchStage && byKey.has("dutch") && (
-              <p className="hint" style={{ margin: "6px 0 0" }}>Dutch minutes go to stage {props.dutchStage.n}: <a href="/dutch">{props.dutchStage.title}</a></p>
+              <p className="hint" style={{ margin: "6px 0 0" }}>Dutch minutes go to stage {props.dutchStage.n}: <a href="/roadmap/dutch">{props.dutchStage.title}</a></p>
             )}
             {logs.length > 0 && (
               <ul className="loglist" aria-label="Logged today">

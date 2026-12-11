@@ -93,7 +93,7 @@ export async function buildFeed(me: User, origin: string) {
     if (!sp.forecastEnd || sp.status === "done" || sp.status === "parked") continue;
     L.push("BEGIN:VEVENT", `UID:sprint-${sp.key}@life-os`, `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${ymd(sp.forecastEnd)}`, `DTEND;VALUE=DATE:${ymd(addDays(sp.forecastEnd, 1))}`,
-      `SUMMARY:${esc(`Sprint ${sp.seq} ends (forecast): ${sp.title}`)}`, `URL:${origin}/roadmap`, "TRANSP:TRANSPARENT", "END:VEVENT");
+      `SUMMARY:${esc(`Sprint ${sp.seq} ends (forecast): ${sp.title}`)}`, `URL:${origin}/roadmap/ai`, "TRANSP:TRANSPARENT", "END:VEVENT");
   }
   L.push("END:VCALENDAR");
   return L.map(fold).join("\r\n") + "\r\n";

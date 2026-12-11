@@ -48,7 +48,7 @@ export default function LearnClient({ learned: initial, today }: { learned: stri
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow"><Link href="/money">Money</Link> · learning track</p>
+          <p className="eyebrow"><Link href="/roadmap">Roadmaps</Link> · Money</p>
           <h1>What to learn about money, in two rounds</h1>
           <p>Round 1 (to June 2027) teaches enough to run your own money and savings. Round 2 goes deep, starting with the home you want in about two years. {r1Done} of {r1.length} round 1 topics learned, {done.size} of {TOPICS.length} overall.{next ? ` Next up: ${byId[next].title}.` : ""}</p>
           <p className="note">Education, not personal advice. Tax figures checked 11 Dec 2026; flagged items change often.</p>

@@ -26,6 +26,7 @@ export default async function AreaPage({ params }: { params: Promise<{ key: stri
             <Link className="back" href="/year">← Back to the wheel</Link>
             <Link className="back" href={`/area/${a.key}/edit`}>Edit or re-score</Link>
           </div>
+          {a.key === "dutch" && <Link className="back" href="/dutch" style={{ marginTop: 10 }}>Dutch roadmap: 12 stages to A2 →</Link>}
           <div className="dtop">
             <div>
               <h1>{a.name}</h1>

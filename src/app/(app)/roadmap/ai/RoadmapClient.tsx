@@ -46,7 +46,7 @@ export default function RoadmapClient(props: {
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">AI Engineering Roadmap</p>
+          <p className="eyebrow"><Link href="/roadmap">Roadmaps</Link> · AI Engineering</p>
           <h1>{current ? `Sprint ${current.seq}: ${current.title}` : "Roadmap complete"}</h1>
           <p>
             {props.started ? "" : `Starts Monday ${fmtDay(props.start)}. `}

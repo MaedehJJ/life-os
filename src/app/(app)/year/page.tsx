@@ -43,7 +43,7 @@ export default async function YearPage() {
               <div className="stats">{v.stats.map(([b, s]) => <div className="stat" key={s}><b>{b}</b><span>{s}</span></div>)}</div>
               {v.note && <p className="note">{v.note}</p>}
               {sprint && (
-                <Link href="/roadmap" className="stat" style={{ display: "block", marginTop: 14, borderRadius: 14, textDecoration: "none", background: "rgba(255,255,255,.08)" }}>
+                <Link href="/roadmap/ai" className="stat" style={{ display: "block", marginTop: 14, borderRadius: 14, textDecoration: "none", background: "rgba(255,255,255,.08)" }}>
                   <span>Roadmap · sprint {sprint.seq}{sprint.forecastEnd ? ` · ends ~${sprint.forecastEnd.slice(0, 7)}` : ""}</span>
                   <b style={{ fontSize: 22, whiteSpace: "normal" }}>{sprint.title}</b>
                 </Link>

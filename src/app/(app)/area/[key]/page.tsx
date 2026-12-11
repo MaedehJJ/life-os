@@ -28,7 +28,7 @@ export default async function AreaPage({ params }: { params: Promise<{ key: stri
             <Link className="back" href="/year">← Back to the wheel</Link>
             <Link className="back" href={`/area/${a.key}/edit`}>Edit or re-score</Link>
           </div>
-          {a.key === "dutch" && <Link className="back" href="/dutch" style={{ marginTop: 10 }}>Dutch roadmap: 12 stages to A2 →</Link>}
+          {a.key === "dutch" && <Link className="back" href="/roadmap/dutch" style={{ marginTop: 10 }}>Dutch roadmap: 12 stages to A2 →</Link>}
           <div className="dtop">
             <div>
               <h1>{a.name}</h1>
@@ -65,7 +65,7 @@ export default async function AreaPage({ params }: { params: Promise<{ key: stri
               <div className="panel" style={{ marginTop: 18 }}>
                 <p className="small muted" style={{ margin: 0, fontWeight: 700 }}>CURRENT SPRINT {sprint.seq}</p>
                 <p style={{ margin: "2px 0 6px", fontWeight: 700 }}>{sprint.title}</p>
-                <p className="small muted" style={{ margin: 0 }}>{sprint.forecastEnd ? `Forecast to finish around ${sprint.forecastEnd}` : ""} · <Link href="/roadmap">Open roadmap</Link></p>
+                <p className="small muted" style={{ margin: 0 }}>{sprint.forecastEnd ? `Forecast to finish around ${sprint.forecastEnd}` : ""} · <Link href="/roadmap/ai">Open roadmap</Link></p>
               </div>
             )}
           </div>

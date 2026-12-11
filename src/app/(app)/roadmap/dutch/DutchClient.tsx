@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { send } from "@/lib/sync";
 import { DUTCH_LEVELS } from "@/lib/dutch-plan";
@@ -29,7 +30,7 @@ export default function DutchClient(props: {
     <main>
       <section className="page-hero">
         <div className="wrap">
-          <p className="eyebrow">Dutch roadmap</p>
+          <p className="eyebrow"><Link href="/roadmap">Roadmaps</Link> · Dutch</p>
           <h1>{cur ? `Stage ${cur.n}: ${cur.title}` : "A2 reached"}</h1>
           <p>
             {props.started ? "" : `Starts Monday ${fmtDay(props.start)}. `}
@@ -52,7 +53,7 @@ export default function DutchClient(props: {
             Twelve stages, from total beginner to A1 and on to A2. Each stage has its study topics and ends with one task in real
             life, the way each AI sprint ends with a project. Dutch minutes you log on Today or with <code>/dutch 30</code> count toward
             the current stage; tick the topics as you finish them. A stage is done when its topics and its task are ticked. This is
-            separate from the AI Engineering Roadmap: nothing here moves its forecast. Links for every topic are on{" "}
+            separate from the <a href="/roadmap/ai">AI Engineering roadmap</a>: nothing here moves its forecast. Links for every topic are on{" "}
             <a href="/resources">Resources</a>, and your weekly target is on the <a href="/area/dutch">Dutch</a> page.
           </p>
         </div>

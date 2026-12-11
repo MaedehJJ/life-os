@@ -51,7 +51,7 @@ export default function MoneyClient({ year, today, months: initial, trips, budge
               <div className="kpi"><b>{planNow ? eur(planNow.total) : "–"}</b><span>{planNow ? `plan for end of ${planNow.name}` : "plan starts in January"}</span></div>
             </div>
           )}
-          <div className="navrow"><Link href="/money/learn">Learning track · {learning.done} of {learning.total} topics</Link></div>
+          <div className="navrow"><Link href="/roadmap/money">Learning track · {learning.done} of {learning.total} topics</Link></div>
         </div>
       </section>
 

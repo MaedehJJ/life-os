@@ -6,6 +6,7 @@ type Props = {
   secretSet: boolean; feedUrl: string | null; calendarHost: string | null;
   telegram: { ready: boolean; bot: string | null; link: string | null; linked: boolean };
   digest: { key: string | null; url: string; host: string; last: string | null };
+  mcpUrl: string | null;
 };
 
 export default function ConnectionsClient(p: Props) {
@@ -15,13 +16,15 @@ export default function ConnectionsClient(p: Props) {
   const [copied, setCopied] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [keyCopied, setKeyCopied] = useState(false);
+  const mcp = useSave();
+  const [mcpCopied, setMcpCopied] = useState(false);
   const webcal = p.feedUrl?.replace(/^https?:/, "webcal:");
 
   return (
     <main className="band">
       <div className="wrap">
         <h1>Connections</h1>
-        <p className="lede">Your Google Calendar on Today, Life OS in your calendar, and a Telegram bot for logging and a morning brief.</p>
+        <p className="lede">Your Google Calendar on Today, Life OS in your calendar, a Telegram bot for logging and a morning brief, and your own Claude.</p>
         {!p.secretSet && <p className="err">LINK_SECRET isn&apos;t set in Vercel yet, so the calendar feed and Telegram linking are off.</p>}
 
         <div className="cards2" style={{ marginTop: 20 }}>
@@ -82,6 +85,27 @@ export default function ConnectionsClient(p: Props) {
                 <p className="small muted">A brief around 7:00 with your calendar, plan, weekly goals and the next roadmap item. Log by command: /gym, /run 5.2 31, /study 45, /log datenight, /undo, /today.</p>
               </>
             )}
+          </section>
+
+          <section className="panel conn">
+            <h3>Claude connector</h3>
+            <p className="small muted">Let your own Claude read and fill your wheel: run a wheel-of-life session in a chat, and it saves your areas, scores, goals and vision letter here. It can also log, look at your week and run a quarterly review. It only sees your data and the goals you share as a couple. Runs on your Claude plan, no API key.</p>
+            {p.mcpUrl ? (
+              <>
+                <ol className="steps small">
+                  <li>
+                    Copy your connector link.{" "}
+                    <button className="linkbtn sm" onClick={() => { navigator.clipboard.writeText(p.mcpUrl!); setMcpCopied(true); }}>{mcpCopied ? "Copied ✓" : "Copy link"}</button>
+                  </li>
+                  <li>In Claude: Settings → Connectors → <b>Add custom connector</b>. Name it Life OS, paste the link, and add.</li>
+                  <li>In a new chat, try: <i>“Let&apos;s do my wheel of life for 2027 and save it to Life OS.”</i></li>
+                </ol>
+                <p className="small muted">The link is the password: keep it to yourself.{" "}
+                  <button className="linkbtn sm" disabled={mcp.busy} onClick={async () => { if (confirm("Make a new link? The old one stops working, so you'll need to update the connector in Claude.") && await mcp.call("POST", "/api/connections/mcp", {})) setMcpCopied(false); }}>Reset link</button>
+                </p>
+                {mcp.error && <p className="err">{mcp.error}</p>}
+              </>
+            ) : <p className="small muted">Needs LINK_SECRET.</p>}
           </section>
 
           <section className="panel conn">

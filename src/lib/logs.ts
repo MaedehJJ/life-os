@@ -5,6 +5,7 @@ import type { User } from "@/db/schema";
 import { goalByKey } from "./data";
 import { todayISO } from "./dates";
 import { getRoadmap } from "./roadmap";
+import { currentStage } from "./dutch-plan";
 
 /** Shared by the app's /api/logs and the Telegram bot. Idempotent on clientId. */
 export async function createLog(me: User, input: { goalKey: string; value?: number | null; meta?: Record<string, unknown> | null; day?: string; clientId?: string | null }) {
@@ -18,6 +19,11 @@ export async function createLog(me: User, input: { goalKey: string; value?: numb
   if (goal.key === "roadmap" && !meta?.sprint) {
     const { current } = await getRoadmap(me);
     if (current) meta = { ...(meta ?? {}), sprint: current.key };
+  }
+  // Dutch minutes count toward the current Dutch roadmap stage.
+  if (goal.key === "dutch" && !meta?.stage) {
+    const st = currentStage(me.settings?.dutchDone ?? []);
+    if (st) meta = { ...(meta ?? {}), stage: st.key };
   }
   const [row] = await db.insert(s.logs)
     .values({ userId: me.id, goalId: goal.id, day, value, meta, clientId: input.clientId ?? null })

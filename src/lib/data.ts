@@ -4,6 +4,7 @@ import { db, schema as s } from "@/db";
 import type { Goal, User } from "@/db/schema";
 import { monthRange, periodRange, todayISO, weekday, TZ } from "./dates";
 import { getRoadmap } from "./roadmap";
+import { currentStage } from "./dutch-plan";
 
 /** Minutes are summed; everything else counts log rows. */
 export const measure = (g: Pick<Goal, "unit">) => (g.unit === "min" ? "sum" : "count");
@@ -73,7 +74,7 @@ export async function getToday(me: User) {
   });
 
   const [blocks, todaysLogs, oneOffs, { current }, [prevWeek]] = await side;
-  return { day, goals, blocks, nonNegotiables: prevWeek?.data?.nonNegotiables ?? [], sprint: current ? { key: current.key, title: current.title, order: current.seq } : null, logs: todaysLogs.map((l) => ({ ...l, createdAt: l.createdAt.toISOString() })), oneOffs };
+  return { day, goals, blocks, nonNegotiables: prevWeek?.data?.nonNegotiables ?? [], sprint: current ? { key: current.key, title: current.title, order: current.seq } : null, dutchStage: (() => { const d = currentStage(me.settings?.dutchDone ?? []); return d ? { key: d.key, title: d.title, n: d.n } : null; })(), logs: todaysLogs.map((l) => ({ ...l, createdAt: l.createdAt.toISOString() })), oneOffs };
 }
 
 export const FIXED_CHECKS = ["meetup", "post", "budget"] as const;

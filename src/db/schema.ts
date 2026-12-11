@@ -169,6 +169,7 @@ export const scheduleBlocks = pgTable("schedule_block", {
 
 /** Claude's quarterly review draft (scheduled task or in-app button). Kept apart from what the person writes. */
 export type AiReview = {
+  /** lesson = "looking back: what held, what slipped" (key kept for stored data) */
   headline: string; lesson: string; joy: string; adjust: string; notes: string;
   areas: { key: string; score: number; why: string }[]; generatedAt: string; source: "task" | "api";
 };

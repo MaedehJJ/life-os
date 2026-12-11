@@ -64,7 +64,7 @@ export default async function ReviewsPage() {
             <ul className="rlist">
               {reviews.slice(0, 40).map((r) => {
                 const d = r.data ?? {};
-                const lines = [d.wins, d.lesson && `Lesson: ${d.lesson}`, d.joy && `Small joy: ${d.joy}`, d.adjust && `Adjust: ${d.adjust}`,
+                const lines = [d.wins, d.lesson && `Looking back: ${d.lesson}`, d.joy && `Small joy: ${d.joy}`, d.adjust && `Adjust: ${d.adjust}`,
                   d.nonNegotiables?.length ? `Next: ${d.nonNegotiables.join(" · ")}` : null, r.notes,
                   r.wheelScores ? `Wheel: ${Object.entries(r.wheelScores).map(([k, v]) => `${areas.find((a) => a.key === k)?.shortName || areas.find((a) => a.key === k)?.name || k} ${v}`).join(", ")}` : null].filter(Boolean);
                 return (

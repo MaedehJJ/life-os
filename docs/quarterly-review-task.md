@@ -27,13 +27,13 @@ Quarterly Life OS wheel review for Maede. Time zone Europe/Amsterdam.
    - Never invent goals, targets or numbers. Suggest changing a target only as a question or option.
    - Little data (quarter just started, logging gaps)? Say so and don't over-interpret. A logging gap is not the same as not doing the thing.
    - Suggested area scores 1-10, compared with the area's latest score; move a score only with evidence.
-   - The "2026 lesson" isn't stored: use the closing line of the vision letter as the lesson the plan is built on, and say so.
+   - Don't refer to 2026 or a "2026 lesson"; look at this quarter against the 2027 plan and vision letter only.
    - The joy is small and concrete, fits the coming season, ideally from her own items, trips or habits.
    - Write in her voice ("I"), plain text, short sentences, no markdown headings, no emojis; "- " for lists.
 5. Write /tmp/review.json with a heredoc:
    { "quarterDay": "<YYYY-MM-01>",
      "headline": "2-3 sentences: the honest state of the quarter with the key numbers",
-     "lesson": "answer to: reread the 2026 lesson, what does it say about this quarter?",
+     "lesson": "looking back: what held this quarter and what slipped, with numbers",
      "joy": "one small joy for the coming season, under 200 characters",
      "adjust": "2-5 '- ' points: what to adjust in the plan, each tied to evidence",
      "notes": "one line per area with the numbers behind it",

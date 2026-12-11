@@ -10,7 +10,7 @@ export const aiReady = () => !!process.env.ANTHROPIC_API_KEY;
 
 const Draft = z.object({
   headline: z.string().describe("2-3 sentences: the honest state of the quarter, with the key numbers"),
-  lesson: z.string().describe("Answer to: reread the 2026 lesson, what does it say about this quarter?"),
+  lesson: z.string().describe("Looking back: what held this quarter and what slipped, with numbers"),
   joy: z.string().describe("One small, concrete joy for the coming season, under 200 characters"),
   adjust: z.string().describe("What to adjust in the plan: 2-5 short points, each tied to evidence"),
   notes: z.string().describe("Per-area evidence: one line per area with the numbers behind it"),
@@ -32,7 +32,7 @@ Rules:
 - Never invent goals, targets or numbers. You may suggest changing a target, framed as a question or option, never as a new target.
 - If the quarter has little data (it just started, or logging gaps), say so and don't over-interpret. A logging gap is not the same as not doing the thing; name the ambiguity.
 - Suggested area scores: 1-10, compared with the last score in the history. Move a score only with evidence; keep it when evidence is thin.
-- The "2026 lesson" is not stored in the data. Use the closing line of the vision letter as the lesson the plan is built on, and say that you did.
+- Don't refer to 2026 or a "2026 lesson"; look at this quarter against the 2027 plan and vision letter only.
 - The joy should be small and concrete, fit the coming season, and preferably come from the person's own items, trips or habits.
 - No headings, no markdown, no emojis. Plain text; use line breaks and "- " for lists.`;
 

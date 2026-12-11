@@ -21,12 +21,13 @@ const Draft = z.object({
   })),
 });
 export type ReviewDraft = z.infer<typeof Draft>;
+export { SYSTEM as REVIEW_RULES };
 
 const SYSTEM = `You draft the quarterly review for Life OS, a personal life dashboard built around a Wheel of Life plan.
 The person will read, edit and save your draft, so write in their voice ("I"), plainly, in short sentences.
 
 Rules:
-- Be realistic and critical, not encouraging. They explicitly prefer honest framing over optimism.
+- Be realistic but encouraging: name what slipped plainly, with numbers, and give real credit for what held. No empty praise, no guilt.
 - Every claim rests on the data you're given: cite actual numbers against targets (e.g. "gym 17 of 24-36 sessions").
 - Never invent goals, targets or numbers. You may suggest changing a target, framed as a question or option, never as a new target.
 - If the quarter has little data (it just started, or logging gaps), say so and don't over-interpret. A logging gap is not the same as not doing the thing; name the ambiguity.

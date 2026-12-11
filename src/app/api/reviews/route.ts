@@ -20,6 +20,10 @@ export const PUT = handler(async (me, req) => {
     wheel = {};
     for (const [k, v] of Object.entries(b.wheelScores)) { const n = intIn(v, 1, 10); if (n != null) wheel[k.slice(0, 40)] = n; }
   }
+  // Keep Claude's draft (data.ai) when the person saves their own review over it.
+  const [prev] = await db.select({ data: s.reviews.data }).from(s.reviews)
+    .where(and(eq(s.reviews.userId, me.id), eq(s.reviews.periodType, b.periodType), eq(s.reviews.day, b.day)));
+  if (prev?.data?.ai) Object.assign(data, { ai: prev.data.ai });
   const values = { notes: str(b.notes, 8000), data, wheelScores: wheel, updatedAt: new Date() };
   await db.insert(s.reviews).values({ userId: me.id, periodType: b.periodType, day: b.day, ...values })
     .onConflictDoUpdate({ target: [s.reviews.userId, s.reviews.periodType, s.reviews.day], set: values });

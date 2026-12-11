@@ -55,6 +55,7 @@ export default async function ReviewsPage() {
         month={{ notes: monthReview?.notes ?? "", scores: monthReview?.wheelScores ?? null }}
         quarter={{ notes: quarterReview?.notes ?? "", lesson: quarterReview?.data?.lesson ?? "", joy: quarterReview?.data?.joy ?? "", adjust: quarterReview?.data?.adjust ?? "" }}
         aiReady={aiReady()}
+        aiDraft={quarterReview?.data?.ai ?? null}
       />
       <section className="sec" style={{ paddingBottom: 40 }}>
         <div className="wrap">

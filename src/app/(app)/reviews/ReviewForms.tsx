@@ -10,6 +10,7 @@ export default function ReviewForms(p: {
   month: { notes: string; scores: Record<string, number> | null };
   quarter: { notes: string; lesson: string; joy: string; adjust: string };
   aiReady: boolean;
+  aiDraft: { headline: string; lesson: string; joy: string; adjust: string; notes: string; areas: { key: string; score: number; why: string }[]; generatedAt: string } | null;
 }) {
   const m = useSave(), q = useSave();
   const [scores, setScores] = useState<Record<string, number>>(() => Object.fromEntries(p.areas.map((a) => [a.key, p.month.scores?.[a.key] ?? a.score])));
@@ -18,6 +19,13 @@ export default function ReviewForms(p: {
   const [saved, setSaved] = useState<"m" | "q" | null>(null);
   const ai = useSave();
   const [suggest, setSuggest] = useState<{ headline: string; areas: { key: string; score: number; why: string }[] } | null>(null);
+  const applyDraft = (d: NonNullable<typeof p.aiDraft>) => {
+    const filled = qv.lesson || qv.adjust || qv.notes;
+    if (filled && !window.confirm("Replace what's in the quarterly form with Claude's draft?")) return;
+    setQv({ lesson: d.lesson, joy: d.joy.slice(0, 400), adjust: d.adjust, notes: `${d.headline}\n\n${d.notes}` });
+    setSuggest({ headline: d.headline, areas: d.areas });
+    setSaved(null);
+  };
   const draft = async () => {
     const filled = qv.lesson || qv.adjust || qv.notes;
     if (filled && !window.confirm("Replace what's in the quarterly form with Claude's draft?")) return;
@@ -54,6 +62,13 @@ export default function ReviewForms(p: {
           </div>
           {ai.busy && <p className="small muted" style={{ margin: 0 }}>Claude is reading your logs, scores, roadmap and money for this quarter. This takes about a minute.</p>}
           {ai.error && <p className="err">{ai.error}</p>}
+          {p.aiDraft && !suggest && (
+            <div className="ai-suggest">
+              <p className="small" style={{ margin: "0 0 6px" }}><b>✦ Claude&apos;s review is ready</b> <span className="muted">· {new Date(p.aiDraft.generatedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span></p>
+              <p className="small" style={{ margin: "0 0 10px" }}>{p.aiDraft.headline}</p>
+              <button type="button" className="linkbtn sm ai-btn" onClick={() => applyDraft(p.aiDraft!)}>Use this draft</button>
+            </div>
+          )}
           {suggest && (
             <div className="ai-suggest">
               <p className="small" style={{ margin: "0 0 8px" }}><b>Draft filled in below. Edit it, then save.</b> Suggested scores:</p>

@@ -23,7 +23,8 @@ export async function buildExport(me: User, year: number) {
   const money = await getMoney(me, year);
 
   return {
-    generatedAt: new Date().toISOString(), user: me.name, year,
+    generatedAt: new Date().toISOString(), user: me.name, year, timezone: me.timezone,
+    vision: me.vision ?? null,
     areas: areas.map((a) => ({
       key: a.key, name: a.name, role: a.roleLabel, scoreNow: a.scoreNow, scoreTarget: a.scoreTarget, goal: a.goal, targets: a.targets, doneWhen: a.doneWhen,
       scoreHistory: scores.filter((x) => x.areaId === a.id).map((x) => ({ day: x.day, score: x.score })),

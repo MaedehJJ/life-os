@@ -14,6 +14,8 @@ export const Glyph = ({ name }: { name: string }) => {
     case "curiosity": return <svg viewBox="0 0 24 24" {...P}><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z" /></svg>;
     case "creative": return <svg viewBox="0 0 24 24" {...P}><rect x="3" y="6" width="13" height="12" rx="2" /><path d="M16 10l5-3v10l-5-3" /></svg>;
     case "datenight": return <svg viewBox="0 0 24 24" {...P}><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" /></svg>;
+    case "dutch": return <svg viewBox="0 0 24 24" {...P}><path d="M4 5h11a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V7a2 2 0 012-2z" /><path d="M19 9h1a2 2 0 012 2v6a2 2 0 01-2 2h-1v2l-3-2h-4" /></svg>;
+    case "duolingo": return <svg viewBox="0 0 24 24" {...P}><path d="M12 22c4 0 7-2.7 7-6.5 0-3.3-2.2-5.4-3.6-7.6-.5 1.6-1.4 2.6-2.4 3.1C13.4 7.6 12 4.6 9.5 2c.3 3.6-4.5 6.6-4.5 13.5C5 19.3 8 22 12 22z" /></svg>;
     default: return <svg viewBox="0 0 24 24" {...P}><circle cx="12" cy="12" r="5" /></svg>;
   }
 };

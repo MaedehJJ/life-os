@@ -12,6 +12,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:push": "drizzle-kit push",
     "db:seed": "tsx scripts/seed.ts",
+    "db:dutch": "tsx scripts/add-dutch.ts",
     "icons": "python3 scripts/make-icons.py"
   },
   "dependencies": {

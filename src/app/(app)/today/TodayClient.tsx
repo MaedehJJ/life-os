@@ -16,11 +16,12 @@ const CAT: Record<string, { col: string; name: string }> = {
   health: { col: "#d9583b", name: "Health" },
   creative: { col: "#e3a72f", name: "Creativity" },
   together: { col: "#d17a8c", name: "Together" },
+  dutch: { col: "#2f4f8f", name: "Dutch" },
   rest: { col: "#b9c4a6", name: "Rest" },
 };
 
 /** Short tile labels for the seeded goals; any other goal uses its title. */
-const SHORT: Record<string, string> = { gym: "Gym", run: "Run", roadmap: "Roadmap", curiosity: "Curiosity box", creative: "Creative block", datenight: "Date night" };
+const SHORT: Record<string, string> = { gym: "Gym", run: "Run", roadmap: "Roadmap", curiosity: "Curiosity box", creative: "Creative block", datenight: "Date night", dutch: "Dutch", duolingo: "Duolingo" };
 const label = (g: GoalProgress) => (g.key && SHORT[g.key]) || g.title;
 
 const range = (g: GoalProgress) => {

@@ -50,8 +50,7 @@
       "targets": [
         "About 180 roadmap hours, 4 mornings a week",
         "About 80 curiosity-box sessions",
-        "A written investing plan by June",
-        "An answer from Rabobank on Dutch lessons by the end of January"
+        "A written investing plan by June"
       ],
       "name": "Growth",
       "now": 3,
@@ -63,8 +62,7 @@
       "habits": [
         "Roadmap for an hour before work, 4 of 5 weekdays",
         "Curiosity box: two 30-minute sessions a week on anything",
-        "Books and NotebookLM podcasts on Dutch and international markets",
-        "Dutch lessons, if Rabobank pays for them"
+        "Books and NotebookLM podcasts on Dutch and international markets"
       ],
       "done": "I'm on track with my roadmap milestones, and we have a written investing plan by June."
     },
@@ -199,6 +197,31 @@
         "After March, one small improvement a month at most"
       ],
       "done": "By April, every room feels finished."
+    },
+    {
+      "id": "dutch",
+      "targets": [
+        "About 3 hours of structured study a week, from 4 January",
+        "Duolingo every night",
+        "A1 by the end of September (about 100 study hours)",
+        "Halfway to A2 by December; A2 is a 2028 milestone at this pace",
+        "An answer from Rabobank on paid Dutch lessons by the end of January"
+      ],
+      "name": "Dutch",
+      "now": 1,
+      "to": 3,
+      "role": "Year-one project",
+      "col": "#2f4f8f",
+      "looks": "I can handle the bakery, the GP and small talk at work in Dutch, and Dutch no longer feels like background noise.",
+      "goal": "Learn Dutch from zero in our first year, at a pace that fits beside the roadmap.",
+      "habits": [
+        "Four 30-minute evening sessions a week with one course (Mon and Wed 20:00, Tue and Thu 19:30 after the curiosity box)",
+        "One Saturday hour of Dutch out loud: a taalcafé, a podcast, or practising with Ali",
+        "Duolingo every night before bed, about 10 minutes",
+        "A missed evening is simply missed, like the roadmap: no make-up sessions",
+        "If Rabobank pays for lessons, they replace the evening sessions, not add to them"
+      ],
+      "done": "I reach A1 in autumn and I'm still studying in December, without losing roadmap mornings."
     }
   ],
   "seasons": [
@@ -274,7 +297,7 @@
     },
     {
       "q": 1,
-      "a": "growth",
+      "a": "dutch",
       "t": "Ask Rabobank about paid Dutch lessons"
     },
     {
@@ -401,6 +424,26 @@
       "q": 4,
       "gate": 1,
       "t": "Year review and a new wheel"
+    },
+    {
+      "q": 1,
+      "a": "dutch",
+      "t": "Pick one beginner course and start the four evening sessions"
+    },
+    {
+      "q": 2,
+      "a": "dutch",
+      "t": "About 60 Dutch study hours: order at the bakery and the market in Dutch"
+    },
+    {
+      "q": 3,
+      "a": "dutch",
+      "t": "A1 reached: about 100 study hours, test with a free A1 practice exam"
+    },
+    {
+      "q": 4,
+      "a": "dutch",
+      "t": "About 130 study hours: a short conversation at work in Dutch"
     }
   ],
   "yearStats": [

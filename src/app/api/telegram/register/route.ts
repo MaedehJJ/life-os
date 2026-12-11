@@ -13,6 +13,8 @@ export const POST = handler(async (_me, req) => {
     { command: "gym", description: "Log a gym session" },
     { command: "run", description: "Log a run: /run 5.2 31" },
     { command: "study", description: "Log roadmap minutes: /study 45" },
+    { command: "dutch", description: "Log Dutch study minutes: /dutch 30" },
+    { command: "duo", description: "Tick tonight's Duolingo" },
     { command: "log", description: "Log any goal: /log datenight" },
     { command: "undo", description: "Remove today's last log" },
     { command: "plan", description: "Next week's 3 non-negotiables: /plan a; b; c" },

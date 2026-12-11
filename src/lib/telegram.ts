@@ -49,6 +49,8 @@ export const HELP = [
   "/gym: log a gym session",
   "/run 5.2 31: log a run (km, minutes)",
   "/study 45: log roadmap minutes",
+  "/dutch 30: log Dutch study minutes",
+  "/duo: tick tonight's Duolingo",
   "/log &lt;goal&gt; [value]: any goal by key, e.g. /log datenight",
   "/undo: remove today's last log",
   "/plan a; b; c: next week's three non-negotiables",
@@ -145,7 +147,7 @@ export async function handleUpdate(update: { message?: { chat?: { id?: number; t
     const t = await getToday(me);
     const g = t.goals.find((x) => x.key === goalKey);
     const progress = g && g.min != null ? ` · ${fmtVal(g.value, g.unit)} / ${fmtVal(g.min, g.unit)}${g.max && g.max !== g.min ? `–${fmtVal(g.max, g.unit)}` : ""} this ${g.period}` : "";
-    return send(chatId, `✓ ${h(r.goal.title)}${value && goalKey !== "gym" ? ` (${goalKey === "roadmap" ? `${value} min` : value})` : ""}${progress}`);
+    return send(chatId, `✓ ${h(r.goal.title)}${value && goalKey !== "gym" && goalKey !== "duolingo" ? ` (${r.goal.unit === "min" ? `${value} min` : value})` : ""}${progress}`);
   };
 
   switch (cmd) {
@@ -161,6 +163,11 @@ export async function handleUpdate(update: { message?: { chat?: { id?: number; t
       const min = n(args[0]) ?? 60;
       return void logged("roadmap", min);
     }
+    case "/dutch": {
+      const min = n(args[0]) ?? 30;
+      return void logged("dutch", min);
+    }
+    case "/duo": case "/duolingo": return void logged("duolingo");
     case "/log": {
       if (!args[0]) return void send(chatId, "Usage: /log &lt;goal key&gt; [value]");
       return void logged(args[0].toLowerCase(), n(args[1]));

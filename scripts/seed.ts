@@ -7,8 +7,9 @@ import "dotenv/config";
 import { and, eq, sql } from "drizzle-orm";
 import { db, schema as s } from "../src/db";
 import plan from "../seed/plan-2027.json";
-import week from "../seed/week.json";
 import roadmap from "../seed/roadmap.json";
+import { DUTCH_GOALS, type SeedGoal } from "./dutch-goals";
+import { weekBlocks } from "./week-blocks";
 
 const YEAR = 2027;
 const PLAN_DATE = "2026-12-10";
@@ -16,7 +17,6 @@ const ROADMAP_SEQUENCE = ["s1", "s2", "s6", "s10", "s7", "s13", "s8", "s12", "s9
 const MONTH_NUM: Record<string, number> = {
   jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
 };
-const WEEKDAY: Record<string, number> = { mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6, sun: 7 };
 
 const VISION = {
   title: "My 2027",
@@ -32,11 +32,7 @@ const VISION = {
 };
 
 /** Goals for logging. Every target here comes from seed/plan-2027.json, seed/week.json or docs/context.md. */
-const GOALS: {
-  key: string; area: string; title: string; type: s.Goal["type"]; period: s.Goal["period"];
-  min?: number; max?: number; unit?: string; due?: string; nice?: boolean;
-  log?: "tap" | "minutes" | "run"; tap?: number;
-}[] = [
+const GOALS: SeedGoal[] = [
   { key: "gym", area: "health", title: "Gym sessions", type: "range", period: "week", min: 2, max: 3, unit: "sessions", log: "tap", tap: 1 },
   { key: "run", area: "health", title: "Morning runs", type: "count", period: "week", min: 3, unit: "runs", log: "run" },
   { key: "run5k", area: "health", title: "Run 5 km without stopping", type: "milestone", period: "year", due: `${YEAR}-06-30` },
@@ -49,6 +45,7 @@ const GOALS: {
   { key: "meetup", area: "career", title: "One tech meetup", type: "boolean", period: "month" },
   { key: "post", area: "career", title: "One LinkedIn post", type: "boolean", period: "month" },
   { key: "budget", area: "finances", title: "Budget check-in on date night", type: "boolean", period: "month" },
+  ...DUTCH_GOALS,
 ];
 
 const TRIPS = [
@@ -59,16 +56,6 @@ const TRIPS = [
   { title: "Vienna", country: "Austria", month: 9, estCost: 1000 },
   { title: "Christmas markets", country: "Germany", month: 12, estCost: 500 },
 ];
-
-const blockGoal = (label: string): string | null => {
-  if (/^Run\b/.test(label)) return "run";
-  if (/^Gym\b/.test(label)) return "gym";
-  if (/Roadmap/.test(label)) return "roadmap";
-  if (/Curiosity/.test(label)) return "curiosity";
-  if (/Creative block/.test(label)) return "creative";
-  if (/Date night/.test(label)) return "datenight";
-  return null;
-};
 
 async function main() {
   const maedeEmail = process.env.MAEDE_EMAIL?.trim().toLowerCase() || null;
@@ -170,17 +157,7 @@ async function main() {
 
   // Schedule (replace)
   await db.delete(s.scheduleBlocks).where(eq(s.scheduleBlocks.userId, maede.id));
-  const days = week.days as Record<string, unknown>;
-  const resolve = (d: string): { s: number; e: number; l: string; c: string }[] => {
-    const v = days[d];
-    if (Array.isArray(v)) return v;
-    const m = /^same as (\w+)/.exec(String(v));
-    if (!m) throw new Error(`Can't read week.json day ${d}`);
-    return resolve(m[1]);
-  };
-  const blocks = Object.keys(WEEKDAY).flatMap((d) => resolve(d).map((b) => ({
-    userId: maede.id, weekday: WEEKDAY[d], start: b.s, end: b.e, label: b.l, category: b.c, goalKey: blockGoal(b.l),
-  })));
+  const blocks = weekBlocks(maede.id);
   // Thursday: once-a-month meetup note from week.json
   await db.insert(s.scheduleBlocks).values(blocks);
 

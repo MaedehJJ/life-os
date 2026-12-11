@@ -18,14 +18,14 @@ Start with `CLAUDE.md`, then `docs/context.md` and `docs/build-spec.md`. The des
 | `/goals` | All areas and goals: add, edit, hide, delete; choose what appears on Today |
 | `/roadmap` | 30 sprints (+ parked Bedrock): study items, project shipped + link, article published + link, logged study hours (Today's roadmap minutes go to the current sprint), park/unpark, rolling forecast, "Azure first / Evaluation first" order and 3/4/5 h pace switches, weekly radar with Adopt/Watch/Skip and an 8-week streak |
 | `/money` | Plan vs actual chart, pots by month with editable actuals, Q1 house budget with spending entries, trips with status and actual cost (all household-shared) |
-| `/progress` | Gym per week against the 2–3 band, runs with pace, savings actual vs plan, honest KPIs (average, longest gap, longest run, best 5 km) |
+| `/progress` | Gym per week against the 2–3 band, runs with pace, Dutch hours per week against its range plus hours toward A1 and the Duolingo streak, savings actual vs plan, honest KPIs (average, longest gap, longest run, best 5 km) |
 | `/reviews` | Wheel history (small multiples), monthly re-score of every area, quarterly review (2026 lesson, small joy, adjustments), history |
 | `/more` | Hub for the pages above, theme, install help, sign out |
 | `/connections` | Google Calendar in (paste the calendar's secret iCal address: today's events stream into Today) and out (subscribe to `/api/calendar/feed/<signed>.ics`: the weekly plan as recurring events from 4 Jan 2027, plus sprint forecast ends). Telegram bot: set webhook, link chat via a signed `/start` deep link, send a test brief |
 | `/inbox` | Email digest: today's summary (needs you / waiting / FYI), newsletter cards, earlier digests, and tasks (from email or typed) with due dates and a link back to the Gmail thread. Open tasks also show on Today |
 | `POST /api/ingest/email-digest` | Written by the daily Claude scheduled task (prompt in `docs/email-digest-task.md`). `Authorization: Bearer <ingest key>`: a per-user key signed with `LINK_SECRET`, copied from Connections. Upserts the day's digest, adds tasks idempotently (`source_ref`), sends the digest to the linked Telegram chat |
 | `POST /api/tasks`, `PATCH/DELETE /api/tasks/[id]` | Add, tick off, edit or delete tasks |
-| `POST /api/telegram/webhook` | Bot commands `/today`, `/gym`, `/run 5.2 31`, `/study 45`, `/log <key> [value]`, `/undo`. Authenticated by Telegram's `secret_token` (derived from `LINK_SECRET`) |
+| `POST /api/telegram/webhook` | Bot commands `/today`, `/gym`, `/run 5.2 31`, `/study 45`, `/dutch 30`, `/duo`, `/log <key> [value]`, `/undo`. Authenticated by Telegram's `secret_token` (derived from `LINK_SECRET`) |
 | `POST /api/reviews/draft` | "✦ Draft with Claude" on `/reviews`: Claude Opus 5.5 reads the person's export (`src/lib/export.ts`, same data as `/api/export`) and the vision letter, and fills the quarterly form (lesson, joy, adjustments, per-area evidence) plus suggested scores that can go into the monthly re-score. Nothing is saved until you press Save. Structured output (zod), effort `medium`, server-side refusal fallback on. Needs `ANTHROPIC_API_KEY` |
 | `GET /api/cron/sunday` | Vercel Cron, Sundays 17:00 UTC (18:00–19:59 Amsterdam): week tally against weekly goals, this week's non-negotiables, and a nudge to set next week's with `/plan a; b; c` (Monday = this week, otherwise next week) |
 | `GET /api/cron/morning` | Vercel Cron, daily 05:00 UTC (06:00–07:00 Amsterdam on Hobby's hourly precision): morning brief to every linked chat. `Authorization: Bearer $CRON_SECRET` |
@@ -60,6 +60,7 @@ Design decisions worth knowing:
    npm run db:migrate   # applies drizzle/*.sql
    npm run db:seed      # idempotent: never deletes logs, ticks or savings actuals
    ```
+   On a database seeded before 11 Dec 2026, `npm run db:dutch` adds just the Dutch area (goals `dutch`, `duolingo`, `dutchA1`, season items, the Dutch evenings and nightly Duolingo in the week) without overwriting areas or goals edited in the app.
 6. **Install on Android:** open the deployed URL in Chrome → menu → "Install app".
 
 ### Local development
@@ -74,5 +75,5 @@ Without Clerk keys, `next dev` runs in a local-only mode where `DEV_USER=maede` 
 
 ## Scripts
 
-`dev`, `build`, `lint` (type check), `db:generate` (new migration from `src/db/schema.ts`), `db:migrate`, `db:seed`, `icons` (re-render PNG icons).
+`dev`, `build`, `lint` (type check), `db:generate` (new migration from `src/db/schema.ts`), `db:migrate`, `db:seed`, `db:dutch` (adds only the Dutch area to an existing database), `icons` (re-render PNG icons).
 

@@ -48,6 +48,7 @@ export default function TodayClient(props: {
   /** Server-rendered, streamed in: open tasks from the Inbox (email digest). */
   inbox?: React.ReactNode;
   sprint: { key: string; title: string; order: number } | null; nonNegotiables: string[];
+  dutchStage: { key: string; title: string; n: number } | null;
 }) {
   const router = useRouter();
   const [goals, setGoals] = useState(props.goals);
@@ -175,6 +176,9 @@ export default function TodayClient(props: {
             </div>
             {props.sprint && byKey.has("roadmap") && (
               <p className="hint" style={{ margin: "12px 0 0" }}>Study minutes go to sprint {props.sprint.order}: <a href="/roadmap">{props.sprint.title}</a></p>
+            )}
+            {props.dutchStage && byKey.has("dutch") && (
+              <p className="hint" style={{ margin: "6px 0 0" }}>Dutch minutes go to stage {props.dutchStage.n}: <a href="/dutch">{props.dutchStage.title}</a></p>
             )}
             {logs.length > 0 && (
               <ul className="loglist" aria-label="Logged today">

@@ -493,3 +493,8 @@ input[type=checkbox].ck:checked::after{content:"";width:6px;height:11px;border:s
 .dutchres h4{margin:12px 0 4px;font-size:14px}
 .pills .pill{flex:none;white-space:nowrap}
 .rtype.docs,.rtype.article{background:#e6e9df}
+
+/* ---------- Shared ("together") goals ---------- */
+.tog{display:inline-block;font:700 11px/1.5 var(--sans);letter-spacing:.02em;padding:1px 8px;border-radius:20px;margin-left:6px;vertical-align:1px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.tog-dot{background:linear-gradient(135deg,var(--gold) 50%,var(--moss) 50%)}
+.qt .tog{margin:0 0 0 4px;font-size:10px;padding:0 6px}

@@ -7,8 +7,9 @@ type Area = { id: number; key: string; name: string; colour: string };
 type Goal = {
   id: number; areaId: number; key: string | null; title: string; type: string; period: string;
   targetMin: number | null; targetMax: number | null; unit: string | null; dueDate: string | null;
-  niceToHave: boolean; active: boolean; logKind: string | null; tapValue: number | null;
+  niceToHave: boolean; active: boolean; logKind: string | null; tapValue: number | null; shared: boolean;
 };
+type PartnerGoal = { id: number; title: string; owner: string; active: boolean };
 
 const TYPES = [
   ["count", "Count", "e.g. 2 curiosity sessions a week"],
@@ -27,7 +28,7 @@ const target = (g: Goal) => {
   return `${g.type === "money" ? "€" : ""}${t}${u} a ${g.period}`;
 };
 
-export default function GoalsClient({ areas, goals }: { areas: Area[]; goals: Goal[] }) {
+export default function GoalsClient({ areas, goals, partner, partnerShared }: { areas: Area[]; goals: Goal[]; partner: string | null; partnerShared: PartnerGoal[] }) {
   const [editing, setEditing] = useState<Goal | "new" | null>(null);
   const [newArea, setNewArea] = useState<number | null>(null);
   return (
@@ -48,7 +49,7 @@ export default function GoalsClient({ areas, goals }: { areas: Area[]; goals: Go
                 {gs.map((g) => (
                   <li key={g.id} className={g.active ? "" : "off"}>
                     <div>
-                      <b>{g.title}{g.niceToHave && <span className="tag" style={{ marginLeft: 8 }}>Nice to have</span>}</b>
+                      <b>{g.title}{g.niceToHave && <span className="tag" style={{ marginLeft: 8 }}>Nice to have</span>}{g.shared && <span className="tog" style={{ marginLeft: 8 }}>Together</span>}</b>
                       <span>{target(g)}{g.logKind ? " · on Today" : ""}{g.active ? "" : " · hidden"}</span>
                     </div>
                     <button className="linkbtn sm" onClick={() => setEditing(g)} aria-label={`Edit ${g.title}`}>Edit</button>
@@ -59,8 +60,27 @@ export default function GoalsClient({ areas, goals }: { areas: Area[]; goals: Go
           </section>
         );
       })}
+      {partnerShared.length > 0 && (
+        <section>
+          <div className="ahead">
+            <span className="dot tog-dot" />
+            <h3>Shared with you</h3>
+          </div>
+          <ul className="glist">
+            {partnerShared.map((g) => (
+              <li key={g.id} className={g.active ? "" : "off"}>
+                <div>
+                  <b>{g.title}<span className="tog" style={{ marginLeft: 8 }}>Together</span></b>
+                  <span>{g.owner}&apos;s goal · your logs count toward it too{g.active ? "" : " · hidden"}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {editing && (
         <GoalSheet
+          partner={partner}
           areas={areas}
           goal={editing === "new" ? null : editing}
           defaultArea={newArea ?? areas[0]?.id}
@@ -71,13 +91,13 @@ export default function GoalsClient({ areas, goals }: { areas: Area[]; goals: Go
   );
 }
 
-function GoalSheet({ areas, goal, defaultArea, onClose }: { areas: Area[]; goal: Goal | null; defaultArea?: number; onClose: () => void }) {
+function GoalSheet({ areas, goal, defaultArea, onClose, partner }: { areas: Area[]; goal: Goal | null; defaultArea?: number; onClose: () => void; partner: string | null }) {
   const { call, busy, error } = useSave();
   const [v, setV] = useState({
     title: goal?.title ?? "", areaId: goal?.areaId ?? defaultArea ?? 0, type: goal?.type ?? "count", period: goal?.period ?? "week",
     targetMin: goal?.targetMin?.toString() ?? "", targetMax: goal?.targetMax?.toString() ?? "", unit: goal?.unit ?? "",
     dueDate: goal?.dueDate ?? "", niceToHave: goal?.niceToHave ?? false, active: goal?.active ?? true,
-    logKind: goal?.logKind ?? "", tapValue: goal?.tapValue?.toString() ?? "",
+    logKind: goal?.logKind ?? "", tapValue: goal?.tapValue?.toString() ?? "", shared: goal?.shared ?? false,
   });
   const set = (k: keyof typeof v, val: unknown) => setV((x) => ({ ...x, [k]: val }));
   const n = (s: string) => (s.trim() === "" ? null : Number(s));
@@ -87,7 +107,7 @@ function GoalSheet({ areas, goal, defaultArea, onClose }: { areas: Area[]; goal:
       title: v.title, areaId: Number(v.areaId), type: v.type, period: v.type === "milestone" ? "year" : v.period,
       targetMin: n(v.targetMin), targetMax: v.type === "range" ? n(v.targetMax) : null, unit: v.unit,
       dueDate: v.dueDate || null, niceToHave: v.niceToHave, active: v.active,
-      logKind: v.logKind || null, tapValue: n(v.tapValue),
+      logKind: v.logKind || null, tapValue: n(v.tapValue), shared: v.shared,
     };
     if (await call(goal ? "PATCH" : "POST", goal ? `/api/goals/${goal.id}` : "/api/goals", body)) onClose();
   };
@@ -144,6 +164,9 @@ function GoalSheet({ areas, goal, defaultArea, onClose }: { areas: Area[]; goal:
             </div>
           )}
           <label className="row small"><input type="checkbox" className="ck" checked={v.niceToHave} onChange={(e) => set("niceToHave", e.target.checked)} /> Nice to have</label>
+          {partner && (
+            <label className="row small"><input type="checkbox" className="ck" checked={v.shared} onChange={(e) => set("shared", e.target.checked)} /> Together with {partner} (shows on both Todays; either of you can log it)</label>
+          )}
           <label className="row small"><input type="checkbox" className="ck" checked={v.active} onChange={(e) => set("active", e.target.checked)} /> Active (untick to hide but keep its history)</label>
           {v.unit === "min" && <p className="small muted" style={{ margin: 0 }}>Goals measured in “min” add up the minutes logged; everything else counts logs.</p>}
           {error && <p className="err" role="alert">{error}</p>}

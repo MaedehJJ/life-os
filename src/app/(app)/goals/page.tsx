@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function GoalsPage() {
   const me = (await getMe())!;
-  const { areas, goals } = await getGoalsAdmin(me);
+  const { areas, goals, partnerShared, partner } = await getGoalsAdmin(me);
   return (
     <main>
       <section className="page-hero">
@@ -25,8 +25,10 @@ export default async function GoalsPage() {
             goals={goals.map((g) => ({
               id: g.id, areaId: g.areaId, key: g.key, title: g.title, type: g.type, period: g.period, targetMin: g.targetMin,
               targetMax: g.targetMax, unit: g.unit, dueDate: g.dueDate, niceToHave: g.niceToHave, active: g.active,
-              logKind: g.logKind ?? null, tapValue: g.tapValue,
+              logKind: g.logKind ?? null, tapValue: g.tapValue, shared: g.shared,
             }))}
+            partner={partner}
+            partnerShared={partnerShared}
           />
         </div>
       </section>

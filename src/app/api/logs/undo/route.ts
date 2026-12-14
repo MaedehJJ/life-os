@@ -8,7 +8,7 @@ import { goalByKey } from "@/lib/data";
 export const POST = handler(async (me, req) => {
   const body = await req.json().catch(() => null);
   if (!body || typeof body.goalKey !== "string" || !isISODate(body.from) || !isISODate(body.to)) return bad("goalKey, from, to required");
-  const goal = await goalByKey(me.id, body.goalKey);
+  const goal = await goalByKey(me, body.goalKey);
   if (!goal) return bad("Unknown goal", 404);
   const [last] = await db.select({ id: s.logs.id }).from(s.logs)
     .where(and(eq(s.logs.userId, me.id), eq(s.logs.goalId, goal.id), between(s.logs.day, body.from, body.to)))

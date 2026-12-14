@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, between, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, asc, between, eq, inArray, isNotNull, isNull, ne, or, sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import type { Goal, User } from "@/db/schema";
 import { monthRange, periodRange, todayISO, weekday, TZ } from "./dates";
@@ -13,21 +13,40 @@ export type GoalProgress = {
   id: number; key: string | null; title: string; type: Goal["type"]; period: Goal["period"];
   unit: string | null; min: number | null; max: number | null; value: number; areaColour: string; areaName: string;
   logKind: "tap" | "minutes" | "run" | null; tapValue: number | null; areaKey: string;
+  together: boolean; owner: string | null;
 };
 
-async function goalsWithArea(userId: number) {
-  return db.select({ g: s.goals, colour: s.areas.colour, areaName: s.areas.name, areaKey: s.areas.key })
-    .from(s.goals).innerJoin(s.areas, eq(s.goals.areaId, s.areas.id))
-    .where(and(eq(s.goals.userId, userId), eq(s.goals.active, true)))
+/** Household members' goals marked shared are visible (and loggable) to everyone in the household. */
+const visibleTo = (me: Pick<User, "id" | "householdId">) => or(
+  eq(s.goals.userId, me.id),
+  and(eq(s.goals.shared, true), inArray(s.goals.userId,
+    db.select({ id: s.users.id }).from(s.users).where(eq(s.users.householdId, me.householdId)))),
+);
+
+/**
+ * My active goals plus the household's shared ones. If I have a goal with the same key as a partner's shared goal,
+ * mine wins (keys drive the quick-log buttons), so the partner's copy is left out.
+ */
+async function goalsWithArea(me: User) {
+  const rows = await db.select({ g: s.goals, colour: s.areas.colour, areaName: s.areas.name, areaKey: s.areas.key, owner: s.users.name })
+    .from(s.goals).innerJoin(s.areas, eq(s.goals.areaId, s.areas.id)).innerJoin(s.users, eq(s.goals.userId, s.users.id))
+    .where(and(visibleTo(me), eq(s.goals.active, true)))
     .orderBy(asc(s.goals.sort));
+  const mine = rows.filter((r) => r.g.userId === me.id);
+  const myKeys = new Set(mine.map((r) => r.g.key).filter(Boolean));
+  return [...mine, ...rows.filter((r) => r.g.userId !== me.id && !(r.g.key && myKeys.has(r.g.key)))];
 }
 
-async function sumLogs(userId: number, goalIds: number[], from: string, to: string) {
+/** Shared-goal fields for the UI: `together` marks a shared goal, `owner` names the partner when it isn't mine. */
+const sharing = (me: User, g: Goal, owner: string) => ({ together: g.shared, owner: g.userId === me.id ? null : owner });
+
+/** Sums logs per goal from anyone (a shared goal counts both people's logs; goal ids are already scoped to the caller). */
+async function sumLogs(goalIds: number[], from: string, to: string) {
   if (!goalIds.length) return new Map<number, { n: number; sum: number }>();
   const rows = await db.select({
     goalId: s.logs.goalId, n: sql<number>`count(*)::int`, sum: sql<number>`coalesce(sum(${s.logs.value}),0)::float`,
   }).from(s.logs)
-    .where(and(eq(s.logs.userId, userId), inArray(s.logs.goalId, goalIds), between(s.logs.day, from, to)))
+    .where(and(inArray(s.logs.goalId, goalIds), between(s.logs.day, from, to)))
     .groupBy(s.logs.goalId);
   return new Map(rows.map((r) => [r.goalId, { n: r.n, sum: r.sum }]));
 }
@@ -53,7 +72,7 @@ export async function getToday(me: User) {
     db.select({ data: s.reviews.data }).from(s.reviews)
       .where(and(eq(s.reviews.userId, me.id), eq(s.reviews.periodType, "week"), eq(s.reviews.day, ad(wr(day)[0], -7)))),
   ]);
-  const gs = await goalsWithArea(me.id);
+  const gs = await goalsWithArea(me);
 
   // Progress per goal over its own period containing today.
   const byPeriod = new Map<string, number[]>();
@@ -61,15 +80,15 @@ export async function getToday(me: User) {
   const progress = new Map<number, { n: number; sum: number }>();
   const sums = await Promise.all([...byPeriod].map(([period, ids]) => {
     const [from, to] = periodRange(period as Goal["period"], day);
-    return sumLogs(me.id, ids, from, to);
+    return sumLogs(ids, from, to);
   }));
   for (const m of sums) for (const [k, v] of m) progress.set(k, v);
-  const goals: GoalProgress[] = gs.map(({ g, colour, areaName, areaKey }) => {
+  const goals: GoalProgress[] = gs.map(({ g, colour, areaName, areaKey, owner }) => {
     const p = progress.get(g.id) ?? { n: 0, sum: 0 };
     return {
       id: g.id, key: g.key, title: g.title, type: g.type, period: g.period, unit: g.unit,
       min: g.targetMin, max: g.targetMax, value: measure(g) === "sum" ? p.sum : p.n, areaColour: colour, areaName,
-      logKind: g.logKind ?? null, tapValue: g.tapValue, areaKey,
+      logKind: g.logKind ?? null, tapValue: g.tapValue, areaKey, ...sharing(me, g, owner),
     };
   });
 
@@ -99,7 +118,7 @@ export async function getMonths(me: User, year: number) {
   const counts = ids.length ? await db.select({
     goalId: s.logs.goalId, month: sql<number>`extract(month from ${s.logs.day})::int`, n: sql<number>`count(*)::int`,
   }).from(s.logs)
-    .where(and(eq(s.logs.userId, me.id), inArray(s.logs.goalId, ids), between(s.logs.day, `${year}-01-01`, `${year}-12-31`)))
+    .where(and(inArray(s.logs.goalId, ids), between(s.logs.day, `${year}-01-01`, `${year}-12-31`)))
     .groupBy(s.logs.goalId, sql`2`) : [];
   const count = (key: string, month: number) => {
     const g = keyed.get(key);
@@ -150,9 +169,9 @@ export async function getArea(me: User, key: string, year: number) {
   // Goals in this area with progress for their current period.
   const goals = await Promise.all(gs.map(async (g) => {
     const [from, to] = periodRange(g.period, day);
-    const p = (await sumLogs(me.id, [g.id], from, to)).get(g.id) ?? { n: 0, sum: 0 };
+    const p = (await sumLogs([g.id], from, to)).get(g.id) ?? { n: 0, sum: 0 };
     return { id: g.id, key: g.key, title: g.title, type: g.type, period: g.period, min: g.targetMin, max: g.targetMax,
-      unit: g.unit, due: g.dueDate, nice: g.niceToHave, value: measure(g) === "sum" ? p.sum : p.n, from, to };
+      unit: g.unit, due: g.dueDate, nice: g.niceToHave, together: g.shared, value: measure(g) === "sum" ? p.sum : p.n, from, to };
   }));
   const sprint = rm?.current ?? null;
   return {
@@ -161,9 +180,10 @@ export async function getArea(me: User, key: string, year: number) {
   };
 }
 
-export async function goalByKey(userId: number, key: string) {
-  const [g] = await db.select().from(s.goals).where(and(eq(s.goals.userId, userId), eq(s.goals.key, key)));
-  return g ?? null;
+/** My goal with this key, else a household member's shared goal with it. */
+export async function goalByKey(me: Pick<User, "id" | "householdId">, key: string) {
+  const gs = await db.select().from(s.goals).where(and(visibleTo(me), eq(s.goals.key, key)));
+  return gs.find((g) => g.userId === me.id) ?? gs[0] ?? null;
 }
 
 export { monthRange };
@@ -178,16 +198,16 @@ export async function getWeek(me: User, anyDay: string) {
     db.select().from(s.reviews)
       .where(and(eq(s.reviews.userId, me.id), eq(s.reviews.periodType, "week"), eq(s.reviews.day, addDays(from, -7)))),
   ]);
-  const gs = (await goalsWithArea(me.id)).filter(({ g }) => g.period === "week" || (g.period === "month" && g.type === "boolean"));
+  const gs = (await goalsWithArea(me)).filter(({ g }) => g.period === "week" || (g.period === "month" && g.type === "boolean"));
   const ids = gs.map(({ g }) => g.id);
   const rows = ids.length ? await db.select({ goalId: s.logs.goalId, day: s.logs.day, value: s.logs.value })
-    .from(s.logs).where(and(eq(s.logs.userId, me.id), inArray(s.logs.goalId, ids), between(s.logs.day, from, to))) : [];
+    .from(s.logs).where(and(inArray(s.logs.goalId, ids), between(s.logs.day, from, to))) : [];
   const days = Array.from({ length: 7 }, (_, i) => addDays(from, i));
-  const goals = gs.filter(({ g }) => g.period === "week").map(({ g, colour, areaName }) => {
+  const goals = gs.filter(({ g }) => g.period === "week").map(({ g, colour, areaName, owner }) => {
     const mine = rows.filter((r) => r.goalId === g.id);
     const value = measure(g) === "sum" ? mine.reduce((a, r) => a + r.value, 0) : mine.length;
     return {
-      id: g.id, key: g.key, title: g.title, unit: g.unit, min: g.targetMin, max: g.targetMax, value, colour, areaName,
+      id: g.id, key: g.key, title: g.title, unit: g.unit, min: g.targetMin, max: g.targetMax, value, colour, areaName, ...sharing(me, g, owner),
       perDay: days.map((d) => { const r = mine.filter((x) => x.day === d); return measure(g) === "sum" ? r.reduce((a, x) => a + x.value, 0) : r.length; }),
     };
   });
@@ -258,9 +278,20 @@ export async function getReviews(me: User) {
 
 /* ---------------- Goals admin ---------------- */
 export async function getGoalsAdmin(me: User) {
-  const [areas, goals] = await Promise.all([
+  const [areas, goals, partnerShared] = await Promise.all([
     db.select().from(s.areas).where(eq(s.areas.userId, me.id)).orderBy(asc(s.areas.sort)),
     db.select().from(s.goals).where(eq(s.goals.userId, me.id)).orderBy(asc(s.goals.sort)),
+    db.select({ id: s.goals.id, title: s.goals.title, owner: s.users.name, active: s.goals.active }).from(s.goals)
+      .innerJoin(s.users, eq(s.goals.userId, s.users.id))
+      .where(and(eq(s.goals.shared, true), eq(s.users.householdId, me.householdId), ne(s.goals.userId, me.id)))
+      .orderBy(asc(s.goals.sort)),
   ]);
-  return { areas, goals };
+  return { areas, goals, partnerShared, partner: await partnerName(me) };
+}
+
+/** The other household member's first name, for "Shared with …" labels. */
+export async function partnerName(me: Pick<User, "id" | "householdId">) {
+  const [p] = await db.select({ name: s.users.name }).from(s.users)
+    .where(and(eq(s.users.householdId, me.householdId), ne(s.users.id, me.id))).limit(1);
+  return p?.name ?? null;
 }

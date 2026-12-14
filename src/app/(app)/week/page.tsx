@@ -47,7 +47,7 @@ export default async function WeekPage({ searchParams }: { searchParams: Promise
               <span role="columnheader" className="hd" style={{ textAlign: "right" }}>Week</span>
               {d.goals.map((g) => (
                 <div key={g.id} role="row" style={{ display: "contents" }}>
-                  <span role="cell" className="gl"><span className="dot" style={{ background: g.colour }} />{g.title}</span>
+                  <span role="cell" className="gl"><span className="dot" style={{ background: g.colour }} />{g.title}{g.together && <span className="tog" title={g.owner ? `${g.owner}'s goal, shared with you` : "Shared: both of your logs count"}>together</span>}</span>
                   {g.perDay.map((v, i) => (
                     <span role="cell" key={i} className={`cell${v ? " on" : ""}`} style={v ? { background: g.colour } : undefined} title={`${DOW[i]}: ${v}`}>
                       {v ? (g.unit === "min" ? v : v > 1 ? v : "✓") : ""}

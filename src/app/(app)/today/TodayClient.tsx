@@ -167,7 +167,7 @@ export default function TodayClient(props: {
                     {hit && <span className="tick" aria-hidden="true">✓</span>}
                     <span style={{ width: "100%" }}>
                       <b>{label(g)}</b>
-                      <small>{r.cur} / {r.target}{r.unit && ` ${r.unit}`}</small>
+                      <small>{r.cur} / {r.target}{r.unit && ` ${r.unit}`}{g.together && <span className="tog" title={g.owner ? `${g.owner}'s goal, shared with you` : "Shared: both of your logs count"}>together</span>}</small>
                       <span className="tm" aria-hidden="true"><i style={{ width: `${Math.min(100, (g.value / (g.max ?? g.min ?? 1)) * 100)}%`, background: g.value >= (g.min ?? Infinity) ? "var(--gold)" : g.areaColour }} /></span>
                     </span>
                   </button>

@@ -16,7 +16,7 @@ Daily Life OS email digest for Maede. Time zone Europe/Amsterdam.
 
 1. Get the threads earlier digests already covered:
    curl -sS https://life-os-nine-red.vercel.app/api/ingest/email-digest  ->  { "seen_thread_ids": [...] }
-   (no Authorization header, the environment adds it). If that call fails, search "newer_than:1d -in:sent" instead
+   (no Authorization header, the environment's network secret adds it). If that call fails, search "newer_than:1d -in:sent" instead
    and keep every thread.
    With the Gmail connector, search_threads query "newer_than:3d -in:sent", pageSize 50 (page through if needed).
    Keep a thread if its newest message is from the last 24 hours OR its id is not in seen_thread_ids; drop the rest.
@@ -44,8 +44,9 @@ Daily Life OS email digest for Maede. Time zone Europe/Amsterdam.
 6. thread_refs: every thread read: { id, url, subject }.
 7. POST the JSON to https://life-os-nine-red.vercel.app/api/ingest/email-digest with
    curl -sS -X POST -H 'content-type: application/json' --data @/tmp/digest.json <url>
-   (write the file with a heredoc; do NOT add an Authorization header, the environment adds it).
+   (write the file with a heredoc; do NOT add an Authorization header, the environment's network secret adds it).
    Body: { "day": "<today in Europe/Amsterdam>", "summary_md", "newsletters", "thread_refs", "tasks" }.
-   Expect 200 with tasks_created, newsletters and telegram:true. Newsletters go to Telegram as a second message. On 401 or a network refusal, stop and report it; don't retry in a loop.
-8. Finish with one line: how many threads, tasks created, and whether Telegram was sent.
+   Expect 200 with tasks_created, newsletters and telegram:true. Newsletters go to Telegram as a second message.
+   On 401, 404 or a network refusal, stop and report it in one line; don't retry in a loop.
+8. Finish with one line: how many threads, newsletters, tasks created, and whether Telegram was sent.
 ```

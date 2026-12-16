@@ -5,6 +5,7 @@ import TodayClient from "./TodayClient";
 import CalendarToday from "./CalendarToday";
 import InboxToday from "./InboxToday";
 import FoodToday from "./FoodToday";
+import TrainToday from "./TrainToday";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
     ? <Suspense fallback={<p className="calnote">Loading your calendar…</p>}><CalendarToday url={me.settings.calendarIcsUrl} day={data.day} tz={me.timezone} /></Suspense>
     : null;
   const inbox = <>
+    <Suspense fallback={null}><TrainToday me={me} day={data.day} /></Suspense>
     <Suspense fallback={null}><FoodToday me={me} day={data.day} /></Suspense>
     <Suspense fallback={null}><InboxToday me={me} day={data.day} /></Suspense>
   </>;

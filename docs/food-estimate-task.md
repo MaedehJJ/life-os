@@ -27,8 +27,11 @@ Life OS food estimates for Maede (Europe/Amsterdam). Run quietly; never ask ques
 2. For each pending meal:
    - If photo_url is set: curl -sS -o /tmp/food/<id>.jpg "<photo_url>" (mkdir -p /tmp/food first), then look at the
      image with the Read tool.
-   - Her "note" is what the food is; trust it over what the photo seems to show. Use the photo for portion size
-     (assume a standard ~26 cm dinner plate unless something in the photo says otherwise).
+   - Her "note" is her own explanation of the meal: read it first and follow it. What the food is, amounts
+     ("1 cup rice", "2 skewers"), cooking fat ("1 tbsp oil"), what she left or shared ("ate half") and anything
+     hidden (sauce, butter, sugar in tea) all override what the photo seems to show. Use the photo only for what
+     the note doesn't say, mostly portion size (assume a standard ~26 cm dinner plate unless something in the photo
+     says otherwise). Mention in your one-sentence note when her note changed the estimate.
    - No photo: estimate from the note alone, confidence "low" unless the note gives amounts.
 
 3. Estimate each meal: list the components as items [{ name, grams, kcal, protein }], then totals kcal, protein_g,

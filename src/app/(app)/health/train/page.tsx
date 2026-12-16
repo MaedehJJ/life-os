@@ -67,6 +67,8 @@ export default async function TrainPage() {
                 </Link>
               ))}
               <Link href="/health/train/run" className="card tr-card"><b>Run/walk, week {week}</b><span>{runFor(week).note}</span></Link>
+              <Link href="/health/runs" className="card tr-card"><b>Run history</b><span>Distance, pace and route of every run, and how close you are to 5 km.</span></Link>
+              <Link href="/health/train/posture" className="card tr-card"><b>Desk break, 2 min</b><span>Neck, shoulders and hips. Your calendar reminds you on weekdays.</span></Link>
               <Link href="/health/train/mobility" className="card tr-card"><b>Daily mobility</b><span>10 minutes for your lower back, hips and sciatic nerve. Every day, also on rest days.</span></Link>
             </div>
             <details className="olddigest" style={{ marginTop: 16 }}>

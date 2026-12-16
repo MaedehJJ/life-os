@@ -41,6 +41,16 @@ export const MOBILITY: Step[] = [
   { name: "Child's pose", detail: "Knees wide, reach forward, breathe into your lower back.", seconds: 30 },
 ];
 
+/** 2-minute desk break (calendar reminders on weekdays link here). Standing, no mat needed. */
+export const POSTURE: Step[] = [
+  { name: "Stand up and walk", detail: "Get a glass of water. Sitting is the problem, any movement helps.", seconds: 20 },
+  { name: "Chin tucks", detail: "Stand tall, slide your chin straight back (double chin), hold 2 s. 8 reps.", seconds: 20 },
+  { name: "Shoulder blade squeezes", detail: "Arms at your sides, palms forward, squeeze the shoulder blades back and down. Hold 3 s, 6 reps.", seconds: 20 },
+  { name: "Doorway chest stretch", detail: "Forearms on the door frame, step through gently.", seconds: 20 },
+  { name: "Standing hip flexor stretch", detail: "Split stance, back knee soft, squeeze the back glute and tuck the tailbone under.", seconds: 15, perSide: true },
+  { name: "Reach and breathe", detail: "Arms overhead, ribs down, three slow breaths into your lower back.", seconds: 15 },
+];
+
 const WARMUP: Step[] = [
   { name: "Bike or cross-trainer", detail: "Easy pace, you could chat.", seconds: 300 },
   { name: "Cat-cow", detail: "8 slow reps.", seconds: 60 },

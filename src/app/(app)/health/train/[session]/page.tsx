@@ -3,14 +3,14 @@ import { notFound } from "next/navigation";
 import { getMe } from "@/lib/me";
 import { todayISO } from "@/lib/dates";
 import { lastSets, planWeek, thisWeek } from "@/lib/training";
-import { BRACE, MOBILITY, PAIN_RULES, RUN_COOL, RUN_WARM, STRENGTH, exercisesFor, howTo, mmss, runFor, runMinutes } from "@/lib/training-plan";
+import { BRACE, MOBILITY, POSTURE, PAIN_RULES, RUN_COOL, RUN_WARM, STRENGTH, exercisesFor, howTo, mmss, runFor, runMinutes } from "@/lib/training-plan";
 import { GuidedSession, StrengthSession, type Phase } from "../TrainClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function SessionPage({ params }: { params: Promise<{ session: string }> }) {
   const { session } = await params;
-  if (!["a", "b", "run", "mobility"].includes(session)) notFound();
+  if (!["a", "b", "run", "mobility", "posture"].includes(session)) notFound();
   const me = (await getMe())!;
   const today = todayISO(me.timezone);
   const w = await thisWeek(me, today);
@@ -37,6 +37,13 @@ export default async function SessionPage({ params }: { params: Promise<{ sessio
     title = `Run/walk · week ${week}`; sub = `${runMinutes(r)} minutes outside`;
     body = <GuidedSession kind="run" phases={phases} today={today} week={week} plan={plan} pain={PAIN_RULES} doneToday={todayDone.run}
       intro={`${r.note} Put your phone in a pocket: it beeps, buzzes and says "jog" or "walk" at every change. Running in the dark: wear something bright.`} />;
+  } else if (session === "posture") {
+    const phases: Phase[] = POSTURE.flatMap((m) => m.perSide
+      ? [{ label: `${m.name}, left`, detail: m.detail, seconds: m.seconds ?? 20, kind: "stretch" as const }, { label: `${m.name}, right`, detail: m.detail, seconds: m.seconds ?? 20, kind: "stretch" as const }]
+      : [{ label: m.name, detail: m.detail, seconds: m.seconds ?? 20, kind: "stretch" as const }]);
+    title = "Desk break"; sub = "2 minutes for your neck, shoulders and hips";
+    body = <GuidedSession kind="posture" phases={phases} today={today} week={week} plan="posture" pain={PAIN_RULES} doneToday={false}
+      intro="Every hour or two at the desk. Stand up, tap Start, follow the voice." />;
   } else {
     const phases: Phase[] = MOBILITY.flatMap((m) => m.perSide
       ? [{ label: `${m.name}, left`, detail: m.detail, seconds: m.seconds ?? 30, kind: "stretch" as const }, { label: `${m.name}, right`, detail: m.detail, seconds: m.seconds ?? 30, kind: "stretch" as const }]

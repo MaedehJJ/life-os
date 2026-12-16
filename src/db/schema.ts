@@ -22,7 +22,7 @@ export const users = pgTable("app_user", {
   timezone: text("timezone").notNull().default("Europe/Amsterdam"),
   /** Vision letter paragraphs + year stats for the Year view. Null = not written yet. */
   /** Per-person settings, e.g. roadmap tier order (open decision: evaluation before Azure). */
-  settings: jsonb("settings").$type<{ roadmapTierOrder?: number[]; roadmapInterleave?: boolean; roadmapSequence?: string[]; sprintHoursPerWeek?: number; pythonSpread?: boolean; telegramChatId?: number; calendarIcsUrl?: string; moneyLearned?: string[]; dutchDone?: string[]; mcpRev?: number; kcalTarget?: number; proteinTarget?: number; trainingStart?: string; mobilityDays?: string[] }>().notNull().default({}),
+  settings: jsonb("settings").$type<{ roadmapTierOrder?: number[]; roadmapInterleave?: boolean; roadmapSequence?: string[]; sprintHoursPerWeek?: number; pythonSpread?: boolean; telegramChatId?: number; calendarIcsUrl?: string; moneyLearned?: string[]; dutchDone?: string[]; mcpRev?: number; kcalTarget?: number; proteinTarget?: number; trainingStart?: string; mobilityDays?: string[]; coachNotes?: { week: string; text: string; at: string }[]; healthAutoScore?: boolean }>().notNull().default({}),
   vision: jsonb("vision").$type<{ title: string; letter: string[]; sign: string; stats: [string, string][]; note?: string } | null>(),
 });
 
@@ -338,7 +338,19 @@ export const bodyMeasures = pgTable("body_measure", {
   day: date("day").notNull(),
   weightKg: real("weight_kg"),
   waistCm: real("waist_cm"),
+  hipsCm: real("hips_cm"),
 }, (t) => [uniqueIndex("body_measure_user_day").on(t.userId, t.day)]);
 
 export type FoodEntry = typeof foodEntries.$inferSelect;
 export type BodyMeasure = typeof bodyMeasures.$inferSelect;
+
+/** Monthly progress photos (front and side), resized on the phone. Private: served only to their owner. */
+export const progressPhotos = pgTable("progress_photo", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  day: date("day").notNull(),
+  pose: text("pose").$type<"front" | "side">().notNull(),
+  photo: text("photo").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("progress_photo_user_day").on(t.userId, t.day)]);
+export type ProgressPhoto = typeof progressPhotos.$inferSelect;

@@ -277,15 +277,60 @@ function StepList({ steps, done, toggle, timer }: { steps: Step[]; done: boolean
   );
 }
 
+/* ---------------- GPS route for outdoor runs ---------------- */
+
+const R = 6371000;
+function meters(a: [number, number], b: [number, number]) {
+  const toR = (d: number) => (d * Math.PI) / 180;
+  const dLat = toR(b[0] - a[0]), dLng = toR(b[1] - a[1]);
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a[0])) * Math.cos(toR(b[0])) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+
+/** Records [lat, lng, seconds] while `recording`; skips poor fixes (>35 m), jitter (<4 m) and impossible jumps (>7 m/s). */
+function useRoute(enabled: boolean, recording: boolean, done: boolean) {
+  const pts = useRef<[number, number, number][]>([]);
+  const t0 = useRef<number | null>(null);
+  const rec = useRef(recording); rec.current = recording;
+  const [m, setM] = useState(0);
+  const [status, setStatus] = useState<"off" | "waiting" | "ok" | "denied" | "unsupported">("off");
+  useEffect(() => {
+    if (!enabled || done) return;
+    if (!("geolocation" in navigator)) { setStatus("unsupported"); return; }
+    setStatus((st) => (st === "ok" ? st : "waiting"));
+    const id = navigator.geolocation.watchPosition((p) => {
+      if (p.coords.accuracy > 35) return;
+      setStatus("ok");
+      if (!rec.current) return;
+      t0.current ??= p.timestamp;
+      const pt: [number, number, number] = [p.coords.latitude, p.coords.longitude, Math.round((p.timestamp - t0.current) / 1000)];
+      const last = pts.current.at(-1);
+      if (last) {
+        const d = meters([last[0], last[1]], [pt[0], pt[1]]);
+        if (d < 4 || d / Math.max(1, pt[2] - last[2]) > 7) return;
+        setM((x) => x + d);
+      }
+      pts.current.push(pt);
+    }, (e) => setStatus(e.code === 1 ? "denied" : "waiting"), { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+    return () => navigator.geolocation.clearWatch(id);
+  }, [enabled, done]);
+  /** At most ~400 points, 5 decimals (~1 m): a 30-minute run stays a few KB. */
+  const track = () => {
+    const a = pts.current, step = Math.max(1, Math.ceil(a.length / 400));
+    return a.filter((_, i) => i % step === 0 || i === a.length - 1).map(([la, ln, t]) => [Math.round(la * 1e5) / 1e5, Math.round(ln * 1e5) / 1e5, t]);
+  };
+  return { km: m / 1000, status, track, points: () => pts.current.length };
+}
+
 /* ---------------- guided (run/walk and mobility) ---------------- */
 
 export function GuidedSession({ kind, phases, today, week, plan, intro, pain, doneToday }: {
-  kind: "run" | "mobility"; phases: Phase[]; today: string; week: number; plan: string; intro: string; pain: string; doneToday: boolean;
+  kind: "run" | "mobility" | "posture"; phases: Phase[]; today: string; week: number; plan: string; intro: string; pain: string; doneToday: boolean;
 }) {
   const router = useRouter();
   const [voice, setVoice] = useState(true);
   const g = useGuided(phases, (p, i) => {
-    if (i >= phases.length) { say(kind === "run" ? "Done. Great work. Walk it out and save your run." : "Routine done.", voice); return; }
+    if (i >= phases.length) { say(kind === "run" ? "Done. Great work. Walk it out and save your run." : kind === "posture" ? "Done. Back to work." : "Routine done.", voice); return; }
     if (p.kind === "jog") { beep(2, 988); buzz([250, 100, 250]); say(`Jog, ${spoken(p.seconds)}`, voice); }
     else if (p.kind === "walk") { beep(1, 660, 400); buzz(500); say(`${p.label}, ${spoken(p.seconds)}`, voice); }
     else { beep(1, 880); buzz(200); say(p.label, voice); }
@@ -293,10 +338,17 @@ export function GuidedSession({ kind, phases, today, week, plan, intro, pain, do
   useWakeLock(g.running);
   const save = useSave();
   const [km, setKm] = useState("");
+  const [gpsOn, setGpsOn] = useState(kind === "run");
+  const route = useRoute(kind === "run" && gpsOn && g.started, g.running, g.over);
+  useEffect(() => { if (g.over && kind === "run" && !km && route.km >= 0.05) setKm(String(Math.round(route.km * 100) / 100)); }, [g.over]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pace = route.km >= 0.2 && g.elapsed ? g.elapsed / 60 / route.km : null;
   const total = phases.reduce((a, p) => a + p.seconds, 0);
   const passed = phases.slice(0, g.i).reduce((a, p) => a + p.seconds, 0) + ((phases[g.i]?.seconds ?? 0) - g.left);
   const cur = phases[g.i];
 
+  if (g.over && kind === "posture") return (
+    <div className="card tr-saved"><b>Done. Back to work, a bit straighter.</b><Link className="btn" href="/health/train">Training</Link></div>
+  );
   if (g.over && kind === "mobility") return (
     <div className="card tr-saved">
       <b>Routine done.</b>
@@ -307,7 +359,7 @@ export function GuidedSession({ kind, phases, today, week, plan, intro, pain, do
 
   return (
     <>
-      {doneToday && <p className="tr-note">{kind === "run" ? "You already logged a run today." : "Mobility is already ticked today."}</p>}
+      {doneToday && kind !== "posture" && <p className="tr-note">{kind === "run" ? "You already logged a run today." : "Mobility is already ticked today."}</p>}
       {!g.started && <p className="lede" style={{ marginTop: 0 }}>{intro}</p>}
       {!g.over && (
         <div className={`tr-guide ${cur?.kind ?? ""}`}>
@@ -322,7 +374,13 @@ export function GuidedSession({ kind, phases, today, week, plan, intro, pain, do
             {g.started && <button className="btn" onClick={g.skip}>Skip step</button>}
             {g.started && <button className="btn" onClick={g.finish}>Finish</button>}
           </div>
+          {kind === "run" && gpsOn && g.started && (
+            <p className="tr-gps">{route.status === "ok" ? <>GPS <b>{route.km.toFixed(2)} km</b>{pace ? ` · ${Math.floor(pace)}:${String(Math.round((pace % 1) * 60)).padStart(2, "0")} /km overall` : ""}</>
+              : route.status === "denied" ? "Location is blocked for this site, so no route. Allow it in Chrome's site settings."
+              : route.status === "unsupported" ? "This browser has no GPS." : "Waiting for a GPS fix…"}</p>
+          )}
           <label className="tr-voice"><input type="checkbox" checked={voice} onChange={(e) => setVoice(e.target.checked)} /> Spoken cues (keep the screen on, volume up)</label>
+          {kind === "run" && !g.started && <label className="tr-voice"><input type="checkbox" checked={gpsOn} onChange={(e) => setGpsOn(e.target.checked)} /> Record distance and route with GPS</label>}
         </div>
       )}
       {!g.started && (
@@ -332,10 +390,11 @@ export function GuidedSession({ kind, phases, today, week, plan, intro, pain, do
         <>
           <p className="tr-pain">{pain}</p>
           <Finish kind="run" minutes={Math.max(1, Math.round((g.elapsed || total) / 60))}
-            extra={<label className="tr-km">Distance, if your watch or phone measured it<input className="inp" inputMode="decimal" placeholder="km (optional)" value={km} onChange={(e) => setKm(e.target.value.replace(/[^\d.,]/g, "").replace(",", "."))} /></label>}
+            extra={<label className="tr-km">{route.km >= 0.05 ? "Distance (from GPS, correct it if your watch says otherwise)" : "Distance, if your watch or phone measured it"}<input className="inp" inputMode="decimal" placeholder="km (optional)" value={km} onChange={(e) => setKm(e.target.value.replace(/[^\d.,]/g, "").replace(",", "."))} /></label>}
             onSave={async (f) => {
               const err = await postLog({ goalKey: "run", value: km ? Number(km) : 0, day: today, clientId: `run-${today}-${g.elapsed}-${Date.now() % 100000}`,
-                meta: { minutes: Math.max(1, Math.round((g.elapsed || total) / 60)), week, plan, effort: f.effort, pain: f.pain, painWhere: f.painWhere || undefined, notes: f.notes || undefined, kmUnknown: !km || undefined } });
+                meta: { minutes: Math.max(1, Math.round((g.elapsed || total) / 60)), week, plan, effort: f.effort, pain: f.pain, painWhere: f.painWhere || undefined, notes: f.notes || undefined, kmUnknown: !km || undefined,
+                  ...(route.points() >= 2 ? { track: route.track(), gpsKm: Math.round(route.km * 100) / 100 } : {}) } });
               if (err) { save.setError(err); return false; }
               router.refresh(); return true;
             }} />

@@ -1,11 +1,13 @@
 import { addDays, todayISO } from "@/lib/dates";
-import { measuresSince } from "@/lib/health";
+import { foodBetween, measuresSince, sumDay } from "@/lib/health";
+import { checkinWeek, healthScore, weekCheckin } from "@/lib/health-week";
 import { blockWeek, recentTraining, trainingStart } from "@/lib/training";
 import { ingestCaller } from "../food/auth";
 
 /**
  * Read-only feed for Claude's coaching (same ingest key as the email digest and food estimates):
- * the last 28 days of gym and run logs with sets, effort, pain and notes, plus mobility days and the block week.
+ * the last 28 days of gym and run logs with sets, effort, pain and notes, mobility days, weights, 14 days of food totals,
+ * the Sunday check-in numbers, the health score and the last coach notes.
  */
 export async function GET(req: Request) {
   const me = await ingestCaller(req);
@@ -13,11 +15,16 @@ export async function GET(req: Request) {
   const today = todayISO(me.timezone);
   const since = addDays(today, -28);
   const t = await recentTraining(me, since);
-  const weights = (await measuresSince(me, since)).map((m) => ({ day: m.day, kg: m.weightKg, waist_cm: m.waistCm }));
+  const weights = (await measuresSince(me, since)).map((m) => ({ day: m.day, kg: m.weightKg, waist_cm: m.waistCm, hips_cm: m.hipsCm }));
+  const [cf, ct] = checkinWeek(today);
+  const food = await foodBetween(me, addDays(today, -13), today);
+  const foodDays = [...new Set(food.map((f) => f.day))].sort().map((d) => ({ day: d, ...sumDay(food.filter((f) => f.day === d)) }));
+  const [checkin, score] = await Promise.all([weekCheckin(me, cf, ct), healthScore(me, today)]);
   return Response.json({
     person: me.name, today, block_start: trainingStart(me), block_week: blockWeek(me, today),
-    gym: t.gym, runs: t.runs,
+    gym: t.gym, runs: t.runs.map((r) => ({ ...r, meta: { ...r.meta, track: undefined } })),
     mobility_days: (me.settings?.mobilityDays ?? []).filter((d) => d >= since),
-    weights,
+    weights, food_days: foodDays, checkin_week: checkin, health_score: score,
+    coach_notes: (me.settings?.coachNotes ?? []).slice(-3),
   });
 }

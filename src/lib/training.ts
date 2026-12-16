@@ -7,7 +7,7 @@ import { DEFAULT_START, WEEKS, dayPlan, type DayPlan } from "./training-plan";
 
 export type SetLog = { kg?: number | null; reps?: number | null };
 export type GymMeta = { session?: "A" | "B"; week?: number; sets?: Record<string, SetLog[]>; effort?: number; pain?: number; painWhere?: string; notes?: string; minutes?: number };
-export type RunMeta = { minutes?: number; week?: number; effort?: number; pain?: number; painWhere?: string; notes?: string; plan?: string };
+export type RunMeta = { minutes?: number; week?: number; effort?: number; pain?: number; painWhere?: string; notes?: string; plan?: string; track?: [number, number, number][]; gpsKm?: number; kmUnknown?: boolean };
 
 export const trainingStart = (me: User) => me.settings?.trainingStart ?? DEFAULT_START;
 

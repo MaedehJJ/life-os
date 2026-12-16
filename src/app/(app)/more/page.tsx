@@ -4,7 +4,7 @@ import SignOut from "@/components/SignOut";
 import ThemePicker from "./ThemePicker";
 
 const LINKS = [
-  { href: "/health", title: "Health", text: "Your 12-week training plan with guided sessions, meals with a photo (Claude estimates the calories), weight." },
+  { href: "/month", title: "Month", text: "This month's checklist, one-offs and month-end totals." },
   { href: "/inbox", title: "Inbox", text: "Today's email digest, newsletter summaries and the tasks pulled from your mail." },
   { href: "/resources", title: "Resources", text: "Three courses, books, videos or exercises for every roadmap study item and every part of Dutch." },
   { href: "/money", title: "Money", text: "Pots by month, actual vs plan, the Q1 house budget and trip costs. Shared with Ali." },

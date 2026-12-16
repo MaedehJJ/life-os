@@ -4,6 +4,7 @@ import { addDays, todayISO, weekRange } from "@/lib/dates";
 import { foodBetween, measuresSince, sumDay, targets, training, weeklyWeights } from "@/lib/health";
 import { BarChart } from "@/components/charts";
 import { BodyLog, FoodList, MealLogger, Targets } from "./HealthClient";
+import { checkinWeek, healthScore, weekCheckin } from "@/lib/health-week";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,9 @@ export default async function HealthPage() {
     measuresSince(me, addDays(weekStart, -7 * 11)),
     training(me, weekStart, addDays(weekStart, 6)),
   ]);
+  const [cf, ct] = checkinWeek(today);
+  const [ci, hs] = await Promise.all([weekCheckin(me, cf, ct), healthScore(me, today)]);
+  const note = (me.settings?.coachNotes ?? []).at(-1);
 
   const day = sumDay(todayFood);
   const left = t.kcal - day.kcal;
@@ -51,6 +55,7 @@ export default async function HealthPage() {
             <Meter label="Calories" value={day.kcal} target={t.kcal} unit="kcal" text={left >= 0 ? `${k(left)} left` : `${k(-left)} over`} />
             <Meter label="Protein" value={day.protein} target={t.protein} unit="g" text={day.protein >= t.protein ? "target reached" : `${t.protein - day.protein} g to go`} />
           </div>
+          <nav className="navrow hl-nav"><Link href="/health/train">Training</Link><Link href="/health/runs">Runs</Link><Link href="/health/body">Body &amp; photos</Link><Link href="/health/train/posture">Desk break</Link></nav>
           {day.pending > 0 && <p className="hl-pending">{day.pending} meal{day.pending === 1 ? "" : "s"} waiting for Claude&apos;s estimate (runs every 6 hours), not counted yet.</p>}
         </div>
       </section>
@@ -64,6 +69,10 @@ export default async function HealthPage() {
             <FoodList rows={todayFood} />
           </div>
           <div>
+            <Link href="/health/train" className="card tr-todaycard" style={{ marginBottom: 20 }}>
+              <div><b>Training plan</b><span>12 weeks: strength A/B, run/walk, daily mobility. Guided sessions with timers.</span></div>
+              <span className="tr-go">Open</span>
+            </Link>
             <h2 style={{ fontSize: 24, marginBottom: 12 }}>This week</h2>
             <div className="kpis light hl-kpis">
               <div className="kpi"><b>{train.gym.length}</b><span>gym session{train.gym.length === 1 ? "" : "s"} (aim 3)</span></div>
@@ -75,6 +84,35 @@ export default async function HealthPage() {
             <p className="hint" style={{ margin: "10px 0 0" }}>Gym and runs come from what you log on <Link href="/today">Today</Link>. Charts for both are on <Link href="/progress">Progress</Link>.</p>
             <h2 style={{ fontSize: 24, margin: "26px 0 12px" }}>Weigh-in</h2>
             <BodyLog weight={todayM?.weightKg ?? null} waist={todayM?.waistCm ?? null} lastWaist={lastWaist ? { cm: lastWaist.waistCm!, day: short(lastWaist.day) } : null} />
+          </div>
+        </div>
+      </section>
+
+      <section className="sec">
+        <div className="wrap cards2">
+          <div className="panel hl-checkin">
+            <p className="ctitle">{ct === today ? "Sunday check-in" : "Last week's check-in"} · {short(cf)}–{short(ct)}</p>
+            <ul>
+              <li><b>{ci.gym}/{ci.plannedGym}</b> strength sessions</li>
+              <li><b>{ci.runs}/{ci.plannedRuns}</b> runs{ci.runKm ? ` · ${ci.runKm} km` : ""}</li>
+              <li><b>{ci.mobility}/7</b> mobility days</li>
+              <li><b>{ci.avgKcal != null ? k(ci.avgKcal) : "–"}</b> kcal a day{ci.foodDays ? ` (${ci.foodDays} days logged, ${ci.onTarget} on target)` : " (nothing logged)"}</li>
+              <li><b>{ci.avgProtein ?? "–"}</b> g protein a day (aim {t.protein})</li>
+              <li><b>{ci.weight != null ? `${ci.weight} kg` : "–"}</b> average weight{ci.weightChange != null ? ` · ${ci.weightChange > 0 ? "+" : ""}${ci.weightChange} kg vs the week before` : ""}</li>
+              {ci.pains.length > 0 && <li className="hl-painli">Pain 3+ on {ci.pains.map((p) => `${wd(p.day)}${p.where ? ` (${p.where})` : ""}`).join(", ")}</li>}
+            </ul>
+            {note
+              ? <div className="hl-note"><small>Claude&apos;s note for the week of {short(note.week)}</small>{note.text.split(/\n+/).map((l, i) => <p key={i}>{l}</p>)}</div>
+              : <p className="csub" style={{ marginTop: 8 }}>Every Sunday evening Claude reads this, writes a short coaching note with next week&apos;s adjustments and sends it to Telegram. It shows up here too.</p>}
+          </div>
+          <div className="panel hl-checkin">
+            <p className="ctitle">Health score from your data: <span className="hl-score">{hs.hasData ? hs.score : "–"}</span><span className="csub" style={{ display: "inline" }}> / 10</span></p>
+            <p className="csub">The last 4 full weeks. From week 3 of your training block it updates the Health petal on the Year wheel every Sunday; your monthly re-score in Reviews still overrides it.</p>
+            <ul className="hl-parts">
+              {hs.parts.map((p) => (
+                <li key={p.key}><span>{p.label} <i>{Math.round(p.weight * 100)}%</i></span><div className="hl-track ft"><i style={{ width: `${Math.round(p.value * 100)}%`, background: "#d9583b" }} /></div><small>{p.detail}</small></li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

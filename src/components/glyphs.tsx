@@ -8,6 +8,11 @@ export const Glyph = ({ name }: { name: string }) => {
     case "month": return <svg viewBox="0 0 24 24" {...P}><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2" /></svg>;
     case "year": return <svg viewBox="0 0 24 24" {...P}><circle cx="12" cy="12" r="2.2" /><ellipse cx="12" cy="6" rx="2.6" ry="3.6" /><ellipse cx="12" cy="18" rx="2.6" ry="3.6" /><ellipse cx="6" cy="12" rx="3.6" ry="2.6" /><ellipse cx="18" cy="12" rx="3.6" ry="2.6" /></svg>;
     case "more": return <svg viewBox="0 0 24 24" {...P}><circle cx="5" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="19" cy="12" r="1.5" /></svg>;
+    case "health": return <svg viewBox="0 0 24 24" {...P}><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" /><path d="M7 11.5h2.5l1.5-3 2 5 1.5-2H17" /></svg>;
+    case "camera": return <svg viewBox="0 0 24 24" {...P}><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z" /><circle cx="12" cy="13.5" r="3.5" /></svg>;
+    case "scale": return <svg viewBox="0 0 24 24" {...P}><rect x="3" y="4" width="18" height="16" rx="4" /><path d="M9 9.5a4 4 0 016 0M12 9.5l1.2-1.6" /></svg>;
+    case "stretch": return <svg viewBox="0 0 24 24" {...P}><circle cx="12" cy="4.5" r="2" /><path d="M5 9l7 1 7-1M12 10v5l-3 6M12 15l3 6" /></svg>;
+    case "plus": return <svg viewBox="0 0 24 24" {...P}><path d="M12 5v14M5 12h14" /></svg>;
     case "gym": return <svg viewBox="0 0 24 24" {...P}><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12" /></svg>;
     case "run": return <svg viewBox="0 0 24 24" {...P}><circle cx="15" cy="4.5" r="2" /><path d="M7 21l3-6 3 2v4M13 17l-1-6 4 2 3-1M12 11l-3-1-3 3" /></svg>;
     case "roadmap": return <svg viewBox="0 0 24 24" {...P}><path d="M4 19V5a2 2 0 012-2h12v14H6a2 2 0 00-2 2zm0 0a2 2 0 002 2h12" /><path d="M9 8h5" /></svg>;

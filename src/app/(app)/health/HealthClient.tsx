@@ -77,7 +77,7 @@ export function MealLogger() {
             </button>}
         <input ref={input} type="file" accept="image/*" capture="environment" hidden onChange={(e) => pick(e.target.files?.[0])} />
       </div>
-      <input className="inp" placeholder="What is it? e.g. ghormeh sabzi, 1 cup rice, mast" value={note} onChange={(e) => setNote(e.target.value)} aria-label="Description" maxLength={400} />
+      <textarea className="inp hl-note" rows={2} placeholder="Note for Claude: what it is and how much, e.g. ghormeh sabzi, 1 cup rice, 1 tbsp oil, left half the bread" value={note} onChange={(e) => setNote(e.target.value)} aria-label="Note for Claude" maxLength={400} />
       <label className="hl-known"><input type="checkbox" checked={known} onChange={(e) => setKnown(e.target.checked)} /> I know the calories</label>
       {known && (
         <div className="hl-nums">

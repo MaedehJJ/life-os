@@ -64,6 +64,10 @@ export default async function HealthPage() {
             <FoodList rows={todayFood} />
           </div>
           <div>
+            <Link href="/health/train" className="card tr-todaycard" style={{ marginBottom: 20 }}>
+              <div><b>Training plan</b><span>12 weeks: strength A/B, run/walk, daily mobility. Guided sessions with timers.</span></div>
+              <span className="tr-go">Open</span>
+            </Link>
             <h2 style={{ fontSize: 24, marginBottom: 12 }}>This week</h2>
             <div className="kpis light hl-kpis">
               <div className="kpi"><b>{train.gym.length}</b><span>gym session{train.gym.length === 1 ? "" : "s"} (aim 3)</span></div>

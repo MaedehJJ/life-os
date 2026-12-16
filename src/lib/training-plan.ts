@@ -1,0 +1,162 @@
+/**
+ * Maede's first 12-week training block (agreed in the health coaching thread, 16 Dec 2026).
+ * Strength 3x a week at Basic-Fit (full body, A/B alternating, 50–60 min), run/walk outside 2–3x a week on the
+ * other days, a 10-minute mobility routine daily. Built around a lower back with too much inward curve
+ * (hyperlordosis) and right-side sciatica: twice as many pulls as pushes, glutes and deep core first,
+ * ribs-down bracing, no heavy spinal loading, a light Romanian deadlift only from week 3 if the leg stays quiet.
+ * Static content: edit here, no migration. Progress lives in logs (gym/run goals) and users.settings.
+ */
+
+export type Exercise = {
+  key: string;
+  name: string;
+  sets: number;
+  reps: string; // "8–10", "10 per side", "30 s per side"
+  rest: number; // seconds
+  /** Weighted exercises get a kg field per set. */
+  load: boolean;
+  cues: string[];
+  /** Swap if it hurts or the machine is taken. */
+  swap?: string;
+  /** Only from this week on. */
+  fromWeek?: number;
+};
+
+export type Step = { name: string; detail: string; seconds?: number; perSide?: boolean };
+
+export type Strength = { key: "A" | "B"; title: string; focus: string; warmup: Step[]; exercises: Exercise[]; cooldown: Step[] };
+
+const yt = (q: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q + " proper form")}`;
+export const howTo = (e: Exercise) => yt(e.name.replace(/\(.*?\)/g, "").trim());
+
+export const BRACE = "Before every rep: breathe out and pull your ribs down toward your hips, like zipping up tight jeans. That keeps your lower back from arching under load.";
+
+export const MOBILITY: Step[] = [
+  { name: "Cat-cow", detail: "8 slow reps on hands and knees. Round up fully, then let the back sag only a little.", seconds: 60 },
+  { name: "Half-kneeling hip flexor stretch", detail: "Back knee on a pad. Squeeze the glute of the back leg and tuck the tailbone under; you'll feel the front of that hip. Don't lean back.", seconds: 30, perSide: true },
+  { name: "Figure-4 stretch", detail: "On your back, ankle over the opposite knee, pull the bottom leg toward you. Stretches the piriformis, right next to the sciatic nerve.", seconds: 30, perSide: true },
+  { name: "Glute bridge", detail: "2 × 10, pause 2 s at the top. Push through the heels, ribs down, don't arch at the top.", seconds: 75 },
+  { name: "Dead bug", detail: "2 × 6 per side. Lower back pressed into the floor the whole time; only go as far as you can keep it there.", seconds: 75 },
+  { name: "Sciatic nerve glide", detail: "Sit tall. Straighten the right knee while lifting your head, bend the knee while dropping your head. 10 slow reps. Gentle: it should never cause tingling.", seconds: 45 },
+  { name: "Child's pose", detail: "Knees wide, reach forward, breathe into your lower back.", seconds: 30 },
+];
+
+const WARMUP: Step[] = [
+  { name: "Bike or cross-trainer", detail: "Easy pace, you could chat.", seconds: 300 },
+  { name: "Cat-cow", detail: "8 slow reps.", seconds: 60 },
+  { name: "Half-kneeling hip flexor stretch", detail: "Glute squeezed, tailbone tucked.", seconds: 30, perSide: true },
+  { name: "Glute bridge", detail: "1 × 12, pause at the top.", seconds: 45 },
+];
+
+const COOLDOWN: Step[] = [
+  { name: "Figure-4 stretch", detail: "Lying on your back.", seconds: 30, perSide: true },
+  { name: "Doorway chest stretch", detail: "Forearm on the door frame at shoulder height, step through gently. Opens desk shoulders.", seconds: 30, perSide: true },
+  { name: "Child's pose", detail: "Breathe into your lower back.", seconds: 30 },
+];
+
+export const STRENGTH: Record<"A" | "B", Strength> = {
+  A: {
+    key: "A", title: "Strength A", focus: "Squat, pull down, glutes", warmup: WARMUP, cooldown: COOLDOWN,
+    exercises: [
+      { key: "goblet", name: "Goblet squat to a bench", sets: 3, reps: "8–10", rest: 90, load: true,
+        cues: ["Hold one dumbbell at your chest, feet shoulder-width", "Sit back and down until you touch the bench, then stand", "Knees follow the toes; ribs down, no arch at the top"],
+        swap: "Leg press" },
+      { key: "pulldown", name: "Lat pulldown", sets: 3, reps: "10", rest: 75, load: true,
+        cues: ["Grip a bit wider than shoulders, lean back slightly", "Pull the bar to your upper chest, elbows down to your pockets", "Don't arch your lower back to move the weight"] },
+      { key: "hipthrust", name: "Hip thrust (bench + dumbbell or machine)", sets: 3, reps: "10", rest: 90, load: true,
+        cues: ["Upper back on the bench, weight on your hips", "Chin tucked, push through the heels until your body is flat", "Squeeze the glutes at the top; the lower back doesn't arch"],
+        swap: "Glute bridge on the floor" },
+      { key: "cablerow", name: "Seated cable row", sets: 3, reps: "10", rest: 75, load: true,
+        cues: ["Sit tall, slight bend in the knees", "Pull to your lower ribs, shoulder blades back and down", "Pause 1 s, control the way back"] },
+      { key: "inclinepress", name: "Incline dumbbell press", sets: 3, reps: "10", rest: 75, load: true,
+        cues: ["Bench on a low incline", "Elbows about 45° from your body, not flared", "Feet flat, back stays on the bench"] },
+      { key: "facepull", name: "Cable face pull", sets: 3, reps: "12–15", rest: 60, load: true,
+        cues: ["Rope at face height", "Pull toward your eyes, hands apart, elbows high", "Finish like a double biceps pose: this is the desk-shoulder fix"] },
+      { key: "deadbug", name: "Dead bug", sets: 3, reps: "6 per side", rest: 45, load: false,
+        cues: ["Lower back pressed into the floor all the time", "Slowly extend opposite arm and leg, breathe out", "Smaller range if your back lifts"] },
+    ],
+  },
+  B: {
+    key: "B", title: "Strength B", focus: "Legs, rows, core control", warmup: WARMUP, cooldown: COOLDOWN,
+    exercises: [
+      { key: "legpress", name: "Leg press", sets: 3, reps: "10", rest: 90, load: true,
+        cues: ["Feet hip-width, middle of the platform", "Lower until your hips are about to lift off the seat, not further", "Lower back stays on the pad the whole time"] },
+      { key: "rdl", name: "Romanian deadlift (light dumbbells)", sets: 3, reps: "10", rest: 90, load: true, fromWeek: 3,
+        cues: ["Soft knees, push your hips back like closing a car door with your bum", "Dumbbells slide down the thighs, back flat; stop at mid-shin or when the hamstrings stop you", "Skip it and tell me if your right leg tingles"] },
+      { key: "dbrow", name: "One-arm dumbbell row", sets: 3, reps: "10 per side", rest: 60, load: true,
+        cues: ["Hand and knee on a bench, back flat", "Pull the dumbbell to your hip, not your chest", "No twisting"] },
+      { key: "splitsquat", name: "Split squat (hold something for balance)", sets: 3, reps: "8 per side", rest: 75, load: true,
+        cues: ["Long stance, back heel up", "Drop the back knee straight down", "Tall upper body, ribs down"], swap: "Step-ups onto a low box" },
+      { key: "pushup", name: "Incline push-up (hands on a bench or bar)", sets: 3, reps: "8–12", rest: 60, load: false,
+        cues: ["Body in one straight line, glutes squeezed", "Chest to the bench, elbows about 45°", "Lower the incline as it gets easy"] },
+      { key: "reversefly", name: "Reverse fly (machine or cables)", sets: 3, reps: "12–15", rest: 60, load: true,
+        cues: ["Light weight, slow", "Arms wide, squeeze the shoulder blades together", "Shoulders stay down, away from the ears"] },
+      { key: "pallof", name: "Pallof press", sets: 3, reps: "10 per side", rest: 45, load: true,
+        cues: ["Cable at chest height, stand side-on", "Press the handle straight out and hold 2 s without rotating", "Core does the work; ribs down"] },
+      { key: "sideplank", name: "Side plank (knees down to start)", sets: 2, reps: "20–30 s per side", rest: 45, load: false,
+        cues: ["Elbow under the shoulder", "Hips high, body in a line", "Go to straight legs when 30 s is easy"] },
+    ],
+  },
+};
+
+/** Run/walk progression, outside. Same session Tue/Thu/Sat each week; Saturday is optional in weeks 1–3. */
+export type RunPlan = { run: number; walk: number; reps: number; note: string };
+export const RUNS: RunPlan[] = [
+  { run: 60, walk: 90, reps: 6, note: "Very easy jog. You should be able to talk in full sentences." },
+  { run: 90, walk: 90, reps: 6, note: "Same easy pace, a little longer." },
+  { run: 120, walk: 90, reps: 5, note: "Two minutes at a time. Still slow." },
+  { run: 180, walk: 90, reps: 4, note: "Three minutes. If the last one is a fight, repeat last week." },
+  { run: 240, walk: 90, reps: 4, note: "Four minutes. Slow down rather than stop." },
+  { run: 360, walk: 120, reps: 3, note: "Six minutes. Easy: Whoop heart rate mostly in zone 2–3." },
+  { run: 480, walk: 120, reps: 3, note: "Eight minutes." },
+  { run: 720, walk: 120, reps: 2, note: "Twelve minutes, twice." },
+  { run: 900, walk: 90, reps: 2, note: "Fifteen minutes, twice." },
+  { run: 1200, walk: 0, reps: 1, note: "Twenty minutes without walking. Your first continuous run." },
+  { run: 1500, walk: 0, reps: 1, note: "Twenty-five minutes." },
+  { run: 1800, walk: 0, reps: 1, note: "Thirty minutes. Around 4–5 km at an easy pace: 5 km is close." },
+];
+export const RUN_WARM = 300, RUN_COOL = 300;
+
+export const WEEKS = 12;
+export const DEFAULT_START = "2026-12-21";
+
+export type DayPlan = { kind: "A" | "B" | "run" | "rest"; optional?: boolean };
+
+/** Mon/Wed/Fri strength (A-B-A, then B-A-B), Tue/Thu/Sat run, Sunday rest + walk. weekday: 1 = Mon … 7 = Sun. */
+export function dayPlan(week: number, weekday: number): DayPlan {
+  const odd = week % 2 === 1;
+  switch (weekday) {
+    case 1: return { kind: odd ? "A" : "B" };
+    case 3: return { kind: odd ? "B" : "A" };
+    case 5: return { kind: odd ? "A" : "B" };
+    case 2: case 4: return { kind: "run" };
+    case 6: return { kind: "run", optional: week <= 3 };
+    default: return { kind: "rest" };
+  }
+}
+
+export const runFor = (week: number) => RUNS[Math.min(WEEKS, Math.max(1, week)) - 1];
+export const runMinutes = (r: RunPlan) => Math.round((RUN_WARM + RUN_COOL + r.reps * r.run + Math.max(0, r.reps - 1) * r.walk) / 60);
+export const exercisesFor = (s: Strength, week: number) => s.exercises.filter((e) => !e.fromWeek || week >= e.fromWeek);
+
+export const PHASES = [
+  { from: 1, to: 4, name: "Foundation", text: "Learn the movements and find your weights. Finish every set feeling you could do 3 more reps." },
+  { from: 5, to: 8, name: "Build", text: "Add weight when all sets hit the top of the range with 2 reps to spare: the smallest step up (1–2 kg dumbbells, one plate on machines)." },
+  { from: 9, to: 12, name: "Strength and stamina", text: "Keep adding weight slowly; runs become continuous. Week 12 ends with a re-test of the three lifts and a 30-minute run." },
+];
+export const phaseOf = (week: number) => PHASES.find((p) => week >= p.from && week <= p.to) ?? PHASES[0];
+
+/** Pain rules, shown on every session. */
+export const PAIN_RULES = "Muscle soreness the next day is normal. Sharp pain, pain that makes you limp, or more numbness or tingling in your leg means stop the exercise and tell Claude.";
+
+export const mmss = (s: number) => (s % 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : `${s / 60}`);
+
+export function sessionLabel(p: DayPlan, week: number) {
+  if (p.kind === "A" || p.kind === "B") return { title: STRENGTH[p.kind].title, sub: `${STRENGTH[p.kind].focus} · ~55 min`, href: `/health/train/${p.kind.toLowerCase()}` };
+  if (p.kind === "run") {
+    const r = runFor(week);
+    return { title: `Run${p.optional ? " (optional)" : ""}`, sub: `${r.walk ? `${r.reps} × ${mmss(r.run)} min jog / ${mmss(r.walk)} walk` : `${r.run / 60} min easy`} · ${runMinutes(r)} min`, href: "/health/train/run" };
+  }
+  return { title: "Rest", sub: "A walk and the 10-minute mobility routine", href: "/health/train/mobility" };
+}
+

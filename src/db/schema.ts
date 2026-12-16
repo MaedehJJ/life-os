@@ -354,3 +354,45 @@ export const progressPhotos = pgTable("progress_photo", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("progress_photo_user_day").on(t.userId, t.day)]);
 export type ProgressPhoto = typeof progressPhotos.$inferSelect;
+/* ---- Hobby lab: hobbies to experiment with, and the sessions spent on them ---- */
+
+export type HobbyStatus = "someday" | "trying" | "hooked" | "paused" | "dropped";
+
+/**
+ * A hobby is an experiment: it starts on the Someday shelf, moves to Trying, and after `tries`
+ * sessions gets a verdict (hooked, paused or dropped). `lesson` = what she learned, kept when dropped.
+ */
+export const hobbies = pgTable("hobby", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  emoji: text("emoji").notNull().default("✨"),
+  colour: text("colour").notNull().default("#e3a72f"),
+  /** move | make | taste | explore | express | reflect (src/lib/hobby-ideas.ts); null for her own. */
+  cluster: text("cluster"),
+  status: text("status").$type<HobbyStatus>().notNull().default("someday"),
+  why: text("why"),
+  firstStep: text("first_step"),
+  needs: text("needs"),
+  tries: integer("tries").notNull().default(3),
+  lesson: text("lesson"),
+  sort: integer("sort").notNull().default(0),
+  statusAt: timestamp("status_at", { withTimezone: true }).notNull().defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("hobby_user").on(t.userId), uniqueIndex("hobby_user_name").on(t.userId, t.name)]);
+
+/** One go at a hobby: minutes spent and how much fun it was (joy 1–5). */
+export const hobbySessions = pgTable("hobby_session", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  hobbyId: integer("hobby_id").notNull().references(() => hobbies.id, { onDelete: "cascade" }),
+  day: date("day").notNull(),
+  minutes: integer("minutes").notNull(),
+  joy: integer("joy").notNull(),
+  note: text("note"),
+  clientId: text("client_id").unique(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("hobby_session_user_day").on(t.userId, t.day)]);
+
+export type Hobby = typeof hobbies.$inferSelect;
+export type HobbySession = typeof hobbySessions.$inferSelect;

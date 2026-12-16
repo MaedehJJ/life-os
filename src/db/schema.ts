@@ -22,7 +22,7 @@ export const users = pgTable("app_user", {
   timezone: text("timezone").notNull().default("Europe/Amsterdam"),
   /** Vision letter paragraphs + year stats for the Year view. Null = not written yet. */
   /** Per-person settings, e.g. roadmap tier order (open decision: evaluation before Azure). */
-  settings: jsonb("settings").$type<{ roadmapTierOrder?: number[]; roadmapInterleave?: boolean; roadmapSequence?: string[]; sprintHoursPerWeek?: number; pythonSpread?: boolean; telegramChatId?: number; calendarIcsUrl?: string; moneyLearned?: string[]; dutchDone?: string[]; mcpRev?: number }>().notNull().default({}),
+  settings: jsonb("settings").$type<{ roadmapTierOrder?: number[]; roadmapInterleave?: boolean; roadmapSequence?: string[]; sprintHoursPerWeek?: number; pythonSpread?: boolean; telegramChatId?: number; calendarIcsUrl?: string; moneyLearned?: string[]; dutchDone?: string[]; mcpRev?: number; kcalTarget?: number; proteinTarget?: number }>().notNull().default({}),
   vision: jsonb("vision").$type<{ title: string; letter: string[]; sign: string; stats: [string, string][]; note?: string } | null>(),
 });
 
@@ -300,3 +300,45 @@ export const tasks = pgTable("task", {
   sourceRef: text("source_ref").unique(), // e.g. Gmail thread id, for idempotent ingest
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/* ---- Health: food log (photo → calorie estimate by a Claude scheduled task) and body measurements ---- */
+
+export type FoodItem = { name: string; grams?: number; kcal: number; protein?: number };
+
+/**
+ * One meal or snack. status: pending (waiting for the Claude task), estimated (filled by the task),
+ * manual (numbers typed or corrected by the person). photo = resized JPEG data URL, dropped once estimated;
+ * thumb stays for the list.
+ */
+export const foodEntries = pgTable("food_entry", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  day: date("day").notNull(),
+  meal: text("meal").$type<"breakfast" | "lunch" | "dinner" | "snack">().notNull(),
+  note: text("note"),
+  photo: text("photo"),
+  thumb: text("thumb"),
+  status: text("status").$type<"pending" | "estimated" | "manual">().notNull().default("pending"),
+  kcal: integer("kcal"),
+  proteinG: real("protein_g"),
+  carbsG: real("carbs_g"),
+  fatG: real("fat_g"),
+  items: jsonb("items").$type<FoodItem[]>(),
+  confidence: text("confidence").$type<"low" | "medium" | "high">(),
+  aiNote: text("ai_note"),
+  estimatedAt: timestamp("estimated_at", { withTimezone: true }),
+  clientId: text("client_id").unique(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("food_user_day").on(t.userId, t.day), index("food_status").on(t.status)]);
+
+/** Morning weight and weekly waist, one row per person per day. */
+export const bodyMeasures = pgTable("body_measure", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  day: date("day").notNull(),
+  weightKg: real("weight_kg"),
+  waistCm: real("waist_cm"),
+}, (t) => [uniqueIndex("body_measure_user_day").on(t.userId, t.day)]);
+
+export type FoodEntry = typeof foodEntries.$inferSelect;
+export type BodyMeasure = typeof bodyMeasures.$inferSelect;

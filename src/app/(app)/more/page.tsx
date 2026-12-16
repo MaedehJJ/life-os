@@ -5,6 +5,7 @@ import ThemePicker from "./ThemePicker";
 
 const LINKS = [
   { href: "/health", title: "Health", text: "Log meals with a photo (Claude estimates the calories), calories and protein against your targets, weight and this week's training." },
+  { href: "/hobbies", title: "Hobby lab", text: "Your 187-idea spark list, the hobbies you're trying, one-tap session logging and a wheel that picks one for you." },
   { href: "/inbox", title: "Inbox", text: "Today's email digest, newsletter summaries and the tasks pulled from your mail." },
   { href: "/resources", title: "Resources", text: "Three courses, books, videos or exercises for every roadmap study item and every part of Dutch." },
   { href: "/money", title: "Money", text: "Pots by month, actual vs plan, the Q1 house budget and trip costs. Shared with Ali." },

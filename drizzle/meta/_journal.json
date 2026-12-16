@@ -29,6 +29,13 @@
       "when": 1797421444314,
       "tag": "0003_health",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797430531133,
+      "tag": "0004_hobbies",
+      "breakpoints": true
     }
   ]
 }

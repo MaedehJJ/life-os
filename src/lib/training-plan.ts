@@ -132,7 +132,7 @@ export const WATCH: Record<string, string[]> = {
   carry: ["Leaning to one side or back: stand tall like a string pulls your head up", "Shoulders rounding forward: shoulders back and down", "Grip slipping: put the weights down safely, rest, then go again"],
 };
 
-/** Run/walk progression, outside, one run a week (Saturday morning). Slower than a 3-runs-a-week couch-to-5k on purpose. */
+/** Run/walk progression, outside, one run a week (Friday after work). Slower than a 3-runs-a-week couch-to-5k on purpose. */
 export type RunPlan = { run: number; walk: number; reps: number; note: string };
 export const RUNS: RunPlan[] = [
   { run: 60, walk: 90, reps: 6, note: "Very easy jog. You should be able to talk in full sentences." },
@@ -155,12 +155,12 @@ export const DEFAULT_START = "2026-12-21";
 
 export type DayPlan = { kind: "A" | "B" | "run" | "rest"; optional?: boolean };
 
-/** 2 strength + 1 run a week (her choice, 17 Dec): Mon Strength A, Wed Strength B, Sat run; other days rest + mobility. weekday: 1 = Mon … 7 = Sun. */
+/** 2 strength + 1 run a week (her choice, 17 Dec): Mon Strength A, Wed Strength B, Fri run (17:15, after work); other days rest + mobility. weekday: 1 = Mon … 7 = Sun. */
 export function dayPlan(_week: number, weekday: number): DayPlan {
   switch (weekday) {
     case 1: return { kind: "A" };
     case 3: return { kind: "B" };
-    case 6: return { kind: "run" };
+    case 5: return { kind: "run" };
     default: return { kind: "rest" };
   }
 }

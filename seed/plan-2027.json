@@ -29,7 +29,7 @@
     {
       "id": "creativity",
       "targets": [
-        "6 videos online, Entry 01 by 31 March; more only if time allows",
+        "6 videos online, Postcard 01 by 31 March; more only if time allows",
         "A Sunday creative block most weeks"
       ],
       "name": "Creativity",
@@ -38,7 +38,7 @@
       "role": "Push",
       "col": "#e3a72f",
       "looks": "The channel is live, and I still love making videos.",
-      "goal": "A video about every two months: 6 in the year, starting with Entry 01 by the end of March.",
+      "goal": "A video about every two months: 6 in the year, starting with Postcard 01 by the end of March.",
       "habits": [
         "A Sunday creative block of 2 hours for filming and editing",
         "DIY puzzles with Ali, just for play",
@@ -273,12 +273,12 @@
     {
       "q": 1,
       "a": "creativity",
-      "t": "Videography course on Saturday mornings"
+      "t": "Videography course in the Sunday creative block"
     },
     {
       "q": 1,
       "a": "creativity",
-      "t": "Entry 01, the Netherlands, live by the end of March"
+      "t": "Postcard 01, the Netherlands, live by the end of March"
     },
     {
       "q": 1,
@@ -506,7 +506,7 @@
       "x": [
         "Ali starts work",
         "Belgium weekend",
-        "Film Entry 01",
+        "Film Postcard 01",
         "Set up payday standing orders to the savings pots"
       ]
     },
@@ -522,7 +522,7 @@
       "jp": 0,
       "how": "€3,500 to the buffer, €800 to travel, €500 house budget (the last month of it)",
       "x": [
-        "Entry 01 goes live",
+        "Postcard 01 goes live",
         "House finished",
         "31 March checkpoint: Ali's contract signed?"
       ]

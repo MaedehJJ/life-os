@@ -44,6 +44,10 @@ const RENAMED: Record<string, string> = {
   "Pick one beginner course and start the four evening sessions": "Pick one beginner course and start the two weekly Dutch slots",
   "About 60 Dutch study hours: order at the bakery and the market in Dutch": "About 40 Dutch study hours: order at the bakery and the market in Dutch",
   "A1 reached: about 100 study hours, test with a free A1 practice exam": "About 70 Dutch study hours: halfway through the A1 stages",
+  "Videography course on Saturday mornings": "Videography course in the Sunday creative block",
+  "Entry 01, the Netherlands, live by the end of March": "Postcard 01, the Netherlands, live by the end of March",
+  "Film Entry 01": "Film Postcard 01",
+  "Entry 01 goes live": "Postcard 01 goes live",
   "About 130 study hours: a short conversation at work in Dutch": "A1 reached: about 100 study hours, test with a free A1 practice exam",
 };
 

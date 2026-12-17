@@ -19,7 +19,7 @@ Roots and rhythm: push three areas (Health, Creativity, Growth), keep the rest s
 | Area | Now → target | Role | Core |
 | --- | --- | --- | --- |
 | Health | 3 → 7 | Push | Strength 2×/week (~1 h, Mon at home + Wed after the office), two 30-min runs a week (Tue + Fri 8:00, mornings only); run 5 km non-stop by end of June; 5 km under 30 min by December is a bonus; +15–20% on 3 lifts vs January baseline |
-| Creativity | 3 → 6 | Push | 6 YouTube videos (more only if time allows), Entry 01 by 31 March, then about every two months; Sunday 2 h creative block; DIY puzzles with Ali |
+| Creativity | 3 → 6 | Push | 6 YouTube videos (more only if time allows), Postcard 01 by 31 March, then about every two months; Sunday 2 h creative block; DIY puzzles with Ali |
 | Growth | 3 → 6 | Push | AI Engineering Roadmap before work: 1.5 h on Mon and Thu, 1 h on Tue, Wed and Fri (~6 h/week incl. the 1 h weekly radar); Azure and evaluation first (see `docs/roadmap.md`); ~200 sprint hours in 2027 = 8 sprints. Curiosity box is no longer a goal (free evenings only). Money learning via books + NotebookLM podcasts |
 | Career | 8 → 8 | Push (community) | Permanent contract; internal demo by Q3; meetup talk by Q4; 1 meetup + 1 LinkedIn post a month (roadmap articles can double as posts) |
 | Finances | 6 → 8 | Steady | 6-month buffer (€23k) by July, then invest; travel fund; Japan fund from Q4 |

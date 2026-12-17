@@ -64,7 +64,6 @@
     ],
     "sat": [
       {"s": 9, "e": 10, "l": "Breakfast (often out for the day)", "c": "rest"},
-      {"s": 11, "e": 13, "l": "Videography course (Q1)", "c": "creative"},
       {"s": 13, "e": 14, "l": "Lunch", "c": "rest"},
       {"s": 14, "e": 17.5, "l": "Out, friends, trips", "c": "together"},
       {"s": 18.5, "e": 22.25, "l": "Open evening", "c": "rest"},
@@ -72,7 +71,7 @@
     ],
     "sun": [
       {"s": 9, "e": 11, "l": "Slow reading", "c": "rest"},
-      {"s": 11, "e": 13, "l": "Creative block (film, edit)", "c": "creative"},
+      {"s": 11, "e": 13, "l": "Creative block: YouTube (Q1: videography course)", "c": "creative"},
       {"s": 13, "e": 14, "l": "Lunch", "c": "rest"},
       {"s": 14, "e": 17, "l": "Walk + shop", "c": "rest"},
       {"s": 17, "e": 18.5, "l": "Cook for the week", "c": "rest"},

@@ -55,7 +55,7 @@ export default function YouTubeClient(p: Props) {
           <p>
             A lifestyle channel: travels, daily life, what you&apos;re reading, life updates, slow living and wandering around cities.{" "}
             {p.planByNow === 0
-              ? "Your plan has Entry 01 online by 31 March, then about one a month."
+              ? "Your plan has Postcard 01 online by 31 March, then about every two months."
               : ahead >= 0
                 ? `Your plan has ${p.planByNow} online by the end of this month: ${ahead > 0 ? `${ahead} ahead.` : "on track."}`
                 : `Your plan has ${p.planByNow} online by the end of this month: ${-ahead} behind.`}
@@ -187,8 +187,8 @@ function Roadmap({ stages }: { stages: YtStageView[] }) {
         <div className="wrap panel">
           <h3 style={{ marginBottom: 6 }}>How this works</h3>
           <p className="small muted" style={{ margin: 0 }}>
-            Eight stages, from setting up the channel to the 12th video. Each ends with one thing to ship. The month on each stage is
-            when your plan has it done (Entry 01 by 31 March, 5 videos by June, 12 by December); a stage past its month shows as
+            Eight stages, from setting up the channel to the 6th video. Each ends with one thing to ship. The month on each stage is
+            when your plan has it done (Postcard 01 by 31 March, 2 by June, 6 by December); a stage past its month shows as
             running late. Moving a video to Published in the pipeline logs it on the Month checklist and your Creativity goal.
           </p>
         </div>

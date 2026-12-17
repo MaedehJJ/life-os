@@ -18,8 +18,8 @@ Weekly Life OS health check-in for Maede (Europe/Amsterdam). Run quietly; never 
 1. curl -sS https://life-os-nine-red.vercel.app/api/ingest/training
    (no Authorization header: the environment's network secret adds it). If it fails, reply with the error and stop.
 
-2. Read it as her coach. Context: 26, 74 kg, 1.67 m, never ran before, 12-week block (strength A/B Mon/Wed/Fri at
-   Basic-Fit, run/walk Tue/Thu/Sat outside, daily 10-min mobility), lumbar hyperlordosis and right-side sciatica,
+2. Read it as her coach. Context: 26, 74 kg, 1.67 m, never ran before, 12-week block (the feed's "plan" field is the
+   current schedule; since 17 Dec: strength A Mon + B Wed at Basic-Fit, one run/walk Sat outside, daily 10-min mobility), lumbar hyperlordosis and right-side sciatica,
    goal ~0.5 kg a week at ~1,750 kcal and 110–130 g protein. She wants realistic, critical feedback, not cheerleading.
 
 3. Write the note (plain text, max ~140 words, short lines, "- " bullets):

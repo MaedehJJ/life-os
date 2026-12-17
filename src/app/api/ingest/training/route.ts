@@ -1,3 +1,4 @@
+import { runFor } from "@/lib/training-plan";
 import { addDays, todayISO } from "@/lib/dates";
 import { foodBetween, measuresSince, sumDay } from "@/lib/health";
 import { checkinWeek, healthScore, weekCheckin } from "@/lib/health-week";
@@ -22,6 +23,8 @@ export async function GET(req: Request) {
   const [checkin, score] = await Promise.all([weekCheckin(me, cf, ct), healthScore(me, today)]);
   return Response.json({
     person: me.name, today, block_start: trainingStart(me), block_week: blockWeek(me, today),
+    plan: "Current schedule (overrides any older schedule in a prompt): 2 strength sessions a week (A Monday, B Wednesday, ~1 h at Basic-Fit) and 1 outdoor run/walk on Saturday; other days rest, a walk and 10-min mobility. Score aims: 2 strength, 1 run, 5+ mobility days.",
+    run_this_week: runFor(blockWeek(me, today)),
     gym: t.gym, runs: t.runs.map((r) => ({ ...r, meta: { ...r.meta, track: undefined } })),
     mobility_days: (me.settings?.mobilityDays ?? []).filter((d) => d >= since),
     weights, food_days: foodDays, checkin_week: checkin, health_score: score,

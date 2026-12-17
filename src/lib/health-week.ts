@@ -51,7 +51,7 @@ export type Checkin = Awaited<ReturnType<typeof weekCheckin>>;
 
 /**
  * Health score for the wheel (1–10) from the last 4 weeks of data, transparent on /health:
- * strength 30% (avg sessions vs 3/week), runs 25% (vs the plan's runs), mobility 15% (days, 5+/week = full),
+ * strength 30% (avg sessions vs 2/week), runs 25% (vs 1/week), mobility 15% (days, 5+/week = full),
  * food 20% (days within 85–110% of the calorie target, 5+/week = full), weight 10% (weekly-average trend:
  * losing 0.2–0.8 kg/week = full, flat = half, gaining = low). A part with no data at all counts as 0, except weight.
  */
@@ -69,8 +69,8 @@ export async function healthScore(me: User, today: string) {
   const slope = ws.length >= 2 ? (ws.at(-1)!.avg - ws[0].avg) / Math.max(1, (Date.parse(ws.at(-1)!.week) - Date.parse(ws[0].week)) / (7 * 864e5)) : null;
   const wScore = slope == null ? null : slope <= -0.2 && slope >= -0.8 ? 1 : slope < -0.8 ? 0.7 : slope <= 0.1 ? 0.5 : 0.2;
   const parts = [
-    { key: "strength", label: "Strength sessions", weight: 0.3, value: Math.min(1, gym / 3), detail: `${gym.toFixed(1)} a week (aim 3)` },
-    { key: "runs", label: "Runs", weight: 0.25, value: Math.min(1, runs / 3), detail: `${runs.toFixed(1)} a week (aim 2–3)` },
+    { key: "strength", label: "Strength sessions", weight: 0.3, value: Math.min(1, gym / 2), detail: `${gym.toFixed(1)} a week (aim 2)` },
+    { key: "runs", label: "Runs", weight: 0.25, value: Math.min(1, runs / 1), detail: `${runs.toFixed(1)} a week (aim 1)` },
     { key: "mobility", label: "Mobility", weight: 0.15, value: Math.min(1, mob / 5), detail: `${mob.toFixed(1)} days a week (aim 5+)` },
     { key: "food", label: "Calories on target", weight: 0.2, value: Math.min(1, onT / 5), detail: `${onT.toFixed(1)} days a week (aim 5+)` },
     ...(wScore != null ? [{ key: "weight", label: "Weight trend", weight: 0.1, value: wScore, detail: `${slope! > 0 ? "+" : ""}${slope!.toFixed(2)} kg a week` }] : []),

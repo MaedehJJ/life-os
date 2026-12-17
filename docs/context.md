@@ -18,9 +18,9 @@ Roots and rhythm: push three areas (Health, Creativity, Growth), keep the rest s
 
 | Area | Now → target | Role | Core |
 | --- | --- | --- | --- |
-| Health | 3 → 7 | Push | Strength 2×/week (~1 h, Mon at home + Wed after the office), 1 run a week (Friday 17:15); run 5 km non-stop by end of June; 5 km under 30 min by December is a stretch on one run a week; +15–20% on 3 lifts vs January baseline |
+| Health | 3 → 7 | Push | Strength 2×/week (~1 h, Mon at home + Wed after the office), two 30-min runs a week (Tue + Fri 8:00, mornings only); run 5 km non-stop by end of June; 5 km under 30 min by December is a bonus; +15–20% on 3 lifts vs January baseline |
 | Creativity | 3 → 6 | Push | 6 YouTube videos (more only if time allows), Entry 01 by 31 March, then about every two months; Sunday 2 h creative block; DIY puzzles with Ali |
-| Growth | 3 → 6 | Push | AI Engineering Roadmap before work: 1.5 h on home-office mornings, 1 h on office mornings (~6.5 h/week incl. the 1 h weekly radar); Azure and evaluation first (see `docs/roadmap.md`); ~220 sprint hours in 2027 = 9 sprints. Curiosity box is no longer a goal (free evenings only). Money learning via books + NotebookLM podcasts |
+| Growth | 3 → 6 | Push | AI Engineering Roadmap before work: 1.5 h on Mon and Thu, 1 h on Tue, Wed and Fri (~6 h/week incl. the 1 h weekly radar); Azure and evaluation first (see `docs/roadmap.md`); ~200 sprint hours in 2027 = 8 sprints. Curiosity box is no longer a goal (free evenings only). Money learning via books + NotebookLM podcasts |
 | Career | 8 → 8 | Push (community) | Permanent contract; internal demo by Q3; meetup talk by Q4; 1 meetup + 1 LinkedIn post a month (roadmap articles can double as posts) |
 | Finances | 6 → 8 | Steady | 6-month buffer (€23k) by July, then invest; travel fund; Japan fund from Q4 |
 | Relationship | 9 | Steady | Friday date night; last date night of the month includes the budget check-in |
@@ -56,7 +56,7 @@ Edinburgh moved to 2028. Japan: 14 days in spring 2028 (Tokyo, Kyoto, Osaka, Nar
 
 ## Rhythm
 
-- Weekly (Sunday 20:00, 20 min): 2 strength sessions + 1 run, roadmap hours, creative block; draft the month's LinkedIn post; set next week's three non-negotiables.
+- Weekly (Sunday 20:00, 20 min): 2 strength sessions + 2 runs, roadmap hours, creative block; draft the month's LinkedIn post; set next week's three non-negotiables.
 - Monthly (first Sunday): re-score the wheel 1–10. Budget check-in on the last date night.
 - Quarterly (half day end of Mar/Jun/Sep/Dec): look back at what held and what slipped (Maede dropped the "2026 lesson" on 11 Dec 2026), pick one small joy for the coming season, adjust the plan.
 

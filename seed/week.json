@@ -22,8 +22,9 @@
       {"s": 22.25, "e": 22.5, "l": "Duolingo", "c": "dutch"}
     ],
     "tue": [
-      {"s": 7.25, "e": 7.75, "l": "Breakfast", "c": "rest"},
-      {"s": 7.75, "e": 8.75, "l": "AI Engineering Roadmap", "c": "growth"},
+      {"s": 7, "e": 8, "l": "AI Engineering Roadmap", "c": "growth"},
+      {"s": 8, "e": 8.5, "l": "Run (30 min, park)", "c": "health"},
+      {"s": 8.5, "e": 9, "l": "Shower, breakfast, walk to the office", "c": "rest"},
       {"s": 9, "e": 17, "l": "Office day (walk there and back)", "c": "work"},
       {"s": 17.5, "e": 19, "l": "Cook, dinner", "c": "rest"},
       {"s": 19, "e": 20, "l": "Dutch (course)", "c": "dutch"},
@@ -51,13 +52,13 @@
       {"s": 22.25, "e": 22.5, "l": "Duolingo", "c": "dutch"}
     ],
     "fri": [
-      {"s": 7, "e": 7.5, "l": "Breakfast", "c": "rest"},
-      {"s": 7.5, "e": 9, "l": "AI Engineering Roadmap", "c": "growth"},
+      {"s": 7, "e": 8, "l": "AI Engineering Roadmap", "c": "growth"},
+      {"s": 8, "e": 8.5, "l": "Run (30 min, park)", "c": "health"},
+      {"s": 8.5, "e": 9, "l": "Shower, breakfast", "c": "rest"},
       {"s": 9, "e": 12.5, "l": "Deep work (home office)", "c": "work"},
       {"s": 12.5, "e": 13, "l": "Lunch", "c": "rest"},
       {"s": 13, "e": 17, "l": "Work", "c": "work"},
-      {"s": 17.25, "e": 18, "l": "Run (park)", "c": "health"},
-      {"s": 18, "e": 19.5, "l": "Shower, wind down", "c": "rest"},
+      {"s": 17, "e": 19.5, "l": "Free: wind down", "c": "rest"},
       {"s": 19.5, "e": 22.25, "l": "Date night (last Friday: + budget check-in)", "c": "together"},
       {"s": 22.25, "e": 22.5, "l": "Duolingo", "c": "dutch"}
     ],
@@ -83,8 +84,8 @@
   },
   "rules": [
     "Focus for 2027: growth at work (roadmap), community (one meetup and one LinkedIn post a month), health and YouTube. Everything else stays small.",
-    "Strength: 2 sessions a week, about an hour each (Mon at home, Wed after the office). One run a week, Friday 17:15 only (Saturdays are usually out).",
-    "Roadmap: 1.5 h on home-office mornings (Mon, Thu, Fri), 1 h on office mornings (Tue, Wed), Azure and evaluation first; a missed morning is simply missed (no evening make-up).",
+    "Strength: 2 sessions a week, about an hour each (Mon at home, Wed after the office). Two 30-minute runs, Tue and Fri at 8:00, mornings only (non-adjacent, away from strength days).",
+    "Roadmap: 7:30–9:00 on Mon and Thu, 7:00–8:00 on run mornings (Tue, Fri), 7:45–8:45 on Wed (office); ~6 h a week incl. the 1 h radar, Azure and evaluation first. A missed morning is simply missed (no evening make-up).",
     "Dutch: two 1-hour slots (Tue 19:00 course, Thu 19:00 out loud) + Duolingo at bedtime. A missed slot is simply missed.",
     "Free evenings are free: a hobby, the curiosity box, an extra run, a call home or rest. None of it is a goal."
   ]

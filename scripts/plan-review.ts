@@ -3,7 +3,7 @@
  *   npm run db:plan-review
  *
  * 2027 now focuses on growth at work, community, health and YouTube; the rest stays small.
- * - Goals (by key, edits only): gym → 2 strength sessions/week, run → 1/week, roadmap → 300–390 min/week,
+ * - Goals (by key, edits only): gym → 2 strength sessions/week, run → 2/week, roadmap → 300–360 min/week,
  *   video → 6/year, dutch → 120 min/week, dutchA1 due 31 Dec. The curiosity goal is deleted only if it
  *   has no logs (otherwise it's left alone and reported).
  * - Areas health, creativity, growth, career, dutch: goal/targets/habits text from seed/plan-2027.json.
@@ -29,8 +29,8 @@ const SEQUENCE = ["s6", "s10", "s7", "s13", "s8", "s12", "s9", "s11", "s14", "s1
 
 const GOALS: Record<string, Partial<typeof s.goals.$inferInsert>> = {
   gym: { title: "Strength sessions", type: "count", targetMin: 2, targetMax: null, unit: "sessions" },
-  run: { title: "Weekly run", type: "count", targetMin: 1, targetMax: null, unit: "runs" },
-  roadmap: { type: "range", targetMin: 300, targetMax: 390, unit: "min" },
+  run: { title: "Morning runs", type: "count", targetMin: 2, targetMax: null, unit: "runs" },
+  roadmap: { type: "range", targetMin: 300, targetMax: 360, unit: "min" },
   video: { targetMin: 6 },
   dutch: { type: "count", targetMin: 120, targetMax: null, unit: "min", tapValue: 60 },
   dutchA1: { dueDate: `${YEAR}-12-31` },
@@ -40,7 +40,7 @@ const GOALS: Record<string, Partial<typeof s.goals.$inferInsert>> = {
 const RENAMED: Record<string, string> = {
   "The 12th video goes online": "The 6th video goes online",
   "12th video goes online": "6th video goes online",
-  "Gym 2–3 times a week, back in routine": "Strength twice a week and a Friday run, back in routine",
+  "Gym 2–3 times a week, back in routine": "Strength twice a week and two morning runs, back in routine",
   "Pick one beginner course and start the four evening sessions": "Pick one beginner course and start the two weekly Dutch slots",
   "About 60 Dutch study hours: order at the bakery and the market in Dutch": "About 40 Dutch study hours: order at the bakery and the market in Dutch",
   "A1 reached: about 100 study hours, test with a free A1 practice exam": "About 70 Dutch study hours: halfway through the A1 stages",

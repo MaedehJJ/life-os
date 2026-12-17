@@ -4,7 +4,7 @@
       "id": "health",
       "targets": [
         "2 strength sessions a week, about 1 hour each (about 8 a month)",
-        "1 run a week",
+        "2 runs of 30 minutes a week, in the morning",
         "Run 5 km without stopping by the end of June",
         "Run 5 km in under 30 minutes by December",
         "+15–20% on 3 lifts against a January baseline, re-tested in June and December"
@@ -18,13 +18,13 @@
       "role": "Push",
       "col": "#d9583b",
       "looks": "Strong, rested and moving most days. Training is simply what I do.",
-      "goal": "Strength twice a week and a run every Friday, coaching myself, and with Ali when we can.",
+      "goal": "Strength twice a week and two short morning runs, coaching myself, and with Ali when we can.",
       "habits": [
         "Strength at Basic-Fit on Monday (home) and Wednesday (after the office) at 17:30, about an hour",
-        "A run outside every Friday after work, before date night",
+        "Two 30-minute runs outside, Tuesday and Friday at 8:00 (mornings only)",
         "Enough sleep that the 7:00 alarm feels easy"
       ],
-      "done": "I average 2 strength sessions and a run a week across the year, with no gap longer than two weeks except holidays."
+      "done": "I average 2 strength sessions and 2 runs a week across the year, with no gap longer than two weeks except holidays."
     },
     {
       "id": "creativity",
@@ -49,8 +49,8 @@
     {
       "id": "growth",
       "targets": [
-        "About 220 sprint hours: all 4 Azure sprints and 5 evaluation sprints in 2027",
-        "About 6.5 roadmap hours a week, including the 1-hour weekly radar",
+        "About 200 sprint hours: all 4 Azure sprints and 4 evaluation sprints in 2027",
+        "About 6 roadmap hours a week, including the 1-hour weekly radar",
         "A written investing plan by June"
       ],
       "name": "Growth",
@@ -61,7 +61,7 @@
       "looks": "I learn something every week again, and it feels like curiosity, not homework.",
       "goal": "Follow my AI Engineering Roadmap, Azure and evaluation first, and learn how money works here.",
       "habits": [
-        "Roadmap before work: 7:30–9:00 on home-office days (Mon, Thu, Fri), 7:45–8:45 on office days (Tue, Wed)",
+        "Roadmap before work: 7:30–9:00 on Mon and Thu, 7:00–8:00 on run mornings (Tue, Fri), 7:45–8:45 on Wed",
         "Curiosity box only in free evenings, when I feel like it (not a goal)",
         "Books and NotebookLM podcasts on Dutch and international markets"
       ],
@@ -263,7 +263,7 @@
     {
       "q": 1,
       "a": "health",
-      "t": "Strength twice a week and a Friday run, back in routine"
+      "t": "Strength twice a week and two morning runs, back in routine"
     },
     {
       "q": 1,
@@ -468,7 +468,7 @@
       "strength a week"
     ],
     [
-      "6.5 h",
+      "6 h",
       "roadmap a week"
     ]
   ],

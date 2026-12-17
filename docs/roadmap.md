@@ -32,7 +32,7 @@ Dates assume no weeks off. With six trips and holidays in 2027, expect them 4–
 
 ## Decided order (17 Dec 2026)
 
-Azure and evaluation go first: S6, S10, S7, S13, S8, S12, S9, S11, S14, S15, then S1–S5 (S1's Python items ride along S2–S5), then Tier 4. Pace from the plan review: 1.5 h on home-office mornings and 1 h on office mornings, ~6.5 h/week including the radar. On the real year (238 working weekdays, 85% adherence) that's ~220 sprint hours in 2027: all four Azure sprints and five evaluation sprints, seven of them before the contract decision on 30 Sep. Tier 1 moves to 2028. The app keeps 4 sprint hours per calendar week as its forecast pace, which averages out the away weeks.
+Azure and evaluation go first: S6, S10, S7, S13, S8, S12, S9, S11, S14, S15, then S1–S5 (S1's Python items ride along S2–S5), then Tier 4. Pace from the plan review: 1.5 h on Mon and Thu, 1 h on Tue, Wed and Fri, ~6 h/week including the radar. On the real year (238 working weekdays, 85% adherence) that's ~200 sprint hours in 2027: all four Azure sprints and four evaluation sprints (S6, S10, S7, S13, S8, S12, S9, S11), six of them before the contract decision on 30 Sep. Tier 1 moves to 2028. The app keeps 4 sprint hours per calendar week as its forecast pace, which averages out the away weeks.
 
 ## Earlier order (10 Dec 2026)
 

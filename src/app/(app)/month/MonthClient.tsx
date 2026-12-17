@@ -15,8 +15,8 @@ type Season = { quarter: number; colour: string };
 const FIXED: [keyof M["checks"], string][] = [["meetup", "One tech meetup"], ["post", "One LinkedIn post"], ["budget", "Budget check-in on date night"]];
 const eur = (n: number) => "€" + Math.round(n).toLocaleString("en-US");
 const k2 = (n: number) => "€" + (Math.round(n / 100) / 10).toString() + "k";
-/** Lower end of the gym range: 2–3/week ≈ 9–12 a month, 8–10 in the two holiday months. */
-const gMin = (m: M) => (m.gymTarget === 10 ? 8 : 9);
+/** Strength target per month (2 a week since 17 Dec 2026, so no range any more). */
+const gMin = (m: M) => m.gymTarget;
 const STARTING_SAVINGS = 5000; // "Savings today: ~€5k" (docs/context.md)
 
 function progress(m: M) {
@@ -109,7 +109,7 @@ export default function MonthClient(props: { year: number; today: string; months
   const last = [...months].reverse().find((m) => m.actual != null);
   const saved = last ? last.actual! : STARTING_SAVINGS;
   const tiles: [number, number, string, string?][] = [
-    [sumC("gym"), gL, "gym sessions", `${gL}–${gT}`], [sumC("video"), vT, "videos online"], [sumT("meetup"), 12, "meetups"], [sumT("post"), 12, "LinkedIn posts"],
+    [sumC("gym"), gL, "gym sessions", gL === gT ? undefined : `${gL}–${gT}`], [sumC("video"), vT, "videos online"], [sumT("meetup"), 12, "meetups"], [sumT("post"), 12, "LinkedIn posts"],
   ];
   const statusText = queued ? `${queued} change${queued > 1 ? "s" : ""} saved on this phone, syncing when online` : status === "saving" ? "Saving…" : "Saved and shared with Ali";
 

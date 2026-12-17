@@ -3,7 +3,8 @@
     {
       "id": "health",
       "targets": [
-        "2–3 gym sessions a week, about 9–12 a month",
+        "2 strength sessions a week, about 1 hour each (about 8 a month)",
+        "1 run a week",
         "Run 5 km without stopping by the end of June",
         "Run 5 km in under 30 minutes by December",
         "+15–20% on 3 lifts against a January baseline, re-tested in June and December"
@@ -17,19 +18,19 @@
       "role": "Push",
       "col": "#d9583b",
       "looks": "Strong, rested and moving most days. Training is simply what I do.",
-      "goal": "Train 2–3 times a week, coaching myself, and with Ali when we can.",
+      "goal": "Strength twice a week and a run every Saturday, coaching myself, and with Ali when we can.",
       "habits": [
-        "Gym 2–3 times a week, ideally Mon, Wed and Fri: an hour of strength, then cardio",
-        "A 20–30 minute run outside on Mon, Wed and Fri mornings",
+        "Strength at Basic-Fit on Monday and Wednesday at 17:30, about an hour",
+        "A run outside every Saturday morning",
         "Enough sleep that the 7:00 alarm feels easy"
       ],
-      "done": "I average 2–3 sessions a week across the year, with no gap longer than two weeks except holidays."
+      "done": "I average 2 strength sessions and a run a week across the year, with no gap longer than two weeks except holidays."
     },
     {
       "id": "creativity",
       "targets": [
-        "12 videos online, Entry 01 by 31 March",
-        "A Sunday creative block most weeks, about 40 in the year"
+        "6 videos online, Entry 01 by 31 March; more only if time allows",
+        "A Sunday creative block most weeks"
       ],
       "name": "Creativity",
       "now": 3,
@@ -37,19 +38,19 @@
       "role": "Push",
       "col": "#e3a72f",
       "looks": "The channel is live, and I still love making videos.",
-      "goal": "One video a month: 12 in the year, starting with Entry 01 by the end of March.",
+      "goal": "A video about every two months: 6 in the year, starting with Entry 01 by the end of March.",
       "habits": [
-        "A Sunday creative block of 2–3 hours for filming and editing",
+        "A Sunday creative block of 2 hours for filming and editing",
         "DIY puzzles with Ali, just for play",
-        "Every trip becomes a video"
+        "Trips become videos when they're worth it"
       ],
-      "done": "12 videos are published, and I still enjoy making them in December."
+      "done": "6 videos are published, and I still enjoy making them in December."
     },
     {
       "id": "growth",
       "targets": [
-        "About 180 roadmap hours, 4 mornings a week",
-        "About 80 curiosity-box sessions",
+        "About 220 sprint hours: all 4 Azure sprints and 5 evaluation sprints in 2027",
+        "About 6.5 roadmap hours a week, including the 1-hour weekly radar",
         "A written investing plan by June"
       ],
       "name": "Growth",
@@ -58,13 +59,13 @@
       "role": "Push",
       "col": "#6f8f3a",
       "looks": "I learn something every week again, and it feels like curiosity, not homework.",
-      "goal": "Follow my AI Engineering Roadmap, learn how money works here, and keep a curiosity box.",
+      "goal": "Follow my AI Engineering Roadmap, Azure and evaluation first, and learn how money works here.",
       "habits": [
-        "Roadmap for an hour before work, 4 of 5 weekdays",
-        "Curiosity box: two 30-minute sessions a week on anything",
+        "Roadmap before work: 7:30–9:00 on home-office days, 7:45–8:45 on office days",
+        "Curiosity box only in free evenings, when I feel like it (not a goal)",
         "Books and NotebookLM podcasts on Dutch and international markets"
       ],
-      "done": "I'm on track with my roadmap milestones, and we have a written investing plan by June."
+      "done": "Azure and evaluation sprints are shipped with a project and an article each, and we have a written investing plan by June."
     },
     {
       "id": "career",
@@ -76,10 +77,10 @@
       "name": "Career",
       "now": 8,
       "to": 8,
-      "role": "Steady",
+      "role": "Push",
       "col": "#3e6b4f",
-      "looks": "Excellent, visible work, and a permanent contract.",
-      "goal": "Earn a permanent contract at Rabobank.",
+      "looks": "Excellent, visible work, a permanent contract, and people in the field who know me.",
+      "goal": "Earn a permanent contract at Rabobank and build a community around my work.",
       "habits": [
         "An internal demo or knowledge session by Q3",
         "One tech meetup a month, talking to at least two new people",
@@ -201,27 +202,26 @@
     {
       "id": "dutch",
       "targets": [
-        "About 3 hours of structured study a week, from 4 January",
-        "Duolingo every night",
-        "A1 by the end of September (about 100 study hours)",
-        "Halfway to A2 by December; A2 is a 2028 milestone at this pace",
+        "Two 1-hour study slots a week (Tuesday 19:00, Saturday 14:00)",
+        "Duolingo most nights",
+        "A1 by December 2027 (about 100 study hours)",
         "An answer from Rabobank on paid Dutch lessons by the end of January"
       ],
       "name": "Dutch",
       "now": 1,
       "to": 3,
-      "role": "Year-one project",
+      "role": "Steady",
       "col": "#2f4f8f",
       "looks": "I can handle the bakery, the GP and small talk at work in Dutch, and Dutch no longer feels like background noise.",
-      "goal": "Learn Dutch from zero in our first year, at a pace that fits beside the roadmap.",
+      "goal": "Reach A1 in our first year with two small slots a week, beside everything else.",
       "habits": [
-        "Four 30-minute evening sessions a week with one course (Mon and Wed 20:00, Tue and Thu 19:30 after the curiosity box)",
-        "One Saturday hour of Dutch out loud: a taalcafé, a podcast, or practising with Ali",
-        "Duolingo every night before bed, about 10 minutes",
-        "A missed evening is simply missed, like the roadmap: no make-up sessions",
-        "If Rabobank pays for lessons, they replace the evening sessions, not add to them"
+        "Tuesday 19:00–20:00: one hour with the course",
+        "Saturday 14:00–15:00: Dutch out loud (a taalcafé, a podcast, or practising with Ali)",
+        "Duolingo before bed, about 10 minutes",
+        "A missed slot is simply missed: no make-up sessions",
+        "If Rabobank pays for lessons, they replace the two slots, not add to them"
       ],
-      "done": "I reach A1 in autumn and I'm still studying in December, without losing roadmap mornings."
+      "done": "I reach A1 by December and Dutch still feels like a small, steady habit."
     }
   ],
   "seasons": [
@@ -263,7 +263,7 @@
     {
       "q": 1,
       "a": "health",
-      "t": "Gym 2–3 times a week, back in routine"
+      "t": "Strength twice a week and a Saturday run, back in routine"
     },
     {
       "q": 1,
@@ -403,7 +403,7 @@
     {
       "q": 4,
       "a": "creativity",
-      "t": "The 12th video goes online"
+      "t": "The 6th video goes online"
     },
     {
       "q": 4,
@@ -428,22 +428,22 @@
     {
       "q": 1,
       "a": "dutch",
-      "t": "Pick one beginner course and start the four evening sessions"
+      "t": "Pick one beginner course and start the two weekly Dutch slots"
     },
     {
       "q": 2,
       "a": "dutch",
-      "t": "About 60 Dutch study hours: order at the bakery and the market in Dutch"
+      "t": "About 40 Dutch study hours: order at the bakery and the market in Dutch"
     },
     {
       "q": 3,
       "a": "dutch",
-      "t": "A1 reached: about 100 study hours, test with a free A1 practice exam"
+      "t": "About 70 Dutch study hours: halfway through the A1 stages"
     },
     {
       "q": 4,
       "a": "dutch",
-      "t": "About 130 study hours: a short conversation at work in Dutch"
+      "t": "A1 reached: about 100 study hours, test with a free A1 practice exam"
     }
   ],
   "yearStats": [
@@ -460,15 +460,15 @@
       "new countries"
     ],
     [
-      "12",
+      "6",
       "videos online"
     ],
     [
-      "2–3×",
-      "gym a week"
+      "2×",
+      "strength a week"
     ],
     [
-      "5 h",
+      "6.5 h",
       "roadmap a week"
     ]
   ],
@@ -477,7 +477,7 @@
       "m": "jan",
       "name": "January",
       "q": 1,
-      "gym": 12,
+      "gym": 8,
       "video": 0,
       "buf": 5500,
       "inv": 0,
@@ -496,7 +496,7 @@
       "m": "feb",
       "name": "February",
       "q": 1,
-      "gym": 12,
+      "gym": 8,
       "video": 0,
       "buf": 7000,
       "inv": 0,
@@ -514,7 +514,7 @@
       "m": "mar",
       "name": "March",
       "q": 1,
-      "gym": 12,
+      "gym": 8,
       "video": 1,
       "buf": 10500,
       "inv": 0,
@@ -531,8 +531,8 @@
       "m": "apr",
       "name": "April",
       "q": 2,
-      "gym": 12,
-      "video": 1,
+      "gym": 8,
+      "video": 0,
       "buf": 14500,
       "inv": 0,
       "tf": 1100,
@@ -548,8 +548,8 @@
       "m": "may",
       "name": "May",
       "q": 2,
-      "gym": 12,
-      "video": 2,
+      "gym": 8,
+      "video": 1,
       "buf": 18500,
       "inv": 0,
       "tf": 1900,
@@ -564,8 +564,8 @@
       "m": "jun",
       "name": "June",
       "q": 2,
-      "gym": 10,
-      "video": 1,
+      "gym": 7,
+      "video": 0,
       "buf": 22200,
       "inv": 0,
       "tf": 0,
@@ -584,8 +584,8 @@
       "m": "jul",
       "name": "July",
       "q": 3,
-      "gym": 12,
-      "video": 2,
+      "gym": 8,
+      "video": 1,
       "buf": 23000,
       "inv": 3200,
       "tf": 800,
@@ -602,8 +602,8 @@
       "m": "aug",
       "name": "August",
       "q": 3,
-      "gym": 12,
-      "video": 1,
+      "gym": 8,
+      "video": 0,
       "buf": 23000,
       "inv": 7200,
       "tf": 800,
@@ -618,7 +618,7 @@
       "m": "sep",
       "name": "September",
       "q": 3,
-      "gym": 12,
+      "gym": 8,
       "video": 1,
       "buf": 23000,
       "inv": 11200,
@@ -636,8 +636,8 @@
       "m": "oct",
       "name": "October",
       "q": 4,
-      "gym": 12,
-      "video": 1,
+      "gym": 8,
+      "video": 0,
       "buf": 23000,
       "inv": 14000,
       "tf": 600,
@@ -652,7 +652,7 @@
       "m": "nov",
       "name": "November",
       "q": 4,
-      "gym": 12,
+      "gym": 8,
       "video": 1,
       "buf": 23000,
       "inv": 16800,
@@ -667,7 +667,7 @@
       "m": "dec",
       "name": "December",
       "q": 4,
-      "gym": 10,
+      "gym": 7,
       "video": 1,
       "buf": 23000,
       "inv": 18600,
@@ -678,7 +678,7 @@
         "Christmas markets in Germany",
         "Run 5 km in under 30 minutes",
         "Final lift test",
-        "12th video goes online",
+        "6th video goes online",
         "Wheel of life with Ali",
         "Year review and plan 2028"
       ]

@@ -6,6 +6,10 @@
 - **Ali**, her husband. Lost a Polarsteps offer when the move was delayed; interviewing now. The plan assumes he starts in February 2027 at €90k gross without the 30% ruling (~€4,150 net/month). He may qualify for the 30% ruling if he starts by about mid-July 2027 (~+€1,200–1,300/month).
 - They moved from Iran to the Netherlands on 18 Nov 2026; renting a furnished house in Utrecht since 1 Dec 2026. Home palette "park and olive" (oat, sage, olive, moss, clay).
 
+## Plan review, 17 Dec 2026
+
+2027 focuses on four things: growth at work (roadmap), building community (meetups, LinkedIn posts), health and YouTube. Everything else stays small, and free evenings are free (a hobby, the curiosity box, an extra run or rest). Numbers were re-counted on the real year: 238 working weekdays after holidays, ~8 leave days, a sick week and Christmas, and ~44 weekends without a trip, at 85% adherence. Applied to an existing database with `npm run db:plan-review`. Review doc: https://claude.ai/artifact/Jze1astCAVRMdPyCDrjndG
+
 ## The plan in one line
 
 Roots and rhythm: push three areas (Health, Creativity, Growth), keep the rest steady, finish the house in Q1, and don't wait for life to start.
@@ -14,16 +18,16 @@ Roots and rhythm: push three areas (Health, Creativity, Growth), keep the rest s
 
 | Area | Now → target | Role | Core |
 | --- | --- | --- | --- |
-| Health | 3 → 7 | Push | Gym 2–3×/week; 20–30 min run on home-office mornings; run 5 km non-stop by end of June; 5 km under 30 min by December; +15–20% on 3 lifts vs January baseline. Nice to have: tennis or swimming on Saturdays from April |
-| Creativity | 3 → 6 | Push | 12 YouTube videos (travel + daily life), Entry 01 by 31 March; Sunday creative block; DIY puzzles with Ali. Watercolor was dropped |
-| Growth | 3 → 6 | Push | AI Engineering Roadmap 1 h before work (4 of 5 weekdays; no weekend study; ~1 h/week of it goes to AI news and trying new tools; 30 sprints, each a project + an article; agentic stack → Azure → evaluation/data science → breadth; 4 h/week sprints + 1 h weekly radar from 4 Jan 2027; 2027 reaches sprint 8; see `docs/roadmap.md`); curiosity box 2×30 min/week on any topic; money learning via books + NotebookLM podcasts on Dutch/international markets |
-| Career | 8 → 8 | Steady | Permanent contract; internal demo by Q3; meetup talk by Q4; 1 meetup + 1 LinkedIn post a month |
+| Health | 3 → 7 | Push | Strength 2×/week (~1 h, Mon + Wed), 1 run a week (Saturday); run 5 km non-stop by end of June; 5 km under 30 min by December is a stretch on one run a week; +15–20% on 3 lifts vs January baseline |
+| Creativity | 3 → 6 | Push | 6 YouTube videos (more only if time allows), Entry 01 by 31 March, then about every two months; Sunday 2 h creative block; DIY puzzles with Ali |
+| Growth | 3 → 6 | Push | AI Engineering Roadmap before work: 1.5 h on home-office mornings, 1 h on office mornings (~6.5 h/week incl. the 1 h weekly radar); Azure and evaluation first (see `docs/roadmap.md`); ~220 sprint hours in 2027 = 9 sprints. Curiosity box is no longer a goal (free evenings only). Money learning via books + NotebookLM podcasts |
+| Career | 8 → 8 | Push (community) | Permanent contract; internal demo by Q3; meetup talk by Q4; 1 meetup + 1 LinkedIn post a month (roadmap articles can double as posts) |
 | Finances | 6 → 8 | Steady | 6-month buffer (€23k) by July, then invest; travel fund; Japan fund from Q4 |
 | Relationship | 9 | Steady | Friday date night; last date night of the month includes the budget check-in |
 | Social | 7 → 8 | Steady | Monthly meetup; NO friend quota (she explicitly doesn't want the pressure); video calls with family/friends back home in free evenings |
 | Fun and travel | 5 → 7 | Steady | One trip every two months, 6 new countries (10 of her 30-before-30 goal by July 2031) |
 | Home | 4 → 8 | Q1 project | Finished by 31 March within a €1,500 Q1 budget; creative corner + filming corner |
-| Dutch | 1 → 3 (proposed) | Year-one project | Added 11 Dec 2026. Total beginner. ~3 h/week structured study (Mon/Wed 20:00, Tue/Thu 19:30, 30 min each, + 1 h Saturday "Dutch out loud"), nightly Duolingo (~10 min, not counted in the 3 h). A1 ≈ 80–120 h → about 100 h by end of September; A2 (≈180–250 h) is a 2028 milestone at this pace. If Rabobank pays for lessons, they replace the evening sessions |
+| Dutch | 1 → 3 (proposed) | Steady | Total beginner. Two 1-hour slots a week (Tue 19:00 course, Sat 14:00 out loud) + Duolingo at bedtime. A1 (~100 h) by December 2027. If Rabobank pays for lessons, they replace the slots |
 
 Mind/emotions is deliberately not an area: protected me-time is built into the week.
 
@@ -52,7 +56,7 @@ Edinburgh moved to 2028. Japan: 14 days in spring 2028 (Tokyo, Kyoto, Osaka, Nar
 
 ## Rhythm
 
-- Weekly (Sunday 20:00, 20 min): gym 2–3×, 4+ roadmap hours, 2 curiosity sessions, creative block; set next week's three non-negotiables.
+- Weekly (Sunday 20:00, 20 min): 2 strength sessions + 1 run, roadmap hours, creative block; draft the month's LinkedIn post; set next week's three non-negotiables.
 - Monthly (first Sunday): re-score the wheel 1–10. Budget check-in on the last date night.
 - Quarterly (half day end of Mar/Jun/Sep/Dec): look back at what held and what slipped (Maede dropped the "2026 lesson" on 11 Dec 2026), pick one small joy for the coming season, adjust the plan.
 

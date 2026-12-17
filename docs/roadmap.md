@@ -30,7 +30,11 @@ Dates assume no weeks off. With six trips and holidays in 2027, expect them 4–
 
 **The honest picture:** the full plan is 770 h. 2027 holds about 207 h, enough for Tier 1 and most of Tier 2. **Evaluation, the core of her job, lands in 2028** in the current order.
 
-## Decided order (10 Dec 2026)
+## Decided order (17 Dec 2026)
+
+Azure and evaluation go first: S6, S10, S7, S13, S8, S12, S9, S11, S14, S15, then S1–S5 (S1's Python items ride along S2–S5), then Tier 4. Pace from the plan review: 1.5 h on home-office mornings and 1 h on office mornings, ~6.5 h/week including the radar. On the real year (238 working weekdays, 85% adherence) that's ~220 sprint hours in 2027: all four Azure sprints and five evaluation sprints, seven of them before the contract decision on 30 Sep. Tier 1 moves to 2028. The app keeps 4 sprint hours per calendar week as its forecast pace, which averages out the away weeks.
+
+## Earlier order (10 Dec 2026)
 
 Azure and evaluation are both top priority for the new job. Order: S1, S2, then alternating S6, S10, S7, S13, S8, S12, S9, S11, S14, S15, then S3, S4, S5, then Tier 4 (full version, not slimmed). Every sprint ends with a small project and an article; in Tier 4 the reading is optional. The app seeds this as `settings.roadmapSequence` and it can be changed on /roadmap.
 

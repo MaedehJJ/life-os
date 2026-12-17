@@ -7,7 +7,6 @@ export const blockGoal = (label: string): string | null => {
   if (/^Run\b/.test(label)) return "run";
   if (/^Gym\b/.test(label)) return "gym";
   if (/Roadmap/.test(label)) return "roadmap";
-  if (/Curiosity/.test(label)) return "curiosity";
   if (/Creative block/.test(label)) return "creative";
   if (/Date night/.test(label)) return "datenight";
   if (/^Duolingo/.test(label)) return "duolingo";

@@ -22,7 +22,7 @@ export const users = pgTable("app_user", {
   timezone: text("timezone").notNull().default("Europe/Amsterdam"),
   /** Vision letter paragraphs + year stats for the Year view. Null = not written yet. */
   /** Per-person settings, e.g. roadmap tier order (open decision: evaluation before Azure). */
-  settings: jsonb("settings").$type<{ roadmapTierOrder?: number[]; roadmapInterleave?: boolean; roadmapSequence?: string[]; sprintHoursPerWeek?: number; pythonSpread?: boolean; telegramChatId?: number; calendarIcsUrl?: string; moneyLearned?: string[]; dutchDone?: string[]; mcpRev?: number; kcalTarget?: number; proteinTarget?: number; trainingStart?: string; mobilityDays?: string[]; coachNotes?: { week: string; text: string; at: string }[]; healthAutoScore?: boolean }>().notNull().default({}),
+  settings: jsonb("settings").$type<{ roadmapTierOrder?: number[]; roadmapInterleave?: boolean; roadmapSequence?: string[]; sprintHoursPerWeek?: number; pythonSpread?: boolean; telegramChatId?: number; calendarIcsUrl?: string; moneyLearned?: string[]; dutchDone?: string[]; youtubeDone?: string[]; mcpRev?: number; kcalTarget?: number; proteinTarget?: number; trainingStart?: string; mobilityDays?: string[]; coachNotes?: { week: string; text: string; at: string }[]; healthAutoScore?: boolean }>().notNull().default({}),
   vision: jsonb("vision").$type<{ title: string; letter: string[]; sign: string; stats: [string, string][]; note?: string } | null>(),
 });
 
@@ -396,3 +396,27 @@ export const hobbySessions = pgTable("hobby_session", {
 
 export type Hobby = typeof hobbies.$inferSelect;
 export type HobbySession = typeof hobbySessions.$inferSelect;
+
+/* ---- YouTube: the video pipeline (Idea → Script → Film → Edit → Published) ---- */
+
+/**
+ * One video, from a one-line idea to published. Moving a video to "published" logs 1 on the `video` goal
+ * (so the Month checklist and the year's 12-video goal fill); `logId` points at that log so moving it back,
+ * or deleting the video, removes the log again.
+ */
+export const videos = pgTable("video", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  stage: text("stage").$type<"idea" | "script" | "film" | "edit" | "published">().notNull().default("idea"),
+  /** travel | life | books | update | slow | city | other (src/lib/youtube-plan.ts) */
+  kind: text("kind"),
+  note: text("note"),
+  url: text("url"),
+  publishedOn: date("published_on"),
+  logId: integer("log_id").references(() => logs.id, { onDelete: "set null" }),
+  clientId: text("client_id").unique(),
+  stageAt: timestamp("stage_at", { withTimezone: true }).notNull().defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("video_user").on(t.userId)]);
+export type Video = typeof videos.$inferSelect;

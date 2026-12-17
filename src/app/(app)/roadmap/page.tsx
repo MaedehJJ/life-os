@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getMe } from "@/lib/me";
 import { getRoadmap, ROADMAP_START } from "@/lib/roadmap";
 import { getDutchRoadmap } from "@/lib/dutch-roadmap";
+import { getYouTube } from "@/lib/youtube";
 import { DUTCH_START } from "@/lib/dutch-plan";
 import { ORDER, TOPICS, TOPIC_IDS, currentStep } from "@/lib/money-learning";
 import { todayISO } from "@/lib/dates";
@@ -33,7 +34,7 @@ function Ring({ pct }: { pct: number }) {
 export default async function RoadmapsHub() {
   const me = (await getMe())!;
   const today = todayISO(me.timezone);
-  const [ai, nl] = await Promise.all([getRoadmap(me), getDutchRoadmap(me)]);
+  const [ai, nl, yt] = await Promise.all([getRoadmap(me), getDutchRoadmap(me), getYouTube(me)]);
 
   // AI Engineering: hours done against the hours planned for active sprints.
   const aiPct = ai.totals?.planKnown ? Math.min(100, (ai.totals.done / ai.totals.planKnown) * 100) : 0;
@@ -89,6 +90,16 @@ export default async function RoadmapsHub() {
         { b: "Jun 2027", s: "round 1 ends" },
       ],
     },
+    {
+      href: "/roadmap/youtube", eyebrow: "Creativity · one video a month", title: "YouTube", colour: "#e3a72f", icon: "creative",
+      pct: Math.min(100, (yt.published / yt.planYear) * 100), pctLabel: `of ${yt.planYear} videos`,
+      now: yt.current ? `Stage ${yt.current.n}: ${yt.current.title}${yt.current.late ? " (running late)" : ""}` : "Every stage is done",
+      stats: [
+        yt.planByNow ? { b: `${yt.published} / ${yt.planByNow}`, s: "published / plan" } : { b: "31 Mar", s: "Entry 01 due" },
+        { b: `${yt.videos.filter((v) => v.stage !== "idea" && v.stage !== "published").length}`, s: "in progress" },
+        { b: `${yt.videos.filter((v) => v.stage === "idea").length}`, s: "ideas" },
+      ],
+    },
   ];
 
   return (
@@ -97,7 +108,7 @@ export default async function RoadmapsHub() {
         <div className="wrap">
           <p className="eyebrow">Roadmaps</p>
           <h1>What you&apos;re learning</h1>
-          <p>Three separate tracks, each with its own pace and forecast. Nothing in one moves the others.</p>
+          <p>Four separate tracks, each with its own pace and forecast. Nothing in one moves the others.</p>
         </div>
       </section>
       <section className="sec" style={{ paddingBottom: 40 }}>

@@ -29,12 +29,13 @@ export default function QuickAdd({ goals }: { goals: QuickGoal[] }) {
   const [open, setOpen] = useState(false);
   const [mins, setMins] = useState<QuickGoal | null>(null);
   const [weight, setWeight] = useState<string | null>(null);
+  const [idea, setIdea] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [pic, setPic] = useState<{ full: string; thumb: string; meal: string; note: string } | null>(null);
   const cam = useRef<HTMLInputElement>(null);
 
-  useEffect(() => { setOpen(false); setMins(null); setWeight(null); setPic(null); }, [path]);
+  useEffect(() => { setOpen(false); setMins(null); setWeight(null); setIdea(null); setPic(null); }, [path]);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 3200); return () => clearTimeout(t); }, [toast]);
   useEffect(() => {
     if (!open) return;
@@ -44,7 +45,7 @@ export default function QuickAdd({ goals }: { goals: QuickGoal[] }) {
   // Guided sessions have their own bottom bar and timer; keep the screen clear there.
   if (/^\/health\/train\/.+/.test(path)) return null;
 
-  const done = (msg: string) => { setOpen(false); setMins(null); setWeight(null); setPic(null); setToast(msg); router.refresh(); };
+  const done = (msg: string) => { setOpen(false); setMins(null); setWeight(null); setIdea(null); setPic(null); setToast(msg); router.refresh(); };
   const logGoal = async (g: QuickGoal, value: number) => {
     const ok = await send({ method: "POST", url: "/api/logs", body: { goalKey: g.key, value, clientId: uid() } });
     done(ok ? `${g.title}: logged${g.kind === "minutes" ? ` ${value} min` : ""}` : `${g.title}: saved offline, syncs later`);
@@ -76,6 +77,13 @@ export default function QuickAdd({ goals }: { goals: QuickGoal[] }) {
     if (!(v >= 30 && v <= 250)) return;
     const ok = await send({ method: "POST", url: "/api/body", body: { weight_kg: v } });
     done(ok ? `Weight ${v} kg saved` : "Weight saved offline, syncs later");
+  };
+
+  const saveIdea = async () => {
+    const title = (idea ?? "").trim();
+    if (!title) return;
+    const ok = await send({ method: "POST", url: "/api/videos", body: { title, clientId: uid() } });
+    done(ok ? "Idea added to your YouTube inbox" : "Idea saved offline, syncs later");
   };
 
   return (
@@ -112,6 +120,12 @@ export default function QuickAdd({ goals }: { goals: QuickGoal[] }) {
               <div className="qa-row"><input className="inp" autoFocus inputMode="decimal" placeholder="kg" value={weight} onChange={(e) => setWeight(e.target.value.replace(/[^\d.,]/g, ""))} /><button className="btn primary sm">Save</button></div>
               <button type="button" className="lnk" onClick={() => setWeight(null)}>Back</button>
             </form>
+          ) : idea != null ? (
+            <form className="qa-sub" onSubmit={(e) => { e.preventDefault(); saveIdea(); }}>
+              <b>A YouTube idea</b>
+              <div className="qa-row"><input className="inp" autoFocus maxLength={120} placeholder="e.g. A slow Sunday in Utrecht" value={idea} onChange={(e) => setIdea(e.target.value)} /><button className="btn primary sm" disabled={!idea.trim()}>Add</button></div>
+              <div className="qa-row"><button type="button" className="lnk" onClick={() => setIdea(null)}>Back</button><Link className="lnk" href="/roadmap/youtube">Open pipeline</Link></div>
+            </form>
           ) : (
             <>
               <p className="qa-h">Health</p>
@@ -122,6 +136,11 @@ export default function QuickAdd({ goals }: { goals: QuickGoal[] }) {
                 <Link className="qa-item" href="/health/train"><Glyph name="gym" /><span>Today&apos;s training</span></Link>
                 <Link className="qa-item" href="/health/train/run"><Glyph name="run" /><span>Run timer</span></Link>
                 <Link className="qa-item" href="/health/train/posture"><Glyph name="stretch" /><span>Desk break</span></Link>
+              </div>
+              <p className="qa-h">Create</p>
+              <div className="qa-grid">
+                <button className="qa-item" onClick={() => setIdea("")}><Glyph name="creative" /><span>YouTube idea</span></button>
+                <Link className="qa-item" href="/roadmap/youtube"><Glyph name="roadmap" /><span>Video pipeline</span></Link>
               </div>
               {goals.length > 0 && <>
                 <p className="qa-h">Quick log</p>
@@ -138,7 +157,7 @@ export default function QuickAdd({ goals }: { goals: QuickGoal[] }) {
         </div>
       )}
       <input ref={cam} type="file" accept="image/*" capture="environment" hidden onChange={(e) => photo(e.target.files?.[0])} />
-      <button className={`qa-fab ${open ? "on" : ""}`} aria-label={open ? "Close quick add" : "Quick add"} aria-expanded={open} onClick={() => { setOpen((o) => !o); setMins(null); setWeight(null); setPic(null); }}>
+      <button className={`qa-fab ${open ? "on" : ""}`} aria-label={open ? "Close quick add" : "Quick add"} aria-expanded={open} onClick={() => { setOpen((o) => !o); setMins(null); setWeight(null); setIdea(null); setPic(null); }}>
         <Glyph name="plus" />
       </button>
       {toast && <div className="qa-toast" role="status">{toast}</div>}

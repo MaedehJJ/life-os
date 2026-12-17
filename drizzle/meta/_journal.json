@@ -43,6 +43,13 @@
       "when": 1797437006116,
       "tag": "0005_hobbies",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797468492633,
+      "tag": "0006_youtube",
+      "breakpoints": true
     }
   ]
 }

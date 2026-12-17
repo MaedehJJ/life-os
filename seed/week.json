@@ -1,76 +1,92 @@
 {
-  "note": "Maede's default week, hour by hour (decimal hours, 7.25 = 07:15). Work is 09:00-17:00; office days are Tue and Thu (10-minute walk). Categories map to wheel areas.",
+  "note": "Maede's default week, hour by hour (decimal hours, 7.25 = 07:15). Work is 09:00-17:00; office days are Tue and Wed (10-minute walk). Categories map to wheel areas. Rebuilt 17 Dec 2026 around four focus areas: growth at work, community, health and YouTube.",
   "categories": {
     "work": "Career",
-    "growth": "Growth (roadmap, curiosity box, weekly review)",
+    "growth": "Growth (roadmap, weekly review)",
     "health": "Health",
     "creative": "Creativity",
     "together": "Relationship / social",
-    "rest": "Routine and rest",
+    "rest": "Routine, rest and free choice",
     "dutch": "Dutch"
   },
   "days": {
     "mon": [
-      {"s": 7, "e": 8, "l": "Run (~20 min), shower, breakfast", "c": "health"},
-      {"s": 8, "e": 9, "l": "AI Engineering Roadmap", "c": "growth"},
+      {"s": 7, "e": 7.5, "l": "Breakfast", "c": "rest"},
+      {"s": 7.5, "e": 9, "l": "AI Engineering Roadmap", "c": "growth"},
       {"s": 9, "e": 12.5, "l": "Deep work (home office)", "c": "work"},
       {"s": 12.5, "e": 13, "l": "Lunch", "c": "rest"},
       {"s": 13, "e": 17, "l": "Work", "c": "work"},
-      {"s": 17.5, "e": 18.75, "l": "Gym", "c": "health"},
+      {"s": 17.5, "e": 18.5, "l": "Gym: strength", "c": "health"},
       {"s": 19, "e": 20, "l": "Dinner", "c": "rest"},
-      {"s": 20, "e": 20.5, "l": "Dutch (course)", "c": "dutch"},
-      {"s": 20.5, "e": 22.25, "l": "Free time", "c": "rest"},
+      {"s": 20, "e": 22.25, "l": "Free: a hobby, curiosity, a call home or rest", "c": "rest"},
       {"s": 22.25, "e": 22.5, "l": "Duolingo", "c": "dutch"}
     ],
     "tue": [
-      {"s": 7.25, "e": 7.75, "l": "Breakfast", "c": "rest"},
-      {"s": 7.75, "e": 8.75, "l": "AI Engineering Roadmap", "c": "growth"},
-      {"s": 9, "e": 17, "l": "Office day (walk instead of run)", "c": "work"},
+      {"s": 7, "e": 8, "l": "AI Engineering Roadmap", "c": "growth"},
+      {"s": 8, "e": 8.5, "l": "Run (30 min, park)", "c": "health"},
+      {"s": 8.5, "e": 9, "l": "Shower, breakfast, walk to the office", "c": "rest"},
+      {"s": 9, "e": 17, "l": "Office day (walk there and back)", "c": "work"},
       {"s": 17.5, "e": 19, "l": "Cook, dinner", "c": "rest"},
-      {"s": 19, "e": 19.5, "l": "Curiosity box", "c": "growth"},
-      {"s": 19.5, "e": 20, "l": "Dutch (course)", "c": "dutch"},
-      {"s": 20, "e": 22.25, "l": "Free time", "c": "rest"},
+      {"s": 19, "e": 20, "l": "Dutch (course)", "c": "dutch"},
+      {"s": 20, "e": 22.25, "l": "Free: a hobby, curiosity, a call home or rest", "c": "rest"},
       {"s": 22.25, "e": 22.5, "l": "Duolingo", "c": "dutch"}
     ],
-    "wed": "same as mon",
-    "thu": "same as tue (monthly tech meetup ~18:30-21:00 replaces the evening once a month)",
-    "fri": [
-      {"s": 7, "e": 8, "l": "Run, shower, breakfast", "c": "health"},
-      {"s": 8, "e": 9, "l": "AI Engineering Roadmap", "c": "growth"},
+    "wed": [
+      {"s": 7.25, "e": 7.75, "l": "Breakfast", "c": "rest"},
+      {"s": 7.75, "e": 8.75, "l": "AI Engineering Roadmap", "c": "growth"},
+      {"s": 9, "e": 17, "l": "Office day (walk there and back)", "c": "work"},
+      {"s": 17.5, "e": 18.5, "l": "Gym: strength", "c": "health"},
+      {"s": 19, "e": 20, "l": "Dinner", "c": "rest"},
+      {"s": 20, "e": 22.25, "l": "Free: a hobby, curiosity, a call home or rest", "c": "rest"},
+      {"s": 22.25, "e": 22.5, "l": "Duolingo", "c": "dutch"}
+    ],
+    "thu": [
+      {"s": 7, "e": 7.5, "l": "Breakfast", "c": "rest"},
+      {"s": 7.5, "e": 9, "l": "AI Engineering Roadmap", "c": "growth"},
       {"s": 9, "e": 12.5, "l": "Deep work (home office)", "c": "work"},
       {"s": 12.5, "e": 13, "l": "Lunch", "c": "rest"},
       {"s": 13, "e": 17, "l": "Work", "c": "work"},
-      {"s": 17.25, "e": 18.5, "l": "Gym", "c": "health"},
+      {"s": 17.5, "e": 19, "l": "Cook, dinner", "c": "rest"},
+      {"s": 19, "e": 20, "l": "Dutch out loud (podcast, practise with Ali; skipped on meetup Thursday)", "c": "dutch"},
+      {"s": 20, "e": 22.25, "l": "Free evening (monthly tech meetup ~18:30-21:00)", "c": "rest"},
+      {"s": 22.25, "e": 22.5, "l": "Duolingo", "c": "dutch"}
+    ],
+    "fri": [
+      {"s": 7, "e": 8, "l": "AI Engineering Roadmap", "c": "growth"},
+      {"s": 8, "e": 8.5, "l": "Run (30 min, park)", "c": "health"},
+      {"s": 8.5, "e": 9, "l": "Shower, breakfast", "c": "rest"},
+      {"s": 9, "e": 12.5, "l": "Deep work (home office)", "c": "work"},
+      {"s": 12.5, "e": 13, "l": "Lunch", "c": "rest"},
+      {"s": 13, "e": 17, "l": "Work", "c": "work"},
+      {"s": 17, "e": 19.5, "l": "Free: wind down", "c": "rest"},
       {"s": 19.5, "e": 22.25, "l": "Date night (last Friday: + budget check-in)", "c": "together"},
       {"s": 22.25, "e": 22.5, "l": "Duolingo", "c": "dutch"}
     ],
     "sat": [
-      {"s": 8.5, "e": 9.5, "l": "Breakfast", "c": "rest"},
-      {"s": 9.5, "e": 10.75, "l": "Nice to have: tennis or swimming", "c": "health"},
+      {"s": 9, "e": 10, "l": "Breakfast (often out for the day)", "c": "rest"},
       {"s": 11, "e": 13, "l": "Videography course (Q1)", "c": "creative"},
       {"s": 13, "e": 14, "l": "Lunch", "c": "rest"},
-      {"s": 14, "e": 15, "l": "Dutch out loud (taalcafé, podcast or practise with Ali)", "c": "dutch"},
-      {"s": 15, "e": 17.5, "l": "Home, friends", "c": "together"},
+      {"s": 14, "e": 17.5, "l": "Out, friends, trips", "c": "together"},
       {"s": 18.5, "e": 22.25, "l": "Open evening", "c": "rest"},
       {"s": 22.25, "e": 22.5, "l": "Duolingo", "c": "dutch"}
     ],
     "sun": [
       {"s": 9, "e": 11, "l": "Slow reading", "c": "rest"},
-      {"s": 11, "e": 13.5, "l": "Creative block (film, edit)", "c": "creative"},
-      {"s": 13.5, "e": 14.5, "l": "Lunch", "c": "rest"},
-      {"s": 14.5, "e": 17, "l": "Walk + shop", "c": "rest"},
+      {"s": 11, "e": 13, "l": "Creative block (film, edit)", "c": "creative"},
+      {"s": 13, "e": 14, "l": "Lunch", "c": "rest"},
+      {"s": 14, "e": 17, "l": "Walk + shop", "c": "rest"},
       {"s": 17, "e": 18.5, "l": "Cook for the week", "c": "rest"},
       {"s": 19, "e": 20, "l": "Dinner", "c": "rest"},
-      {"s": 20, "e": 20.5, "l": "Weekly review", "c": "growth"},
+      {"s": 20, "e": 20.5, "l": "Weekly review (+ draft the month's LinkedIn post)", "c": "growth"},
       {"s": 20.5, "e": 22.25, "l": "Free time", "c": "rest"},
       {"s": 22.25, "e": 22.5, "l": "Duolingo", "c": "dutch"}
     ]
   },
   "rules": [
-    "Gym target is a range: 2-3 sessions a week (ideally Mon, Wed, Fri).",
-    "Roadmap: 1 hour before work on weekdays; 4 of 5 weekdays is a good week; a missed morning is simply missed (no evening make-up).",
-    "Runs happen on home-office days only; on office days the walk replaces the run.",
-    "Curiosity box: two 30-minute sessions a week on any topic (Tue, Thu).",
-    "Dutch: four 30-minute course sessions (Mon, Wed 20:00; Tue, Thu 19:30) + one Saturday hour = about 3 h a week. Duolingo every night (~10 min, not counted in the 3 h). A missed evening is simply missed. The monthly Thursday meetup skips that evening's session."
+    "Focus for 2027: growth at work (roadmap), community (one meetup and one LinkedIn post a month), health and YouTube. Everything else stays small.",
+    "Strength: 2 sessions a week, about an hour each (Mon at home, Wed after the office). Two 30-minute runs, Tue and Fri at 8:00, mornings only (non-adjacent, away from strength days).",
+    "Roadmap: 7:30–9:00 on Mon and Thu, 7:00–8:00 on run mornings (Tue, Fri), 7:45–8:45 on Wed (office); ~6 h a week incl. the 1 h radar, Azure and evaluation first. A missed morning is simply missed (no evening make-up).",
+    "Dutch: two 1-hour slots (Tue 19:00 course, Thu 19:00 out loud) + Duolingo at bedtime. A missed slot is simply missed.",
+    "Free evenings are free: a hobby, the curiosity box, an extra run, a call home or rest. None of it is a goal."
   ]
 }

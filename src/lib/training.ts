@@ -26,8 +26,8 @@ export async function habitBands(me: User) {
     .where(and(eq(s.goals.userId, me.id), inArray(s.goals.key, ["gym", "run", "mobility"])));
   const g = (k: string) => gs.find((x) => x.key === k);
   return {
-    gym: bandOf(g("gym"), { min: 2, max: 3 }),
-    run: bandOf(g("run"), { min: 2, max: 3 }),
+    gym: bandOf(g("gym"), { min: 2, max: 2 }),
+    run: bandOf(g("run"), { min: 2, max: 2 }),
     mobility: bandOf(g("mobility"), { min: 5, max: 7 }),
   };
 }

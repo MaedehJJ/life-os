@@ -29,15 +29,11 @@ describe("goal bands", () => {
 });
 
 describe("training plan", () => {
-  it("has 3 strength days and 3 run days, Saturday optional in weeks 1–3", () => {
-    for (const week of [1, 4]) {
+  it("has strength A Mon + B Wed and runs Tue + Fri, every week", () => {
+    for (const week of [1, 4, 12]) {
       const days = [1, 2, 3, 4, 5, 6, 7].map((d) => dayPlan(week, d));
-      expect(days.filter((d) => d.kind === "A" || d.kind === "B")).toHaveLength(3);
-      expect(days.filter((d) => d.kind === "run")).toHaveLength(3);
+      expect(days.map((d) => d.kind)).toEqual(["A", "run", "B", "rest", "run", "rest", "rest"]);
     }
-    expect(dayPlan(3, 6)).toEqual({ kind: "run", optional: true });
-    expect(dayPlan(4, 6)).toEqual({ kind: "run", optional: false });
-    expect(dayPlan(1, 1).kind).not.toBe(dayPlan(2, 1).kind); // A/B alternate by week
   });
 });
 

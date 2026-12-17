@@ -52,7 +52,7 @@ export type Checkin = Awaited<ReturnType<typeof weekCheckin>>;
 
 /**
  * Health score for the wheel (1–10) from the last 4 weeks of data, transparent on /health:
- * strength 30%, runs 25%, mobility 15% (weekly average vs the lower end of each goal's band = full: gym 2–3, runs 2–3, mobility 5–7),
+ * strength 30%, runs 25%, mobility 15% (weekly average vs the lower end of each goal's band = full: gym 2, runs 2, mobility 5–7),
  * food 20% (days within 85–110% of the calorie target, 5+/week = full), weight 10% (weekly-average trend:
  * losing 0.2–0.8 kg/week = full, flat = half, gaining = low). A part with no data at all counts as 0, except weight.
  */

@@ -31,17 +31,16 @@ const VISION = {
   note: "Money figures assume Ali starts in February at €90k gross without the 30% ruling (about €4,150 net a month), and a 6-month buffer of about €23k.",
 };
 
-/** Goals for logging. Every target here comes from seed/plan-2027.json, seed/week.json or docs/context.md (runs 2–3 and mobility 5–7 confirmed 17 Dec 2026). */
+/** Goals for logging. Every target here comes from seed/plan-2027.json, seed/week.json or docs/context.md (gym and runs 2 a week and mobility 5–7 confirmed 17 Dec 2026). */
 const GOALS: SeedGoal[] = [
-  { key: "gym", area: "health", title: "Gym sessions", type: "range", period: "week", min: 2, max: 3, unit: "sessions", log: "tap", tap: 1 },
-  { key: "run", area: "health", title: "Morning runs", type: "range", period: "week", min: 2, max: 3, unit: "runs", log: "run" },
+  { key: "gym", area: "health", title: "Strength sessions", type: "count", period: "week", min: 2, unit: "sessions", log: "tap", tap: 1 },
+  { key: "run", area: "health", title: "Morning runs", type: "count", period: "week", min: 2, unit: "runs", log: "run" },
   { key: "mobility", area: "health", title: "10-minute mobility", type: "range", period: "week", min: 5, max: 7, unit: "days" },
   { key: "run5k", area: "health", title: "Run 5 km without stopping", type: "milestone", period: "year", due: `${YEAR}-06-30` },
-  { key: "run5k30", area: "health", title: "Run 5 km in under 30 minutes", type: "milestone", period: "year", due: `${YEAR}-12-31` },
-  { key: "roadmap", area: "growth", title: "AI Engineering Roadmap", type: "range", period: "week", min: 240, max: 300, unit: "min", log: "minutes", tap: 60 },
-  { key: "curiosity", area: "growth", title: "Curiosity box", type: "count", period: "week", min: 2, unit: "sessions", log: "tap", tap: 30 },
+  { key: "run5k30", area: "health", title: "Run 5 km in under 30 minutes", type: "milestone", period: "year", due: `${YEAR}-12-31`, nice: true },
+  { key: "roadmap", area: "growth", title: "AI Engineering Roadmap", type: "range", period: "week", min: 300, max: 360, unit: "min", log: "minutes", tap: 60 },
   { key: "creative", area: "creativity", title: "Sunday creative block", type: "count", period: "week", min: 1, unit: "blocks", log: "tap", tap: 1 },
-  { key: "video", area: "creativity", title: "YouTube videos", type: "count", period: "year", min: 12, unit: "videos" },
+  { key: "video", area: "creativity", title: "YouTube videos", type: "count", period: "year", min: 6, unit: "videos" },
   { key: "datenight", area: "relationship", title: "Date night", type: "count", period: "week", min: 1, unit: "nights", log: "tap", tap: 1 },
   { key: "meetup", area: "career", title: "One tech meetup", type: "boolean", period: "month" },
   { key: "post", area: "career", title: "One LinkedIn post", type: "boolean", period: "month" },

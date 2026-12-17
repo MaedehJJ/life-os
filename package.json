@@ -13,6 +13,7 @@
     "db:push": "drizzle-kit push",
     "db:seed": "tsx scripts/seed.ts",
     "db:dutch": "tsx scripts/add-dutch.ts",
+    "db:plan-review": "tsx scripts/plan-review.ts",
     "icons": "python3 scripts/make-icons.py",
     "test": "vitest run"
   },

@@ -34,7 +34,7 @@ const VISION = {
 /** Goals for logging. Every target here comes from seed/plan-2027.json, seed/week.json or docs/context.md. */
 const GOALS: SeedGoal[] = [
   { key: "gym", area: "health", title: "Strength sessions", type: "count", period: "week", min: 2, unit: "sessions", log: "tap", tap: 1 },
-  { key: "run", area: "health", title: "Saturday run", type: "count", period: "week", min: 1, unit: "runs", log: "run" },
+  { key: "run", area: "health", title: "Weekly run", type: "count", period: "week", min: 1, unit: "runs", log: "run" },
   { key: "run5k", area: "health", title: "Run 5 km without stopping", type: "milestone", period: "year", due: `${YEAR}-06-30` },
   { key: "run5k30", area: "health", title: "Run 5 km in under 30 minutes", type: "milestone", period: "year", due: `${YEAR}-12-31`, nice: true },
   { key: "roadmap", area: "growth", title: "AI Engineering Roadmap", type: "range", period: "week", min: 300, max: 390, unit: "min", log: "minutes", tap: 60 },

@@ -18,7 +18,7 @@ Roots and rhythm: push three areas (Health, Creativity, Growth), keep the rest s
 
 | Area | Now → target | Role | Core |
 | --- | --- | --- | --- |
-| Health | 3 → 7 | Push | Strength 2×/week (~1 h, Mon + Wed), 1 run a week (Saturday); run 5 km non-stop by end of June; 5 km under 30 min by December is a stretch on one run a week; +15–20% on 3 lifts vs January baseline |
+| Health | 3 → 7 | Push | Strength 2×/week (~1 h, Mon + Wed), 1 run a week (Friday 17:15); run 5 km non-stop by end of June; 5 km under 30 min by December is a stretch on one run a week; +15–20% on 3 lifts vs January baseline |
 | Creativity | 3 → 6 | Push | 6 YouTube videos (more only if time allows), Entry 01 by 31 March, then about every two months; Sunday 2 h creative block; DIY puzzles with Ali |
 | Growth | 3 → 6 | Push | AI Engineering Roadmap before work: 1.5 h on home-office mornings, 1 h on office mornings (~6.5 h/week incl. the 1 h weekly radar); Azure and evaluation first (see `docs/roadmap.md`); ~220 sprint hours in 2027 = 9 sprints. Curiosity box is no longer a goal (free evenings only). Money learning via books + NotebookLM podcasts |
 | Career | 8 → 8 | Push (community) | Permanent contract; internal demo by Q3; meetup talk by Q4; 1 meetup + 1 LinkedIn post a month (roadmap articles can double as posts) |
@@ -27,7 +27,7 @@ Roots and rhythm: push three areas (Health, Creativity, Growth), keep the rest s
 | Social | 7 → 8 | Steady | Monthly meetup; NO friend quota (she explicitly doesn't want the pressure); video calls with family/friends back home in free evenings |
 | Fun and travel | 5 → 7 | Steady | One trip every two months, 6 new countries (10 of her 30-before-30 goal by July 2031) |
 | Home | 4 → 8 | Q1 project | Finished by 31 March within a €1,500 Q1 budget; creative corner + filming corner |
-| Dutch | 1 → 3 (proposed) | Steady | Total beginner. Two 1-hour slots a week (Tue 19:00 course, Sat 14:00 out loud) + Duolingo at bedtime. A1 (~100 h) by December 2027. If Rabobank pays for lessons, they replace the slots |
+| Dutch | 1 → 3 (proposed) | Steady | Total beginner. Two 1-hour slots a week (Tue 19:00 course, Thu 19:00 out loud) + Duolingo at bedtime. A1 (~100 h) by December 2027. If Rabobank pays for lessons, they replace the slots |
 
 Mind/emotions is deliberately not an area: protected me-time is built into the week.
 

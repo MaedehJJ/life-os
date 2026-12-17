@@ -29,7 +29,7 @@ const SEQUENCE = ["s6", "s10", "s7", "s13", "s8", "s12", "s9", "s11", "s14", "s1
 
 const GOALS: Record<string, Partial<typeof s.goals.$inferInsert>> = {
   gym: { title: "Strength sessions", type: "count", targetMin: 2, targetMax: null, unit: "sessions" },
-  run: { title: "Saturday run", type: "count", targetMin: 1, targetMax: null, unit: "runs" },
+  run: { title: "Weekly run", type: "count", targetMin: 1, targetMax: null, unit: "runs" },
   roadmap: { type: "range", targetMin: 300, targetMax: 390, unit: "min" },
   video: { targetMin: 6 },
   dutch: { type: "count", targetMin: 120, targetMax: null, unit: "min", tapValue: 60 },
@@ -40,7 +40,7 @@ const GOALS: Record<string, Partial<typeof s.goals.$inferInsert>> = {
 const RENAMED: Record<string, string> = {
   "The 12th video goes online": "The 6th video goes online",
   "12th video goes online": "6th video goes online",
-  "Gym 2–3 times a week, back in routine": "Strength twice a week and a Saturday run, back in routine",
+  "Gym 2–3 times a week, back in routine": "Strength twice a week and a Friday run, back in routine",
   "Pick one beginner course and start the four evening sessions": "Pick one beginner course and start the two weekly Dutch slots",
   "About 60 Dutch study hours: order at the bakery and the market in Dutch": "About 40 Dutch study hours: order at the bakery and the market in Dutch",
   "A1 reached: about 100 study hours, test with a free A1 practice exam": "About 70 Dutch study hours: halfway through the A1 stages",

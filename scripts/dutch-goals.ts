@@ -8,7 +8,7 @@ export type SeedGoal = {
 
 /**
  * Dutch, added 11 Dec 2026; resized 17 Dec 2026 (plan review): Dutch is a small, steady habit, two 1-hour slots
- * a week (Tue 19:00 course, Sat 14:00 out loud) + Duolingo at bedtime. Over ~44 weeks at 85% that's ~77 h from
+ * a week (Tue 19:00 course, Thu 19:00 out loud) + Duolingo at bedtime. Over ~44 weeks at 85% that's ~77 h from
  * the slots, ~110 h with Duolingo most nights, so A1 (~100 h, see /dutch) lands around November.
  */
 export const DUTCH_GOALS: SeedGoal[] = [

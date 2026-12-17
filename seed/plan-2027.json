@@ -18,10 +18,10 @@
       "role": "Push",
       "col": "#d9583b",
       "looks": "Strong, rested and moving most days. Training is simply what I do.",
-      "goal": "Strength twice a week and a run every Saturday, coaching myself, and with Ali when we can.",
+      "goal": "Strength twice a week and a run every Friday, coaching myself, and with Ali when we can.",
       "habits": [
         "Strength at Basic-Fit on Monday and Wednesday at 17:30, about an hour",
-        "A run outside every Saturday morning",
+        "A run outside every Friday after work, before date night",
         "Enough sleep that the 7:00 alarm feels easy"
       ],
       "done": "I average 2 strength sessions and a run a week across the year, with no gap longer than two weeks except holidays."
@@ -202,7 +202,7 @@
     {
       "id": "dutch",
       "targets": [
-        "Two 1-hour study slots a week (Tuesday 19:00, Saturday 14:00)",
+        "Two 1-hour study slots a week (Tuesday and Thursday 19:00)",
         "Duolingo most nights",
         "A1 by December 2027 (about 100 study hours)",
         "An answer from Rabobank on paid Dutch lessons by the end of January"
@@ -216,7 +216,7 @@
       "goal": "Reach A1 in our first year with two small slots a week, beside everything else.",
       "habits": [
         "Tuesday 19:00–20:00: one hour with the course",
-        "Saturday 14:00–15:00: Dutch out loud (a taalcafé, a podcast, or practising with Ali)",
+        "Thursday 19:00–20:00: Dutch out loud (a podcast or practising with Ali; skipped on meetup Thursday)",
         "Duolingo before bed, about 10 minutes",
         "A missed slot is simply missed: no make-up sessions",
         "If Rabobank pays for lessons, they replace the two slots, not add to them"
@@ -263,7 +263,7 @@
     {
       "q": 1,
       "a": "health",
-      "t": "Strength twice a week and a Saturday run, back in routine"
+      "t": "Strength twice a week and a Friday run, back in routine"
     },
     {
       "q": 1,

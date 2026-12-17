@@ -1,7 +1,7 @@
 /**
- * YouTube roadmap: from "no channel yet" to 12 published videos in 2027 (Creativity area). A lifestyle channel:
+ * YouTube roadmap: from "no channel yet" to 6 published videos in 2027 (more only if time allows) (Creativity area). A lifestyle channel:
  * travels, daily life, what she's read, life updates, slow living, wandering around cities (her words, 17 Dec 2026);
- * Postcard 01 by 31 March, one a month after that, every trip becomes a video).
+ * Postcard 01 by 31 March, then about every two months, every trip becomes a video).
  * Static like the Dutch roadmap: ticks live in users.settings.youtubeDone, videos in the `video` table
  * (src/lib/youtube.ts). Each stage's `by` month comes from her plan (seed/plan-2027.json months[].x and video
  * targets), not from a pace forecast: making videos is project work, not study hours.
@@ -52,12 +52,12 @@ export const YT_STAGES: YtStage[] = [
     ["edit", "Edit it, first cut then one tidy pass"],
     ["package", "Title, thumbnail, description and chapters"],
   ], ["Publish Postcard 01", "Your plan: online by 31 March."]),
-  st(5, "2027-06", "A monthly rhythm", "Make a video a month without starting from zero each time.", [
+  st(5, "2027-06", "A steady rhythm", "A video every two months without starting from zero each time.", [
     ["template", "A template project: intro, title font, lower thirds, export preset"],
     ["thumb", "A thumbnail template you only change the photo and words on"],
     ["checklist", "A publish checklist (title, thumbnail, description, chapters, end screen)"],
     ["split", "Film during the week and on trips, edit in the Sunday creative block"],
-  ], ["Videos 2 to 5 online", "Your plan has 5 published by the end of June."]),
+  ], ["Postcard 02 online", "Your plan has 2 published by the end of June."]),
   st(6, "2027-08", "Every trip becomes a video", "Come home from each trip with footage you can actually cut.", [
     ["shotlist", "A trip shot list: arrival, the place wide, food, the two of you, why you came, a goodbye"],
     ["kit", "A packing list: batteries, cards, mic, a small tripod"],
@@ -68,11 +68,11 @@ export const YT_STAGES: YtStage[] = [
     ["compare", "Compare your videos so far: what kept people watching?"],
     ["one", "Change one thing per video (title, thumbnail or the first 30 seconds)"],
     ["comments", "Reply to every comment"],
-  ], ["Write down one thing to keep and one to change", "Based on your first six or more videos."]),
-  st(8, "2027-12", "Twelve and still enjoying it", "12 videos by December, and still loving making them.", [
-    ["steady", "Keep the one-a-month rhythm through the autumn"],
+  ], ["Write down one thing to keep and one to change", "Based on your first four videos."]),
+  st(8, "2027-12", "Six and still enjoying it", "6 videos by December (more only if time allows), and still loving making them.", [
+    ["steady", "Keep the every-two-months rhythm through the autumn"],
     ["reflect", "Year-end look back: which video was the most fun to make, and why?"],
-  ], ["The 12th video goes online", "Your plan: December 2027."]),
+  ], ["The 6th video goes online", "Your plan: December 2027."]),
 ];
 
 /** A stage is done when its steps and its ship task are ticked. The current stage is the first that isn't. */

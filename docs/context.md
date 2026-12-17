@@ -2,7 +2,7 @@
 
 ## Who
 
-- **Maede**, AI Engineer on Rabobank's ResGen team in Utrecht (hybrid: office Tue and Thu, a 10-minute walk from home). Works 09:00–17:00. Temporary contract; Rabobank decides on renewal or a permanent contract by the end of Q3 2027. If not renewed, she starts job hunting right away.
+- **Maede**, AI Engineer on Rabobank's ResGen team in Utrecht (hybrid: office Tue and Wed, a 10-minute walk from home). Works 09:00–17:00. Temporary contract; Rabobank decides on renewal or a permanent contract by the end of Q3 2027. If not renewed, she starts job hunting right away.
 - **Ali**, her husband. Lost a Polarsteps offer when the move was delayed; interviewing now. The plan assumes he starts in February 2027 at €90k gross without the 30% ruling (~€4,150 net/month). He may qualify for the 30% ruling if he starts by about mid-July 2027 (~+€1,200–1,300/month).
 - They moved from Iran to the Netherlands on 18 Nov 2026; renting a furnished house in Utrecht since 1 Dec 2026. Home palette "park and olive" (oat, sage, olive, moss, clay).
 
@@ -18,7 +18,7 @@ Roots and rhythm: push three areas (Health, Creativity, Growth), keep the rest s
 
 | Area | Now → target | Role | Core |
 | --- | --- | --- | --- |
-| Health | 3 → 7 | Push | Strength 2×/week (~1 h, Mon + Wed), 1 run a week (Friday 17:15); run 5 km non-stop by end of June; 5 km under 30 min by December is a stretch on one run a week; +15–20% on 3 lifts vs January baseline |
+| Health | 3 → 7 | Push | Strength 2×/week (~1 h, Mon at home + Wed after the office), 1 run a week (Friday 17:15); run 5 km non-stop by end of June; 5 km under 30 min by December is a stretch on one run a week; +15–20% on 3 lifts vs January baseline |
 | Creativity | 3 → 6 | Push | 6 YouTube videos (more only if time allows), Entry 01 by 31 March, then about every two months; Sunday 2 h creative block; DIY puzzles with Ali |
 | Growth | 3 → 6 | Push | AI Engineering Roadmap before work: 1.5 h on home-office mornings, 1 h on office mornings (~6.5 h/week incl. the 1 h weekly radar); Azure and evaluation first (see `docs/roadmap.md`); ~220 sprint hours in 2027 = 9 sprints. Curiosity box is no longer a goal (free evenings only). Money learning via books + NotebookLM podcasts |
 | Career | 8 → 8 | Push (community) | Permanent contract; internal demo by Q3; meetup talk by Q4; 1 meetup + 1 LinkedIn post a month (roadmap articles can double as posts) |

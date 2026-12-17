@@ -31,10 +31,11 @@ const VISION = {
   note: "Money figures assume Ali starts in February at €90k gross without the 30% ruling (about €4,150 net a month), and a 6-month buffer of about €23k.",
 };
 
-/** Goals for logging. Every target here comes from seed/plan-2027.json, seed/week.json or docs/context.md. */
+/** Goals for logging. Every target here comes from seed/plan-2027.json, seed/week.json or docs/context.md (runs 2–3 and mobility 5–7 confirmed 17 Dec 2026). */
 const GOALS: SeedGoal[] = [
   { key: "gym", area: "health", title: "Gym sessions", type: "range", period: "week", min: 2, max: 3, unit: "sessions", log: "tap", tap: 1 },
-  { key: "run", area: "health", title: "Morning runs", type: "count", period: "week", min: 3, unit: "runs", log: "run" },
+  { key: "run", area: "health", title: "Morning runs", type: "range", period: "week", min: 2, max: 3, unit: "runs", log: "run" },
+  { key: "mobility", area: "health", title: "10-minute mobility", type: "range", period: "week", min: 5, max: 7, unit: "days" },
   { key: "run5k", area: "health", title: "Run 5 km without stopping", type: "milestone", period: "year", due: `${YEAR}-06-30` },
   { key: "run5k30", area: "health", title: "Run 5 km in under 30 minutes", type: "milestone", period: "year", due: `${YEAR}-12-31` },
   { key: "roadmap", area: "growth", title: "AI Engineering Roadmap", type: "range", period: "week", min: 240, max: 300, unit: "min", log: "minutes", tap: 60 },

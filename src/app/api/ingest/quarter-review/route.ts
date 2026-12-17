@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { db, schema as s } from "@/db";
-import { readIngestKey } from "@/lib/inbox";
+import { ingestCaller } from "@/lib/keys";
 import { todayISO } from "@/lib/dates";
 import { isQuarterDay, parseAiReview, quarterStart, reviewToTelegram, saveAiReview } from "@/lib/review-store";
 import { send } from "@/lib/telegram";
@@ -13,11 +13,8 @@ export const maxDuration = 30;
  * Body: { quarterDay?, headline, lesson, joy, adjust, notes, areas: [{ key, score, why }], notify? }
  */
 export async function POST(req: Request) {
-  const key = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
-  const userId = key ? readIngestKey(key) : null;
-  if (!userId) return Response.json({ error: "Bad or missing ingest key" }, { status: 401 });
-  const [me] = await db.select().from(s.users).where(eq(s.users.id, userId));
-  if (!me) return Response.json({ error: "No such user" }, { status: 401 });
+  const me = await ingestCaller(req);
+  if (!me) return Response.json({ error: "Bad, revoked or missing ingest key" }, { status: 401 });
 
   const body = await req.json().catch(() => null);
   const quarterDay = isQuarterDay(body?.quarterDay) ? body.quarterDay : quarterStart(todayISO(me.timezone));

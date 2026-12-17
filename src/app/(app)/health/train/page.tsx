@@ -54,7 +54,7 @@ export default async function TrainPage() {
                 );
               })}
             </ol>
-            <p className="hint" style={{ marginTop: 10 }}>Swapped days are fine: open any session and do it today. What counts is 3 strength sessions, the runs and no gap longer than a few days. Mobility done {w.mobilityCount} of 7 days.</p>
+            <p className="hint" style={{ marginTop: 10 }}>Swapped days are fine: open any session and do it today. The plan has 3 of each; what counts is 2–3 strength sessions, 2–3 runs and no gap longer than a few days. Mobility done {w.mobilityCount} of 7 days.</p>
             <p className="tr-pain">{PAIN_RULES}</p>
           </div>
           <div>

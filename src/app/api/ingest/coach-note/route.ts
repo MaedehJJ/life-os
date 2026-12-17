@@ -1,5 +1,4 @@
-import { eq } from "drizzle-orm";
-import { db, schema as s } from "@/db";
+import { patchSettings } from "@/lib/settings";
 import { isISODate } from "@/lib/api";
 import { send } from "@/lib/telegram";
 import { ingestCaller } from "../food/auth";
@@ -17,7 +16,7 @@ export async function POST(req: Request) {
   const text = b.text.trim().slice(0, 3000);
   const notes = [...(me.settings?.coachNotes ?? []).filter((n) => n.week !== b.week), { week: b.week as string, text, at: new Date().toISOString() }]
     .sort((x, y) => x.week.localeCompare(y.week)).slice(-12);
-  await db.update(s.users).set({ settings: { ...(me.settings ?? {}), coachNotes: notes } }).where(eq(s.users.id, me.id));
+  await patchSettings(me.id, { coachNotes: notes });
   let telegram: boolean | null = null;
   if (b.notify === true && me.settings?.telegramChatId) {
     const prod = process.env.VERCEL_PROJECT_PRODUCTION_URL;

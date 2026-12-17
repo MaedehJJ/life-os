@@ -1,8 +1,9 @@
 import { headers } from "next/headers";
 import { getMe } from "@/lib/me";
-import { makeToken, linkSecret } from "@/lib/secret";
+import { linkSecret } from "@/lib/secret";
+import { keyFor } from "@/lib/keys";
 import { botUsername, linkCode, telegramReady } from "@/lib/telegram";
-import { ingestKey, recentDigests } from "@/lib/inbox";
+import { recentDigests } from "@/lib/inbox";
 import { mcpToken } from "@/lib/mcp";
 import ConnectionsClient from "./ConnectionsClient";
 
@@ -12,7 +13,7 @@ export default async function ConnectionsPage() {
   const me = (await getMe())!;
   const h = await headers();
   const origin = `${h.get("x-forwarded-proto") ?? "https"}://${h.get("host")}`;
-  const feedToken = makeToken("cal-feed", me.id);
+  const feedToken = keyFor("cal", me);
   const bot = telegramReady() ? await botUsername() : null;
   const code = linkCode(me.id);
   const mcp = mcpToken(me);
@@ -30,7 +31,7 @@ export default async function ConnectionsPage() {
         linked: !!me.settings?.telegramChatId,
       }}
       mcpUrl={mcp ? `${origin}/api/mcp/${mcp}` : null}
-      digest={{ key: ingestKey(me.id), url: `${origin}/api/ingest/email-digest`, host: h.get("host") ?? "", last: lastDigest?.day ?? null }}
+      digest={{ key: keyFor("ingest", me), url: `${origin}/api/ingest/email-digest`, host: h.get("host") ?? "", last: lastDigest?.day ?? null }}
     />
   );
 }

@@ -17,6 +17,10 @@ export default function ConnectionsClient(p: Props) {
   const [note, setNote] = useState<string | null>(null);
   const [keyCopied, setKeyCopied] = useState(false);
   const mcp = useSave();
+  const reset = useSave();
+  const resetSecret = async (which: "ingest" | "calendar", text: string) => {
+    if (confirm(text) && await reset.call("POST", "/api/connections/reset", { which })) { setCopied(false); setKeyCopied(false); }
+  };
   const [mcpCopied, setMcpCopied] = useState(false);
   const webcal = p.feedUrl?.replace(/^https?:/, "webcal:");
 
@@ -52,6 +56,7 @@ export default function ConnectionsClient(p: Props) {
               <div className="row">
                 <a className="btn primary" href={`https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal!)}`} target="_blank" rel="noreferrer">Add to Google Calendar</a>
                 <button className="linkbtn sm" onClick={() => { navigator.clipboard.writeText(p.feedUrl!); setCopied(true); }}>{copied ? "Copied ✓" : "Copy feed address"}</button>
+                <button className="linkbtn sm" disabled={reset.busy} onClick={() => resetSecret("calendar", "Make a new feed address? The old one stops working, so remove the old calendar in Google and add it again.")}>Reset address</button>
               </div>
             ) : <p className="small muted">Needs LINK_SECRET.</p>}
           </section>
@@ -124,7 +129,9 @@ export default function ConnectionsClient(p: Props) {
                 <li>In Claude, open the Life OS project settings → Cloud environment → the gear beside <b>Default</b> → <b>Network secrets</b>. Add host <code>{p.digest.host}</code>, header <code>Authorization</code>, and paste the key as the value.</li>
               </ol>
             ) : <p className="small muted">Needs LINK_SECRET.</p>}
-            <p className="small muted">The key only lets Claude post digests for you; it can&apos;t read anything. Changing LINK_SECRET revokes it.</p>
+            <p className="small muted">Claude&apos;s scheduled tasks (email digest, food estimates, Sunday coaching, quarterly review) all use this key. It can post those for you and read your training, food and year export, so treat it like a password. If it ever leaks, reset it and paste the new one into the network secret.</p>
+            {p.digest.key && <button className="linkbtn sm" disabled={reset.busy} onClick={() => resetSecret("ingest", "Make a new ingest key? The old one stops working at once, so paste the new key into Claude's network secret before the next scheduled run.")}>Reset key</button>}
+            {reset.error && <p className="err">{reset.error}</p>}
           </section>
         </div>
       </div>

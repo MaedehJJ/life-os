@@ -2,7 +2,6 @@ import "server-only";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import type { User } from "@/db/schema";
-import { makeToken, readToken } from "./secret";
 import { todayISO } from "./dates";
 
 /**
@@ -11,8 +10,6 @@ import { todayISO } from "./dates";
  * The app stores it, turns tasks into rows (source = 'email'), and pushes the digest to the linked Telegram chat.
  */
 
-export const ingestKey = (userId: number) => makeToken("email-ingest", userId, 32);
-export const readIngestKey = (key: string) => readToken("email-ingest", key, 32);
 
 export type Newsletter = { sender: string; title: string; summary: string; url?: string };
 export type ThreadRef = { id: string; url?: string; subject?: string };

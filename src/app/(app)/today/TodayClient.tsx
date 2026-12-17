@@ -47,6 +47,8 @@ export default function TodayClient(props: {
   calendar?: React.ReactNode;
   /** Server-rendered, streamed in: open tasks from the Inbox (email digest). */
   inbox?: React.ReactNode;
+  /** Today's training session: the first thing under the hero, since it decides the morning. */
+  training?: React.ReactNode;
   sprint: { key: string; title: string; order: number } | null; nonNegotiables: string[];
   dutchStage: { key: string; title: string; n: number } | null;
 }) {
@@ -147,6 +149,8 @@ export default function TodayClient(props: {
           )}
         </div>
       </section>
+
+      {props.training}
 
       {tiles.length > 0 && (
         <section className="tsec">

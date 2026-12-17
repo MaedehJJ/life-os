@@ -23,7 +23,7 @@ export async function GET(req: Request) {
   return Response.json({
     person: me.name, today, block_start: trainingStart(me), block_week: blockWeek(me, today),
     gym: t.gym, runs: t.runs.map((r) => ({ ...r, meta: { ...r.meta, track: undefined } })),
-    mobility_days: (me.settings?.mobilityDays ?? []).filter((d) => d >= since),
+    mobility_days: t.mobility.filter((d) => d >= since),
     weights, food_days: foodDays, checkin_week: checkin, health_score: score,
     coach_notes: (me.settings?.coachNotes ?? []).slice(-3),
   });

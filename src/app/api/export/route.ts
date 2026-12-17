@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import { buildExport } from "@/lib/export";
-import { readIngestKey } from "@/lib/inbox";
+import { ingestCaller } from "@/lib/keys";
 
 /**
  * Read-only export so Claude (or a script) can run the quarterly review from real data.
@@ -20,13 +20,13 @@ const tokenOk = (header: string | null) => {
 
 export async function GET(req: Request) {
   const auth = req.headers.get("authorization");
-  const keyUser = readIngestKey(auth?.replace(/^Bearer\s+/i, "") ?? "");
+  const keyUser = tokenOk(auth) ? null : await ingestCaller(req);
   if (!keyUser && !tokenOk(auth)) return Response.json({ error: "unauthorized" }, { status: 401 });
   const url = new URL(req.url);
   const slug = url.searchParams.get("user") ?? "maede";
   const year = Number(url.searchParams.get("year") ?? 2027);
   if (!Number.isInteger(year) || year < 2020 || year > 2100) return Response.json({ error: "bad year" }, { status: 400 });
-  const [me] = await db.select().from(s.users).where(keyUser ? eq(s.users.id, keyUser) : eq(s.users.slug, slug));
+  const [me] = keyUser ? [keyUser] : await db.select().from(s.users).where(eq(s.users.slug, slug));
   if (!me) return Response.json({ error: "unknown user" }, { status: 404 });
 
   return Response.json(await buildExport(me, year));

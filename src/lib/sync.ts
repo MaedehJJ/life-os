@@ -71,3 +71,8 @@ export function onQueue(fn: (n: number) => void) {
 
 export const uid = () =>
   (crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);
+
+/** Drop queued writes (sign-out: they belong to the person leaving, not the next one on this device). */
+export function clearQueue() {
+  try { write([]); } catch { /* storage unavailable */ }
+}

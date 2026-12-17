@@ -1,14 +1,10 @@
-import { eq } from "drizzle-orm";
-import { db, schema as s } from "@/db";
 import { buildFeed } from "@/lib/calendar";
-import { readToken } from "@/lib/secret";
+import { userForKey } from "@/lib/keys";
 
 /** Life OS as a subscribable calendar: secret-URL auth, like Google's own iCal addresses. */
 export async function GET(req: Request, ctx: { params: Promise<{ token: string }> }) {
   const { token } = await ctx.params;
-  const id = readToken("cal-feed", token.replace(/\.ics$/, ""));
-  if (!id) return new Response("not found", { status: 404 });
-  const [me] = await db.select().from(s.users).where(eq(s.users.id, id));
+  const me = await userForKey("cal", token.replace(/\.ics$/, ""));
   if (!me) return new Response("not found", { status: 404 });
   const prod = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   const body = await buildFeed(me, prod ? `https://${prod}` : new URL(req.url).origin);

@@ -1,6 +1,5 @@
-import { eq } from "drizzle-orm";
-import { db, schema as s } from "@/db";
-import { digestToTelegram, ingest, newslettersToTelegram, parseIngest, readIngestKey, seenThreadIds } from "@/lib/inbox";
+import { ingestCaller } from "@/lib/keys";
+import { digestToTelegram, ingest, newslettersToTelegram, parseIngest, seenThreadIds } from "@/lib/inbox";
 import { todayISO } from "@/lib/dates";
 import { send } from "@/lib/telegram";
 
@@ -11,13 +10,7 @@ export const maxDuration = 30;
  * the per-user signed key shown on More → Connections (derived from LINK_SECRET, so no new Vercel variable).
  * Body: { day?, summary_md, newsletters?[], thread_refs?[], tasks?[{ title, due?, source_ref, source_url? }], notify? }
  */
-async function caller(req: Request) {
-  const key = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
-  const userId = key ? readIngestKey(key) : null;
-  if (!userId) return null;
-  const [me] = await db.select().from(s.users).where(eq(s.users.id, userId));
-  return me ?? null;
-}
+const caller = ingestCaller;
 
 /**
  * Thread ids the last 4 days' digests already covered, so the run can look back 3 days (late forwarded mail)

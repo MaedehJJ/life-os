@@ -7,7 +7,8 @@ import { getRoadmap } from "./roadmap";
 import { currentStage } from "./dutch-plan";
 
 /** Minutes are summed; everything else counts log rows. */
-export const measure = (g: Pick<Goal, "unit">) => (g.unit === "min" ? "sum" : "count");
+import { measure } from "./goal-math";
+export { measure };
 
 export type GoalProgress = {
   id: number; key: string | null; title: string; type: Goal["type"]; period: Goal["period"];

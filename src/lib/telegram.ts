@@ -1,4 +1,5 @@
 import "server-only";
+import { patchSettings } from "@/lib/settings";
 import { eq, sql } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import type { User } from "@/db/schema";
@@ -8,7 +9,8 @@ import { getToday, getWeek } from "./data";
 import { addDays, fmtHours, longDate, todayISO, weekday, weekRange } from "./dates";
 import { createLog, undoLastToday } from "./logs";
 import { getRoadmap } from "./roadmap";
-import { makeToken, readToken, sign } from "./secret";
+import { readLinkCode } from "./link-code";
+import { sign } from "./secret";
 
 const API = "https://api.telegram.org";
 export const telegramReady = () => !!process.env.TELEGRAM_BOT_TOKEN && !!sign("tg-webhook", 0);
@@ -38,8 +40,7 @@ export async function botUsername(): Promise<string | null> {
   } catch { return null; }
 }
 
-/** Deep-link payload for /start: "<userId>_<sig>" (Telegram allows [A-Za-z0-9_-], max 64). */
-export const linkCode = (userId: number) => makeToken("tg-link", userId, 20)?.replace(".", "_") ?? null;
+export { LINK_TTL_S, linkCode, readLinkCode } from "./link-code";
 
 const h = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -129,11 +130,11 @@ export async function handleUpdate(update: { message?: { chat?: { id?: number; t
   const cmd = cmdRaw.toLowerCase().replace(/@\w+$/, "");
 
   if (cmd === "/start" && args[0]) {
-    const id = readToken("tg-link", args[0].replace("_", "."), 20);
-    if (!id) return void send(chatId, "That link isn't valid. Open Life OS → More → Connections and tap Connect Telegram again.");
+    const id = readLinkCode(args[0]);
+    if (!id) return void send(chatId, "That link isn't valid or has expired (they work for an hour). Open Life OS → More → Connections and tap Connect Telegram again.");
     const [u] = await db.select().from(s.users).where(eq(s.users.id, id));
     if (!u) return void send(chatId, "No such Life OS account.");
-    await db.update(s.users).set({ settings: { ...u.settings, telegramChatId: chatId } }).where(eq(s.users.id, u.id));
+    await patchSettings(u.id, { telegramChatId: chatId });
     return void send(chatId, `Connected to ${h(u.name)}'s Life OS. You'll get a short brief around 7:00.\n\n${HELP}`);
   }
 

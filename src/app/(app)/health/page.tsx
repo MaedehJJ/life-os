@@ -5,6 +5,8 @@ import { foodBetween, measuresSince, sumDay, targets, training, weeklyWeights } 
 import { BarChart } from "@/components/charts";
 import { BodyLog, FoodList, MealLogger, Targets } from "./HealthClient";
 import { checkinWeek, healthScore, weekCheckin } from "@/lib/health-week";
+import { blockWeek, habitBands, trainingStart } from "@/lib/training";
+import { bandLabel } from "@/lib/bands";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +26,9 @@ export default async function HealthPage() {
     training(me, weekStart, addDays(weekStart, 6)),
   ]);
   const [cf, ct] = checkinWeek(today);
-  const [ci, hs] = await Promise.all([weekCheckin(me, cf, ct), healthScore(me, today)]);
+  const [ci, hs, band] = await Promise.all([weekCheckin(me, cf, ct), healthScore(me, today), habitBands(me)]);
+  // Before the first block week is over there's nothing to check in on: one "starts" card instead of zeros.
+  const notYet = blockWeek(me, ct) === 0 && !hs.hasData;
   const note = (me.settings?.coachNotes ?? []).at(-1);
 
   const day = sumDay(todayFood);
@@ -75,8 +79,8 @@ export default async function HealthPage() {
             </Link>
             <h2 style={{ fontSize: 24, marginBottom: 12 }}>This week</h2>
             <div className="kpis light hl-kpis">
-              <div className="kpi"><b>{train.gym.length}</b><span>gym session{train.gym.length === 1 ? "" : "s"} (aim 3)</span></div>
-              <div className="kpi"><b>{train.runs.length}</b><span>run{train.runs.length === 1 ? "" : "s"}{train.runs.length ? ` · ${Math.round(train.runs.reduce((a, r) => a + r.km, 0) * 10) / 10} km` : ""}</span></div>
+              <div className="kpi"><b>{train.gym.length}</b><span>gym session{train.gym.length === 1 ? "" : "s"} (aim {bandLabel(band.gym)})</span></div>
+              <div className="kpi"><b>{train.runs.length}</b><span>run{train.runs.length === 1 ? "" : "s"}{train.runs.length ? ` · ${Math.round(train.runs.reduce((a, r) => a + r.km, 0) * 10) / 10} km` : ""} (aim {bandLabel(band.run)})</span></div>
               <div className="kpi"><b>{avg7 != null ? k(avg7) : "–"}</b><span>kcal a day, last 7 logged days</span></div>
               <div className="kpi"><b>{thisW ? `${thisW.avg} kg` : latest ? `${latest.weightKg} kg` : "–"}</b>
                 <span>{thisW ? `average this week${delta != null ? ` · ${delta > 0 ? "+" : ""}${delta} kg vs last` : ""}` : latest ? `last weighed ${short(latest.day)}` : "weekly average weight"}</span></div>
@@ -88,6 +92,16 @@ export default async function HealthPage() {
         </div>
       </section>
 
+      {notYet ? (
+        <section className="sec">
+          <div className="wrap">
+            <div className="panel hl-checkin">
+              <p className="ctitle">Your training block starts {wd(trainingStart(me))} {short(trainingStart(me))}</p>
+              <p className="csub">After its first week, the Sunday check-in (sessions against the plan, food, weight) and your Health score from the data show up here. Until then there&apos;s nothing to judge, so no zeros.</p>
+            </div>
+          </div>
+        </section>
+      ) : (
       <section className="sec">
         <div className="wrap cards2">
           <div className="panel hl-checkin">
@@ -116,6 +130,7 @@ export default async function HealthPage() {
           </div>
         </div>
       </section>
+      )}
 
       <section className="sec">
         <div className="wrap cards2">

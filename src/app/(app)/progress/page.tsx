@@ -60,7 +60,7 @@ export default async function ProgressPage() {
         <div className="wrap">
           <p className="eyebrow">Progress</p>
           <h1>How it&apos;s actually going</h1>
-          <p>Straight from your logs, no smoothing. Gym is judged against the 2–3 a week range, Dutch against its weekly hours, savings against the month-end plan.</p>
+          <p>Straight from your logs, no smoothing. Gym is judged against its weekly target, Dutch against its weekly hours, savings against the month-end plan.</p>
           <div className="kpis">
             <div className="kpi"><b>{gymAvg.toFixed(1)}</b><span>gym sessions a week on average</span></div>
             <div className="kpi"><b>{longestGap ? `${longestGap} d` : "–"}</b><span>longest gap between gym sessions</span></div>
@@ -72,7 +72,7 @@ export default async function ProgressPage() {
       <section className="sec">
         <div className="wrap cards2">
           <div className="panel" style={{ background: "var(--bg)", border: "1px solid var(--line)" }}>
-            <BarChart title="Gym sessions per week" sub={`Weeks from ${short(weeks[0] ?? today)}. Shaded: the 2–3 target.`}
+            <BarChart title="Gym sessions per week" sub={`Weeks from ${short(weeks[0] ?? today)}. Shaded: the target.`}
               data={gym} colour="#d9583b" band={p.gymGoal?.min != null ? { min: p.gymGoal.min, max: p.gymGoal.max ?? p.gymGoal.min, label: `${p.gymGoal.min}–${p.gymGoal.max ?? p.gymGoal.min} a week` } : undefined}
               labelEvery={Math.max(1, Math.ceil(gym.length / 8))} />
           </div>

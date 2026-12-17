@@ -23,7 +23,7 @@ export async function GET(req: Request) {
   const [checkin, score] = await Promise.all([weekCheckin(me, cf, ct), healthScore(me, today)]);
   return Response.json({
     person: me.name, today, block_start: trainingStart(me), block_week: blockWeek(me, today),
-    plan: "Current schedule (overrides any older schedule in a prompt): 2 strength sessions a week (A Monday, B Wednesday, ~1 h at Basic-Fit) and 1 outdoor run/walk on Friday after work; other days rest, a walk and 10-min mobility. Score aims: 2 strength, 1 run, 5+ mobility days.",
+    plan: "Current schedule (overrides any older schedule in a prompt): 2 strength sessions a week (A Monday, B Wednesday, ~1 h at Basic-Fit) and 2 outdoor 30-min morning runs/walks, Tuesday and Friday at 8:00; other days rest, a walk and 10-min mobility. Score aims: 2 strength, 2 runs, 5+ mobility days.",
     run_this_week: runFor(blockWeek(me, today)),
     gym: t.gym, runs: t.runs.map((r) => ({ ...r, meta: { ...r.meta, track: undefined } })),
     mobility_days: (me.settings?.mobilityDays ?? []).filter((d) => d >= since),

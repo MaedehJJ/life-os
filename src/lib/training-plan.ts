@@ -132,21 +132,21 @@ export const WATCH: Record<string, string[]> = {
   carry: ["Leaning to one side or back: stand tall like a string pulls your head up", "Shoulders rounding forward: shoulders back and down", "Grip slipping: put the weights down safely, rest, then go again"],
 };
 
-/** Run/walk progression, outside, one run a week (Friday after work). Slower than a 3-runs-a-week couch-to-5k on purpose. */
+/** Run/walk progression, outside, two 30-minute morning runs a week (~8:00), same session both days. Every session fits 30 min including the 5-min walks either side. */
 export type RunPlan = { run: number; walk: number; reps: number; note: string };
 export const RUNS: RunPlan[] = [
   { run: 60, walk: 90, reps: 6, note: "Very easy jog. You should be able to talk in full sentences." },
   { run: 90, walk: 90, reps: 6, note: "Same easy pace, a little longer." },
   { run: 120, walk: 90, reps: 5, note: "Two minutes at a time. Still slow." },
-  { run: 180, walk: 90, reps: 4, note: "Three minutes. If the last one is a fight, repeat last week." },
-  { run: 180, walk: 60, reps: 5, note: "Three minutes again, shorter walks. One run a week builds slowly: consolidating is part of the plan." },
+  { run: 180, walk: 90, reps: 5, note: "Three minutes. If the last one is a fight, repeat last week." },
   { run: 240, walk: 90, reps: 4, note: "Four minutes. Slow down rather than stop." },
-  { run: 360, walk: 120, reps: 3, note: "Six minutes. Easy: heart rate mostly in zone 2–3." },
-  { run: 420, walk: 120, reps: 3, note: "Seven minutes." },
-  { run: 600, walk: 120, reps: 2, note: "Ten minutes, twice." },
-  { run: 720, walk: 120, reps: 2, note: "Twelve minutes, twice." },
-  { run: 900, walk: 90, reps: 2, note: "Fifteen minutes, twice." },
-  { run: 1200, walk: 0, reps: 1, note: "Twenty minutes without walking. Your first continuous run." },
+  { run: 300, walk: 90, reps: 3, note: "Five minutes. Easy: heart rate mostly in zone 2–3." },
+  { run: 360, walk: 60, reps: 3, note: "Six minutes, shorter walks." },
+  { run: 480, walk: 90, reps: 2, note: "Eight minutes, twice." },
+  { run: 540, walk: 60, reps: 2, note: "Nine minutes, twice." },
+  { run: 900, walk: 0, reps: 1, note: "Fifteen minutes without walking. Your first continuous run." },
+  { run: 1080, walk: 0, reps: 1, note: "Eighteen minutes." },
+  { run: 1200, walk: 0, reps: 1, note: "Twenty minutes non-stop, about 3 km at an easy pace." },
 ];
 export const RUN_WARM = 300, RUN_COOL = 300;
 
@@ -155,12 +155,12 @@ export const DEFAULT_START = "2026-12-21";
 
 export type DayPlan = { kind: "A" | "B" | "run" | "rest"; optional?: boolean };
 
-/** 2 strength + 1 run a week (her choice, 17 Dec): Mon Strength A, Wed Strength B, Fri run (17:15, after work); other days rest + mobility. weekday: 1 = Mon … 7 = Sun. */
+/** 2 strength + 2 short morning runs a week (her choice, 17 Dec): Mon Strength A, Wed Strength B (17:30), runs Tue + Fri at 8:00 (30 min); other days rest + mobility. weekday: 1 = Mon … 7 = Sun. */
 export function dayPlan(_week: number, weekday: number): DayPlan {
   switch (weekday) {
     case 1: return { kind: "A" };
     case 3: return { kind: "B" };
-    case 5: return { kind: "run" };
+    case 2: case 5: return { kind: "run" };
     default: return { kind: "rest" };
   }
 }
@@ -172,7 +172,7 @@ export const exercisesFor = (s: Strength, week: number) => s.exercises.filter((e
 export const PHASES = [
   { from: 1, to: 4, name: "Foundation", text: "Learn the movements and find your weights. Finish every set feeling you could do 3 more reps." },
   { from: 5, to: 8, name: "Build", text: "Add weight when all sets hit the top of the range with 2 reps to spare: the smallest step up (1–2 kg dumbbells, one plate on machines)." },
-  { from: 9, to: 12, name: "Strength and stamina", text: "Keep adding weight slowly; runs become continuous. Week 12 ends with a re-test of the lifts and a 20-minute continuous run." },
+  { from: 9, to: 12, name: "Strength and stamina", text: "Keep adding weight slowly; runs become continuous. Week 12 ends with a re-test of the lifts and a 20-minute non-stop run." },
 ];
 export const phaseOf = (week: number) => PHASES.find((p) => week >= p.from && week <= p.to) ?? PHASES[0];
 

@@ -33,7 +33,7 @@ export const YT_STAGES: YtStage[] = [
     ["defaults", "Upload defaults in YouTube Studio: description template, category, language"],
   ], ["The channel page is live", "Empty is fine. It just has to look like yours."]),
   st(2, "2027-02", "Learn to film", "Footage you want to edit: steady, well lit, with clean sound.", [
-    ["course", "Videography course on Saturday mornings (Q1)"],
+    ["course", "Videography course in the Sunday creative block (Q1)"],
     ["shots", "Shot sizes and the five-shot sequence (hands, face, wide, over the shoulder, unusual angle)"],
     ["camera", "Camera settings: frame rate, locked exposure and focus, 4K or 1080p"],
     ["sound", "Sound: a clip-on mic, and record 10 seconds of room tone"],

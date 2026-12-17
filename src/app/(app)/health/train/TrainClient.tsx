@@ -1,5 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import MoveDemo from "@/components/MoveDemo";
+import { demoForKey, demoForStep } from "@/lib/move-demos";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSave } from "@/lib/useSave";
@@ -136,7 +138,7 @@ async function postLog(body: unknown): Promise<string | null> {
 
 /* ---------------- strength ---------------- */
 
-type Ex = { key: string; name: string; sets: number; reps: string; rest: number; load: boolean; cues: string[]; swap?: string; howTo: string };
+type Ex = { key: string; name: string; sets: number; reps: string; rest: number; load: boolean; cues: string[]; swap?: string; howTo: string; watch: string[] };
 type Step = { name: string; detail: string; seconds?: number; perSide?: boolean };
 type SetRow = { kg: string; reps: string; done: boolean };
 
@@ -222,11 +224,14 @@ export function StrengthSession({ session, week, today, exercises, warmup, coold
             <article key={e.key} className={`card tr-ex ${done ? "done" : ""}`}>
               <header>
                 <span className="tr-n">{n + 1}</span>
+                <MoveDemo id={demoForKey(e.key)} name={e.name} size="thumb" />
                 <div><b>{e.name}</b><small>{e.sets} × {e.reps} · rest {e.rest} s{l ? ` · last time ${l.sets.map((x) => `${x.kg ?? "–"}×${x.reps ?? "–"}`).join(", ")}` : ""}</small></div>
               </header>
               <details className="tr-cues">
-                <summary>How to</summary>
+                <summary>How to · watch out</summary>
+                <MoveDemo id={demoForKey(e.key)} name={e.name} />
                 <ul>{e.cues.map((c) => <li key={c}>{c}</li>)}</ul>
+                {e.watch.length > 0 && <div className="tr-watch"><b>Watch out for</b><ul>{e.watch.map((c) => <li key={c}>{c}</li>)}</ul></div>}
                 {e.swap && <p>Hurts or machine taken? Do <b>{e.swap}</b> instead.</p>}
                 <a href={e.howTo} target="_blank" rel="noreferrer">Watch the movement →</a>
               </details>
@@ -269,6 +274,7 @@ function StepList({ steps, done, toggle, timer }: { steps: Step[]; done: boolean
       {steps.map((s, k) => (
         <li key={k} className={done[k] ? "on" : ""}>
           <button type="button" className="tr-tick" aria-pressed={!!done[k]} aria-label={`${s.name} done`} onClick={() => toggle(k)}>✓</button>
+          <MoveDemo id={demoForStep(s.name)} name={s.name} size="thumb" />
           <div><b>{s.name}</b><span>{s.detail}</span></div>
           {s.seconds ? <button type="button" className="btn sm" onClick={() => timer(s.seconds! * (s.perSide ? 2 : 1), s.name)}>{clock(s.seconds * (s.perSide ? 2 : 1))}</button> : null}
         </li>
@@ -365,6 +371,7 @@ export function GuidedSession({ kind, phases, today, week, plan, intro, pain, do
         <div className={`tr-guide ${cur?.kind ?? ""}`}>
           <small>{g.started ? `Step ${g.i + 1} of ${phases.length}` : "Ready"}</small>
           <b className="tr-phase">{cur?.label}</b>
+          {cur && <MoveDemo id={demoForStep(cur.label)} name={cur.label} />}
           <span className="tr-clock">{clock(Math.ceil(g.left))}</span>
           {cur?.detail && <p>{cur.detail}</p>}
           <div className="tr-prog"><i style={{ width: `${(passed / total) * 100}%` }} /></div>

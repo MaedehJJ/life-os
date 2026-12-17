@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getMe } from "@/lib/me";
 import { todayISO } from "@/lib/dates";
 import { lastSets, planWeek, thisWeek } from "@/lib/training";
-import { BRACE, MOBILITY, POSTURE, PAIN_RULES, RUN_COOL, RUN_WARM, STRENGTH, exercisesFor, howTo, mmss, runFor, runMinutes } from "@/lib/training-plan";
+import { WATCH, BRACE, MOBILITY, POSTURE, PAIN_RULES, RUN_COOL, RUN_WARM, STRENGTH, exercisesFor, howTo, mmss, runFor, runMinutes } from "@/lib/training-plan";
 import { GuidedSession, StrengthSession, type Phase } from "../TrainClient";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +23,7 @@ export default async function SessionPage({ params }: { params: Promise<{ sessio
     const last = await lastSets(me);
     title = s.title; sub = `${s.focus} · week ${week} · about 55 minutes`;
     body = <StrengthSession session={s.key} week={week} today={today} brace={BRACE} pain={PAIN_RULES} doneToday={todayDone.gym}
-      exercises={exercisesFor(s, week).map((e) => ({ key: e.key, name: e.name, sets: e.sets, reps: e.reps, rest: e.rest, load: e.load, cues: e.cues, swap: e.swap, howTo: howTo(e) }))}
+      exercises={exercisesFor(s, week).map((e) => ({ key: e.key, name: e.name, sets: e.sets, reps: e.reps, rest: e.rest, load: e.load, cues: e.cues, swap: e.swap, howTo: howTo(e), watch: WATCH[e.key] ?? [] }))}
       warmup={s.warmup} cooldown={s.cooldown} last={last} />;
   } else if (session === "run") {
     const r = runFor(week);

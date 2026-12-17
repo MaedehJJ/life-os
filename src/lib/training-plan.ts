@@ -87,7 +87,7 @@ export const STRENGTH: Record<"A" | "B", Strength> = {
     ],
   },
   B: {
-    key: "B", title: "Strength B", focus: "Legs, rows, core control", warmup: WARMUP, cooldown: COOLDOWN,
+    key: "B", title: "Strength B", focus: "Legs, rows, core, carry", warmup: WARMUP, cooldown: COOLDOWN,
     exercises: [
       { key: "legpress", name: "Leg press", sets: 3, reps: "10", rest: 90, load: true,
         cues: ["Feet hip-width, middle of the platform", "Lower until your hips are about to lift off the seat, not further", "Lower back stays on the pad the whole time"] },
@@ -105,6 +105,9 @@ export const STRENGTH: Record<"A" | "B", Strength> = {
         cues: ["Cable at chest height, stand side-on", "Press the handle straight out and hold 2 s without rotating", "Core does the work; ribs down"] },
       { key: "sideplank", name: "Side plank (knees down to start)", sets: 2, reps: "20–30 s per side", rest: 45, load: false,
         cues: ["Elbow under the shoulder", "Hips high, body in a line", "Go to straight legs when 30 s is easy"] },
+      { key: "carry", name: "Farmer's carry", sets: 3, reps: "about 30 m", rest: 60, load: true,
+        cues: ["A heavy dumbbell in each hand, arms long, shoulders down and back", "Stand tall, ribs down, chin tucked; walk with short, steady steps", "Grip gives out first? Rest and go again. Start around 8–10 kg per hand"],
+        swap: "Hold the dumbbells standing still for 30 s if the gym is crowded" },
     ],
   },
 };

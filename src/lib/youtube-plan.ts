@@ -1,7 +1,7 @@
 /**
  * YouTube roadmap: from "no channel yet" to 12 published videos in 2027 (Creativity area). A lifestyle channel:
  * travels, daily life, what she's read, life updates, slow living, wandering around cities (her words, 17 Dec 2026);
- * Entry 01 by 31 March, one a month after that, every trip becomes a video).
+ * Postcard 01 by 31 March, one a month after that, every trip becomes a video).
  * Static like the Dutch roadmap: ticks live in users.settings.youtubeDone, videos in the `video` table
  * (src/lib/youtube.ts). Each stage's `by` month comes from her plan (seed/plan-2027.json months[].x and video
  * targets), not from a pace forecast: making videos is project work, not study hours.
@@ -27,7 +27,7 @@ const st = (n: number, by: string, title: string, goal: string, steps: [string, 
 export const YT_STAGES: YtStage[] = [
   st(1, "2027-01", "Set up the channel", "A channel page that's ready before the first video is.", [
     ["name", "Channel name and @handle (check they're free on Instagram too)"],
-    ["format", "Decide the format: “Entry 01, 02…”, a lifestyle channel (travel, daily life, books, slow living, city walks), roughly how long"],
+    ["format", "Decide the format: “Postcard 01 · place or topic” (channel: Postcards from Maya, @postcardsfrommaya; sign off with a “Love, Maya” card), a lifestyle channel (travel, daily life, books, slow living, city walks), roughly how long"],
     ["mix", "Write down the 4–6 kinds of video you'll rotate between, and five first ideas in the pipeline"],
     ["look", "Profile picture, banner and a two-line About"],
     ["defaults", "Upload defaults in YouTube Studio: description template, category, language"],
@@ -46,12 +46,12 @@ export const YT_STAGES: YtStage[] = [
     ["colour", "Basic colour: white balance, exposure, one look for the channel"],
     ["export", "Export settings for YouTube, saved as a preset"],
   ], ["Edit the practice clip end to end and export it", "Watch it on your phone, the way viewers will."]),
-  st(4, "2027-03", "Entry 01", "The first video online by 31 March, finished rather than perfect.", [
+  st(4, "2027-03", "Postcard 01", "The first video online by 31 March, finished rather than perfect.", [
     ["outline", "Outline, not a script: the opening, three to five moments, the ending"],
     ["film", "Film it (planned for February)"],
     ["edit", "Edit it, first cut then one tidy pass"],
     ["package", "Title, thumbnail, description and chapters"],
-  ], ["Publish Entry 01", "Your plan: online by 31 March."]),
+  ], ["Publish Postcard 01", "Your plan: online by 31 March."]),
   st(5, "2027-06", "A monthly rhythm", "Make a video a month without starting from zero each time.", [
     ["template", "A template project: intro, title font, lower thirds, export preset"],
     ["thumb", "A thumbnail template you only change the photo and words on"],

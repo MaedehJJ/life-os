@@ -95,7 +95,7 @@ export default async function RoadmapsHub() {
       pct: Math.min(100, (yt.published / yt.planYear) * 100), pctLabel: `of ${yt.planYear} videos`,
       now: yt.current ? `Stage ${yt.current.n}: ${yt.current.title}${yt.current.late ? " (running late)" : ""}` : "Every stage is done",
       stats: [
-        yt.planByNow ? { b: `${yt.published} / ${yt.planByNow}`, s: "published / plan" } : { b: "31 Mar", s: "Entry 01 due" },
+        yt.planByNow ? { b: `${yt.published} / ${yt.planByNow}`, s: "published / plan" } : { b: "31 Mar", s: "Postcard 01 due" },
         { b: `${yt.videos.filter((v) => v.stage !== "idea" && v.stage !== "published").length}`, s: "in progress" },
         { b: `${yt.videos.filter((v) => v.stage === "idea").length}`, s: "ideas" },
       ],

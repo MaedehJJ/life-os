@@ -324,6 +324,11 @@ function HobbySheet({ h, today, sessions, onClose, onLog, onEdit, onHooked }: {
   const save = useSave();
   const [lesson, setLesson] = useState(h.lesson ?? "");
   const [dropping, setDropping] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const remove = async () => {
+    if (!removing) { setRemoving(true); return; }
+    if (await save.call("DELETE", `/api/hobbies/${h.id}`)) onClose();
+  };
   const due = h.status === "trying" && h.sessions >= h.tries;
   const move = async (to: HobbyStatus) => {
     if (to === "dropped" && !dropping) { setDropping(true); return; }
@@ -370,6 +375,9 @@ function HobbySheet({ h, today, sessions, onClose, onLog, onEdit, onHooked }: {
       )}
       {save.error && <p className={c.err}>{save.error}</p>}
       <div className="actions">
+        <button type="button" className="btn danger" onClick={remove} disabled={save.busy}>
+          {removing ? (h.sessions ? `Remove with ${h.sessions} session${h.sessions === 1 ? "" : "s"}?` : "Tap to confirm") : "Remove"}
+        </button>
         <button type="button" className="btn" onClick={onEdit}>Edit</button>
         <button type="button" className="btn" onClick={onClose}>Close</button>
       </div>

@@ -105,11 +105,31 @@ export const STRENGTH: Record<"A" | "B", Strength> = {
         cues: ["Cable at chest height, stand side-on", "Press the handle straight out and hold 2 s without rotating", "Core does the work; ribs down"] },
       { key: "sideplank", name: "Side plank (knees down to start)", sets: 2, reps: "20–30 s per side", rest: 45, load: false,
         cues: ["Elbow under the shoulder", "Hips high, body in a line", "Go to straight legs when 30 s is easy"] },
-      { key: "carry", name: "Farmer's carry", sets: 3, reps: "about 30 m", rest: 60, load: true,
+      { key: "carry", name: "Farmer's carry", sets: 3, reps: "30 m (about 40 steps, 30 s)", rest: 60, load: true,
         cues: ["A heavy dumbbell in each hand, arms long, shoulders down and back", "Stand tall, ribs down, chin tucked; walk with short, steady steps", "Grip gives out first? Rest and go again. Start around 8–10 kg per hand"],
         swap: "Hold the dumbbells standing still for 30 s if the gym is crowded" },
     ],
   },
+};
+
+/** What to watch out for, per exercise. Written for her: sciatica on the right, lower back that arches (hyperlordosis), desk shoulders. */
+export const WATCH: Record<string, string[]> = {
+  goblet: ["Lower back arching at the top: finish standing with ribs down and glutes squeezed", "Knees caving in: push them out over your little toes", "Heels lifting: sit back more, or put small plates under your heels"],
+  pulldown: ["Leaning far back or swinging: the weight is too heavy", "Pulling the bar behind your neck: always in front, to the upper chest", "Shoulders creeping up to your ears: pull them down first, then pull the bar"],
+  hipthrust: ["Arching your back to get higher: stop when your body is flat, the glutes do the work", "Feeling it in the hamstrings: move your feet a bit closer", "Feeling it in the lower back: ribs down, chin tucked, smaller range"],
+  cablerow: ["Rocking your whole body back: the weight is too heavy", "Rounding or over-arching your back: sit tall, chest proud but ribs down", "Shrugging: lead with your elbows, not your shoulders"],
+  inclinepress: ["Elbows flared straight out: keep them about 45° to protect your shoulders", "Arching off the bench: feet flat, back stays on the bench", "Dumbbells crashing together at the top: stop just short"],
+  facepull: ["Too heavy and leaning back: this is a light, slow exercise", "Pulling to your chest or neck: aim at your eyes", "Elbows dropping: keep them high, at shoulder level"],
+  deadbug: ["Lower back lifting off the floor: make the movement smaller", "Holding your breath: breathe out as the arm and leg go out", "Rushing: slow and controlled is the whole point"],
+  legpress: ["Going so deep your hips roll up off the seat: that rounds the lower back, a common sciatica trigger", "Locking your knees at the top: keep a tiny bend", "Knees caving in: push them out in line with your toes"],
+  rdl: ["Rounding your back: stop where your back is still flat, even if that's above the knee", "Turning it into a squat: the knees stay soft, the hips go back", "Tingling or numbness in your right leg: stop, skip it for today and tell me"],
+  dbrow: ["Twisting your torso to lift the weight: go lighter", "Pulling toward your chest: aim the elbow at your back pocket", "Back sagging or rounding: flat like a table"],
+  splitsquat: ["Front knee caving in: keep it over your middle toes", "Leaning forward a lot: stay tall, ribs down", "Stance too short: your front heel should stay down"],
+  pushup: ["Hips sagging: that arches your lower back; squeeze glutes and brace", "Head poking forward: neck in line with your body", "Going too low too soon: use a higher bench until 12 clean reps are easy"],
+  reversefly: ["Using momentum: light weight, slow, pause at the back", "Shrugging up to your ears: shoulders stay down", "Bending your arms a lot: keep a soft, fixed bend"],
+  pallof: ["Letting the cable twist you: the whole point is to stay square", "Arching your back: soft knees, ribs down, glutes on", "Standing too close: step out until you feel the pull"],
+  sideplank: ["Hips sinking: drop to your knees rather than sag", "Elbow not under the shoulder: that strains the shoulder", "Rolling forward or back: body in one straight line"],
+  carry: ["Leaning to one side or back: stand tall like a string pulls your head up", "Shoulders rounding forward: shoulders back and down", "Grip slipping: put the weights down safely, rest, then go again"],
 };
 
 /** Run/walk progression, outside. Same session Tue/Thu/Sat each week; Saturday is optional in weeks 1–3. */
